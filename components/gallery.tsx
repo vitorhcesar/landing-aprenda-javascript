@@ -4,7 +4,15 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Pagina } from "@/data/paginas";
 
-export function Gallery({ items, label }: { items: Pagina[]; label: string }) {
+export function Gallery({
+  items,
+  label,
+  destaque = false,
+}: {
+  items: Pagina[];
+  label: string;
+  destaque?: boolean;
+}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [active, setActive] = useState(0);
   const [zoom, setZoom] = useState(1);
@@ -29,7 +37,14 @@ export function Gallery({ items, label }: { items: Pagina[]; label: string }) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-label={label}>
+      <ul
+        className={
+          destaque
+            ? "grid grid-cols-1 lg:sticky lg:top-8"
+            : "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+        }
+        aria-label={label}
+      >
         {items.map((item, index) => (
           <li key={item.legenda}>
             <button
@@ -40,7 +55,7 @@ export function Gallery({ items, label }: { items: Pagina[]; label: string }) {
               <Image
                 src={item.imagem}
                 alt={item.alt}
-                sizes="(max-width: 640px) 46vw, 240px"
+                sizes={destaque ? "(max-width: 1024px) 92vw, 400px" : "(max-width: 640px) 46vw, 240px"}
                 className="h-auto w-full"
               />
               <span className="block px-3 py-2 text-sm font-bold text-ink">{item.legenda}</span>

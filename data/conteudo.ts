@@ -281,7 +281,7 @@ export const oferta = {
     "Você recebe os arquivos na conta, depois da confirmação do pagamento — apostila em PDF com a pasta de códigos; desafios em PDF (enunciados, gabarito e manual) com a pasta `suas-respostas/` e o validador.",
   pagamento: "Pagamento seguro, por PIX ou cartão. Acesso liberado na hora após o pagamento.",
   cta: "Ir para o checkout por R$ 37",
-  apoio: "Os 122 desafios aparecem no checkout por mais R$ 7,00, para você marcar se quiser.",
+  apoio: "Os 122 desafios já vêm marcados no checkout por mais R$ 7,00 (dá para desmarcar).",
   selos: ["Pagamento seguro", "Acesso na hora", "PIX ou cartão"],
 } as const;
 

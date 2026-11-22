@@ -19,7 +19,7 @@ export const faq = [
   {
     pergunta: "Sou obrigado a levar os desafios?",
     resposta:
-      "Não. No checkout a oferta aparece para você marcar se quiser. A apostila sozinha já inclui os exemplos e os 4 projetos.",
+      "Não. Os desafios já vêm marcados no checkout, mas é só desmarcar se quiser só a apostila. A apostila sozinha já inclui os exemplos e os 4 projetos.",
   },
   {
     pergunta: "O que eu preciso ter no computador?",

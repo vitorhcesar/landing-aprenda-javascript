@@ -17,29 +17,32 @@ export function Desafios() {
       </Reveal>
 
       <Reveal>
-        <div className="rounded-3xl border border-accent/20 bg-ink/70 p-6 md:p-8">
-          <h3 className="text-xl font-extrabold">{desafios.recebeTitulo}</h3>
-          <ul className="mt-5 space-y-3">
-            {desafios.recebe.map((item) => (
-              <li key={item} className="text-[16px] leading-relaxed text-soft">
-                <Rich text={item} />
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-8 text-xl font-extrabold">
-            <Rich text={desafios.validadorTitulo} />
-          </h3>
-          <ul className="mt-4 space-y-2">
-            {desafios.comandos.map((comando) => (
-              <li key={comando.cmd} className="flex flex-col gap-1 rounded-xl bg-navy px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between">
-                <code className="font-mono text-sm text-accent">{comando.cmd}</code>
-                <span className="text-sm text-soft">{comando.efeito}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-5 text-[16px] leading-relaxed text-soft">
-            <Rich text={desafios.comportamento} />
-          </p>
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(300px,400px)] lg:gap-8">
+          <div className="rounded-3xl border border-accent/20 bg-ink/70 p-6 md:p-8">
+            <h3 className="text-xl font-extrabold">{desafios.recebeTitulo}</h3>
+            <ul className="mt-5 space-y-3">
+              {desafios.recebe.map((item) => (
+                <li key={item} className="text-[16px] leading-relaxed text-soft">
+                  <Rich text={item} />
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-8 text-xl font-extrabold">
+              <Rich text={desafios.validadorTitulo} />
+            </h3>
+            <ul className="mt-4 space-y-2">
+              {desafios.comandos.map((comando) => (
+                <li key={comando.cmd} className="flex flex-col gap-1 rounded-xl bg-navy px-4 py-3 sm:flex-row sm:items-baseline sm:justify-between">
+                  <code className="font-mono text-sm text-accent">{comando.cmd}</code>
+                  <span className="text-sm text-soft">{comando.efeito}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[16px] leading-relaxed text-soft">
+              <Rich text={desafios.comportamento} />
+            </p>
+          </div>
+          <Gallery items={[paginaGabarito]} label="Página do gabarito comentado" destaque />
         </div>
       </Reveal>
 
@@ -65,8 +68,6 @@ export function Desafios() {
           ))}
         </ol>
       </div>
-
-      <Gallery items={[paginaGabarito]} label="Página do gabarito comentado" />
     </Section>
   );
 }
