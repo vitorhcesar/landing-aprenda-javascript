@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #13213c;
+  --color-ink: #0b1426;
+  --color-accent: #8eb1f6;
+  --color-cta: #ffc14d;
+  --color-soft: #dce6fc;
+  --color-ok: #5be49b;
+  --font-sans: var(--font-plus), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  background: #0b1426;
+  color: #fff;
+}
+
+::selection {
+  background: #8eb1f6;
+  color: #0b1426;
+}
+
+:focus-visible {
+  outline: 2px solid #8eb1f6;
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 50;
+  transform: translateY(-160%);
+  border-radius: 10px;
+  background: #ffc14d;
+  color: #0b1426;
+  font-weight: 800;
+  padding: 10px 16px;
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.btn-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 64px;
+  max-width: 100%;
+  padding: 14px 30px 14px 34px;
+  border-radius: 14px;
+  background: #ffc14d;
+  color: #0b1426;
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 18px 44px -10px rgba(255, 193, 77, 0.55),
+    0 6px 14px rgba(5, 10, 22, 0.45);
+  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-cta svg {
+  flex: none;
+  transition: transform 0.2s;
+}
+
+.btn-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: sheen 3.6s ease-in-out 2.2s infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen {
+  0%,
+  60% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@media (hover: hover) {
+  .btn-cta:hover {
+    transform: translateY(-2px);
+  }
+  .btn-cta:hover svg {
+    transform: translateX(4px);
+  }
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: 100vw;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b1426;
+  color: #fff;
+}
+
+.lightbox::backdrop {
+  background: rgba(5, 10, 22, 0.84);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-cta,
+  .btn-cta svg,
+  .btn-cta::after {
+    animation: none;
+    transition: none;
+  }
+}
