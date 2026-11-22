@@ -1,0 +1,115 @@
+"use client";
+
+import Image from "next/image";
+import { useRef, useState } from "react";
+import type { Pagina } from "@/data/paginas";
+
+export function Gallery({ items, label }: { items: Pagina[]; label: string }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [active, setActive] = useState(0);
+  const [zoom, setZoom] = useState(1);
+  const current = items[active];
+
+  function open(index: number) {
+    setActive(index);
+    setZoom(1);
+    dialogRef.current?.showModal();
+  }
+
+  function close() {
+    dialogRef.current?.close();
+  }
+
+  function step(delta: number) {
+    setActive((value) => (value + delta + items.length) % items.length);
+    setZoom(1);
+  }
+
+  if (!current) return null;
+
+  return (
+    <>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-label={label}>
+        {items.map((item, index) => (
+          <li key={item.legenda}>
+            <button
+              type="button"
+              className="group w-full overflow-hidden rounded-2xl border border-accent/20 bg-white text-left shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]"
+              onClick={() => open(index)}
+            >
+              <Image
+                src={item.imagem}
+                alt={item.alt}
+                sizes="(max-width: 640px) 46vw, 240px"
+                className="h-auto w-full"
+              />
+              <span className="block px-3 py-2 text-sm font-bold text-ink">{item.legenda}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <dialog
+        ref={dialogRef}
+        className="lightbox"
+        aria-label={current.legenda}
+        onClose={() => setZoom(1)}
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex flex-wrap items-center gap-2 border-b border-accent/20 px-4 py-3">
+            <p className="mr-auto text-sm font-bold">{current.legenda}</p>
+            <button
+              type="button"
+              className="min-h-11 rounded-lg border border-accent/30 px-3 text-sm font-bold"
+              onClick={() => setZoom((value) => Math.max(1, Number((value - 0.25).toFixed(2))))}
+            >
+              Diminuir
+            </button>
+            <button
+              type="button"
+              className="min-h-11 rounded-lg border border-accent/30 px-3 text-sm font-bold"
+              onClick={() => setZoom((value) => Math.min(3, Number((value + 0.25).toFixed(2))))}
+            >
+              Aumentar
+            </button>
+            {items.length > 1 ? (
+              <>
+                <button
+                  type="button"
+                  className="min-h-11 rounded-lg border border-accent/30 px-3 text-sm font-bold"
+                  onClick={() => step(-1)}
+                >
+                  Anterior
+                </button>
+                <button
+                  type="button"
+                  className="min-h-11 rounded-lg border border-accent/30 px-3 text-sm font-bold"
+                  onClick={() => step(1)}
+                >
+                  Próxima
+                </button>
+              </>
+            ) : null}
+            <button
+              type="button"
+              className="min-h-11 rounded-lg bg-cta px-4 text-sm font-extrabold text-ink"
+              onClick={close}
+            >
+              Fechar
+            </button>
+          </div>
+          <div className="min-h-0 flex-1 overflow-auto p-4">
+            <div className="mx-auto" style={{ width: `${Math.round(zoom * 100)}%`, maxWidth: zoom === 1 ? 920 : "none" }}>
+              <Image
+                src={current.imagem}
+                alt={current.alt}
+                sizes="100vw"
+                className="h-auto w-full bg-white"
+              />
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
