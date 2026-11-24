@@ -49,7 +49,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '${pixelId}');
 fbq('track', 'PageView');
-fbq('track', 'ViewContent', {content_name: 'Aprenda Python de uma vez por todas', content_type: 'product', value: 44, currency: 'BRL'});
+fbq('track', 'ViewContent', {content_name: 'Aprenda Python de uma vez por todas', content_type: 'product', value: 37, currency: 'BRL'});
 `.trim();
 }
 
@@ -59,7 +59,8 @@ export function Consentimento() {
   const [pronto, setPronto] = useState(false);
   const [heroNaTela, setHeroNaTela] = useState(true);
   const [reduzMovimento, setReduzMovimento] = useState(false);
-  const [barraMontada, setBarraMontada] = useState(false);
+  const [barraPresente, setBarraPresente] = useState(false);
+  const [barraVisivel, setBarraVisivel] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -91,10 +92,38 @@ export function Consentimento() {
   const pedirBarra = !mostrarBanner && !heroNaTela;
 
   useEffect(() => {
-    const atraso = pedirBarra || reduzMovimento ? 0 : 280;
-    const timer = window.setTimeout(() => setBarraMontada(pedirBarra), atraso);
+    const timer = window.setTimeout(() => {
+      if (reduzMovimento) {
+        setBarraPresente(pedirBarra);
+        setBarraVisivel(pedirBarra);
+        return;
+      }
+      if (pedirBarra) {
+        setBarraPresente(true);
+        return;
+      }
+      setBarraVisivel(false);
+    }, 0);
     return () => window.clearTimeout(timer);
   }, [pedirBarra, reduzMovimento]);
+
+  useEffect(() => {
+    if (reduzMovimento || !barraPresente || !pedirBarra) return;
+    let segundo = 0;
+    const primeiro = window.requestAnimationFrame(() => {
+      segundo = window.requestAnimationFrame(() => setBarraVisivel(true));
+    });
+    return () => {
+      window.cancelAnimationFrame(primeiro);
+      window.cancelAnimationFrame(segundo);
+    };
+  }, [barraPresente, pedirBarra, reduzMovimento]);
+
+  useEffect(() => {
+    if (pedirBarra || reduzMovimento || !barraPresente) return;
+    const timer = window.setTimeout(() => setBarraPresente(false), 280);
+    return () => window.clearTimeout(timer);
+  }, [pedirBarra, reduzMovimento, barraPresente]);
 
   useEffect(() => {
     const dock = document.getElementById("dock-fixo");
@@ -113,7 +142,7 @@ export function Consentimento() {
         document.documentElement.style.setProperty("--dock", "0px");
       }
     };
-  }, [escolha, barraMontada]);
+  }, [escolha, barraPresente]);
 
   useEffect(() => {
     if (escolha !== "aceito") return;
@@ -204,25 +233,27 @@ export function Consentimento() {
         {mostrarBanner ? (
           <div aria-hidden="true" className="bg-[#0b1426] md:hidden" style={{ height: "env(safe-area-inset-bottom)" }} />
         ) : null}
-        {barraMontada ? (
+        {barraPresente ? (
           <div
-            className={`cta-flutuante flex justify-center px-5 pt-3 backdrop-blur-md motion-reduce:transition-none md:hidden transition-[opacity,transform] duration-300 ease-out ${
-              pedirBarra ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
-            }`}
-            style={{
-              paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
-              backgroundImage:
-                "linear-gradient(to top, #0b1426 0, #0b1426 max(0.75rem, env(safe-area-inset-bottom)), rgba(11,20,38,0.94) calc(max(0.75rem, env(safe-area-inset-bottom)) + 12px), rgba(11,20,38,0) 100%)",
-            }}
+            className={`cta-flutuante flex justify-center px-5 pt-3 md:hidden${barraVisivel ? " esta-visivel" : ""}`}
+            style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
           >
+            <div
+              aria-hidden="true"
+              className="cta-flutuante-fundo"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to top, #0b1426 0, #0b1426 max(0.75rem, env(safe-area-inset-bottom)), rgba(11,20,38,0.94) calc(max(0.75rem, env(safe-area-inset-bottom)) + 12px), rgba(11,20,38,0) 100%)",
+              }}
+            />
             <a
-              className="pointer-events-auto inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full bg-cta px-6 text-base font-extrabold text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
+              className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full bg-cta px-6 text-base font-extrabold text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
               href={CHECKOUT_URL}
               data-cta="rodape-fixo"
-              aria-hidden={pedirBarra ? undefined : true}
-              tabIndex={pedirBarra ? undefined : -1}
+              aria-hidden={barraVisivel ? undefined : true}
+              tabIndex={barraVisivel ? undefined : -1}
             >
-              <span className="whitespace-nowrap">Quero o combo por R$ 44</span>
+              <span className="whitespace-nowrap">Quero a apostila por R$ 37</span>
               <svg
                 aria-hidden="true"
                 width="18"

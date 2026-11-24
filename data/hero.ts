@@ -1,5 +1,5 @@
 export const hero = {
-  eyebrow: "apostila em PDF + 122 desafios",
+  eyebrow: "apostila em PDF",
   palavras: [
     { texto: "Aprenda" },
     { texto: "Python" },
@@ -9,10 +9,10 @@ export const hero = {
     { texto: "por", destaque: true },
     { texto: "todas", destaque: true },
   ],
-  subtitulo: "122 desafios com correção na hora. Você escreve, o validador diz se passou.",
-  cta: "Quero o combo por R$ 44",
-  preco: "R$ 44,00",
-  precoNota: "apostila + 122 desafios",
+  subtitulo: "351 páginas, do primeiro print ao projeto final. Você lê o capítulo e roda o exemplo no seu computador.",
+  cta: "Quero a apostila por R$ 37",
+  preco: "R$ 37,00",
+  precoNota: "351 páginas em PDF",
   ancora: "Ver o que tem dentro",
 } as const;
 

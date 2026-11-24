@@ -2,7 +2,7 @@
   "name": "landing-aprenda-python",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page da apostila Aprenda Python de uma vez por todas + 122 desafios",
+  "description": "Landing page da apostila Aprenda Python de uma vez por todas",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

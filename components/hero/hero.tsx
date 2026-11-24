@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
 import caixaApostila from "@/assets/images/caixa-apostila.webp";
-import caixaDesafios from "@/assets/images/caixa-desafios.webp";
 import { CtaLink } from "@/components/cta-link";
 import { HeroEffects } from "@/components/hero/hero-effects";
-import { Terminal } from "@/components/hero/terminal";
 import { chuva, hero, marquee } from "@/data/hero";
 import { fanPaginas } from "@/data/paginas";
 import "./hero.css";
@@ -12,9 +10,7 @@ import "./hero.css";
 const colunas = [2, 8, 15, 21, 28, 34, 41, 47, 53, 59, 66, 72, 78, 84, 90, 95];
 
 const sizesApostila =
-  "(max-width: 600px) calc(0.52 * (100vw - 36px)), (max-width: 1024px) calc(0.5515 * min(640px, 100vw - 96px)), (max-width: 1440px) 346px, (max-width: 1920px) 480px, 560px";
-const sizesDesafios =
-  "(max-width: 600px) calc(0.44 * (100vw - 36px)), (max-width: 1024px) calc(0.419 * min(640px, 100vw - 96px)), (max-width: 1440px) 264px, (max-width: 1920px) 365px, 430px";
+  "(max-width: 600px) calc(0.68 * (100vw - 36px)), (max-width: 1024px) calc(0.56 * min(640px, 100vw - 96px)), (max-width: 1440px) 370px, (max-width: 1920px) 520px, 600px";
 
 export function Hero() {
   const destaque = hero.palavras.filter((palavra) => "destaque" in palavra && palavra.destaque);
@@ -57,7 +53,7 @@ export function Hero() {
 
       <div className="wrap">
         <div className="copy">
-          <p className="eyebrow fade-in" style={{ animationDelay: "0.05s" }}>
+          <p className="eyebrow fade-in">
             <span className="dot" aria-hidden="true" />
             {hero.eyebrow}
           </p>
@@ -82,10 +78,10 @@ export function Hero() {
               ))}
             </span>
           </h1>
-          <p className="sub fade-in" style={{ animationDelay: "1.05s" }}>
+          <p className="sub fade-in" style={{ animationDelay: "200ms" }}>
             {hero.subtitulo}
           </p>
-          <div className="cta-row fade-in" style={{ animationDelay: "1.25s" }}>
+          <div className="cta-row fade-in" style={{ animationDelay: "300ms" }}>
             <CtaLink local="hero">{hero.cta}</CtaLink>
             <p className="price">
               <b>{hero.preco}</b>
@@ -119,27 +115,8 @@ export function Hero() {
                 </span>
               ))}
             </div>
-            <div className="layer des">
-              <div className="pop" style={{ animationDelay: "0.55s" }}>
-                <div className="float">
-                  <Image
-                    src={caixaDesafios}
-                    alt="Capa dos 100+ desafios de Python, com 122 desafios dentro"
-                    quality={100}
-                    loading="eager"
-                    sizes={sizesDesafios}
-                  />
-                </div>
-                <div className="badge122" aria-hidden="true">
-                  <span>
-                    <b>122</b>
-                    desafios dentro
-                  </span>
-                </div>
-              </div>
-            </div>
             <div className="layer apo">
-              <div className="pop" style={{ animationDelay: "0.35s" }}>
+              <div className="pop" style={{ animationDelay: "40ms" }}>
                 <div className="float">
                   <Image
                     src={caixaApostila}
@@ -150,17 +127,6 @@ export function Hero() {
                     sizes={sizesApostila}
                   />
                 </div>
-              </div>
-            </div>
-            <div className="layer term">
-              <div className="pop term-card" style={{ animationDelay: "1.4s" }} aria-hidden="true">
-                <div className="bar">
-                  <i />
-                  <i />
-                  <i />
-                  <span>validar.py</span>
-                </div>
-                <Terminal />
               </div>
             </div>
           </div>

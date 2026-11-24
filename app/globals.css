@@ -133,19 +133,38 @@ body {
   background: rgba(5, 10, 22, 0.84);
 }
 
-@keyframes cta-sobe {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.cta-flutuante {
+  position: relative;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+  pointer-events: none;
 }
 
-.cta-flutuante {
-  animation: cta-sobe 0.3s ease-out;
+.cta-flutuante.esta-visivel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.cta-flutuante-fundo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.cta-flutuante > a {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cta-flutuante.esta-visivel > a {
+  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -154,7 +173,8 @@ body {
   }
 
   .cta-flutuante {
-    animation: none;
+    opacity: 1;
+    transform: none;
     transition: none;
   }
   .btn-cta,

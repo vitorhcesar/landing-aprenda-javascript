@@ -1,7 +1,7 @@
 export const beneficios = [
   { numero: "351", legenda: "páginas na apostila" },
   { numero: "24", legenda: "capítulos em ordem" },
-  { numero: "122", legenda: "desafios com validador" },
+  { numero: "7", legenda: "partes, do zero ao avançado" },
   { numero: "4", legenda: "projetos completos" },
 ] as const;
 
@@ -26,7 +26,7 @@ export const dor = {
   titulo: "Chega de vídeo sem escrever código.",
   paragrafos: [
     "Assistir e copiar o exemplo não fixa. No dia seguinte, a tela fica em branco.",
-    "A apostila vai do primeiro `print` ao orquestrador, em ordem. Os 122 desafios pedem o código. O gabarito espera a sua tentativa. O validador diz se passou.",
+    "A apostila vai do primeiro `print` ao orquestrador, em ordem. Cada capítulo só usa o que o anterior ensinou, com exemplos para rodar no seu computador.",
   ],
 } as const;
 
@@ -113,149 +113,23 @@ export const apostila = {
   ],
 } as const;
 
-export const desafios = {
-  titulo: "122 desafios. O validador diz se passou.",
-  intro:
-    "21 seções, do `print` ao orquestrador. Você preenche `001.py` até `122.py`. Cada seção só usa o que a anterior ensinou.",
-  recebeTitulo: "O que chega nos desafios",
-  recebe: [
-    "PDF dos enunciados, sem resposta.",
-    "PDF do gabarito comentado, para abrir *depois* de tentar.",
-    "PDF do manual: instalar o Python, usar o terminal e ler o validador.",
-    "Pasta `suas-respostas/`, com `001.py` até `122.py`.",
-  ],
-  validadorTitulo: "O `validar.py`",
-  comandos: [
-    { cmd: "python validar.py 3", efeito: "confere um desafio" },
-    { cmd: "python validar.py secao 4", efeito: "confere uma seção" },
-    { cmd: "python validar.py todos", efeito: "confere os 122" },
-    { cmd: "python validar.py placar", efeito: "mostra o progresso" },
-  ],
-  comportamento:
-    "Os testes olham o comportamento: casos de borda, entrada inválida e, quando o enunciado pede, regra de código. O retorno vem em português.",
-  ritmo: "O material sugere cerca de 26 semanas. O ponto é não pular seção.",
-  mapaTitulo: "As 21 seções, em ordem",
-} as const;
-
-export type Nivel =
-  | "Do zero"
-  | "Iniciante"
-  | "Intermediário"
-  | "Projetos"
-  | "Avançado"
-  | "Projeto final";
-
-export type Secao = {
-  n: number;
-  titulo: string;
-  de: number;
-  ate: number;
-  nivel: Nivel;
-  span: string;
-  detalhe?: string;
-};
-
-export const secoes: Secao[] = [
-  { n: 1, titulo: "O computador obedece", de: 1, ate: 12, nivel: "Do zero", span: "md:col-span-7" },
-  { n: 2, titulo: "Contas", de: 13, ate: 18, nivel: "Do zero", span: "md:col-span-5" },
-  { n: 3, titulo: "Escolhas", de: 19, ate: 28, nivel: "Iniciante", span: "md:col-span-3" },
-  { n: 4, titulo: "Repetir", de: 29, ate: 38, nivel: "Iniciante", span: "md:col-span-3" },
-  { n: 5, titulo: "Palavras", de: 39, ate: 46, nivel: "Iniciante", span: "md:col-span-3" },
-  { n: 6, titulo: "Listas", de: 47, ate: 52, nivel: "Iniciante", span: "md:col-span-3" },
-  {
-    n: 7,
-    titulo: "Tuplas, conjuntos e dicionários",
-    de: 53,
-    ate: 59,
-    nivel: "Iniciante",
-    span: "md:col-span-4",
-  },
-  { n: 8, titulo: "Funções", de: 60, ate: 67, nivel: "Intermediário", span: "md:col-span-4" },
-  {
-    n: 9,
-    titulo: "Erros, arquivos e linha de comando",
-    de: 68,
-    ate: 74,
-    nivel: "Intermediário",
-    span: "md:col-span-4",
-  },
-  { n: 10, titulo: "Objetos", de: 75, ate: 82, nivel: "Intermediário", span: "md:col-span-3" },
-  { n: 11, titulo: "Python idiomático", de: 83, ate: 86, nivel: "Intermediário", span: "md:col-span-3" },
-  { n: 12, titulo: "Por dentro da linguagem", de: 87, ate: 90, nivel: "Intermediário", span: "md:col-span-3" },
-  { n: 13, titulo: "Regex e HTML", de: 91, ate: 93, nivel: "Intermediário", span: "md:col-span-3" },
-  { n: 14, titulo: "Datas e banco de dados", de: 94, ate: 97, nivel: "Intermediário", span: "md:col-span-4" },
-  { n: 15, titulo: "Testes e depuração", de: 98, ate: 99, nivel: "Intermediário", span: "md:col-span-4" },
-  {
-    n: 16,
-    titulo: "Primeiros projetos",
-    de: 100,
-    ate: 102,
-    nivel: "Projetos",
-    span: "md:col-span-4",
-    detalhe:
-      "Conversor de moedas que consome API, gerenciador de tarefas de terminal com banco de dados e relatório financeiro a partir de CSV.",
-  },
-  {
-    n: 17,
-    titulo: "Iteração e funções avançadas",
-    de: 103,
-    ate: 107,
-    nivel: "Avançado",
-    span: "md:col-span-4",
-  },
-  {
-    n: 18,
-    titulo: "Modelo de dados e metaprogramação",
-    de: 108,
-    ate: 112,
-    nivel: "Avançado",
-    span: "md:col-span-4",
-  },
-  {
-    n: 19,
-    titulo: "Algoritmos e estruturas de dados",
-    de: 113,
-    ate: 117,
-    nivel: "Avançado",
-    span: "md:col-span-4",
-  },
-  {
-    n: 20,
-    titulo: "Tipos, concorrência e contexto",
-    de: 118,
-    ate: 121,
-    nivel: "Avançado",
-    span: "md:col-span-5",
-  },
-  {
-    n: 21,
-    titulo: "Projeto final avançado",
-    de: 122,
-    ate: 122,
-    nivel: "Projeto final",
-    span: "md:col-span-7",
-    detalhe:
-      "Orquestrador de tarefas com dependências, prioridades, tentativas e execução em paralelo.",
-  },
-];
-
 export const combinacao = {
-  titulo: "A apostila ensina. Os desafios cobram.",
+  titulo: "A apostila ensina em ordem.",
   paragrafos: [
-    "Os dois seguem o mesmo caminho, do primeiro `print` ao orquestrador. Lê o capítulo, roda o exemplo, abre o desafio daquele assunto.",
-    "Travou de verdade? Consulta o gabarito daquele item e reescreve com as suas palavras.",
+    "O caminho vai do primeiro `print` ao orquestrador. Lê o capítulo, roda o exemplo e abre o projeto daquele assunto.",
+    "Cada capítulo só usa o que o anterior ensinou. Os códigos ficam na pasta para você rodar no seu computador.",
     "Você precisa de um computador, Python 3.11 ou mais novo, e um editor de texto.",
   ],
-  passos: ["Capítulo da apostila", "Arquivo em suas-respostas/", "validar.py"],
-  cta: "Quero a apostila e os 122 desafios",
-  apoio: "Combo por R$ 44,00. PIX ou cartão. Acesso liberado na hora, depois da confirmação.",
+  passos: ["Capítulo da apostila", "Exemplo em codigos/", "Projeto no computador"],
+  cta: "Quero a apostila por R$ 37",
+  apoio: "R$ 37,00. PIX ou cartão. Acesso liberado na hora, depois da confirmação.",
 } as const;
 
 export const autor = {
   titulo: "Quem escreveu",
   paragrafos: [
     "Vítor H. Cesar, desenvolvedor Full Stack. Mais de 25 projetos de API e automação.",
-    "A apostila e os desafios seguem essa mesma prática: exemplo que roda, projeto para abrir no computador, validador que diz se passou.",
+    "A apostila segue essa mesma prática: exemplo que roda e projeto para abrir no computador.",
   ],
   feitos: [
     { titulo: "Voz com IA", detalhe: "Integração em Python de ligações que a IA atende." },
@@ -273,23 +147,22 @@ export const depoimentosSecao = {
 } as const;
 
 export const oferta = {
-  titulo: "Leve o combo inteiro",
-  nome: "Apostila + 122 desafios",
-  preco: "R$ 44,00",
+  titulo: "A apostila",
+  nome: "Aprenda Python de uma vez por todas",
+  preco: "R$ 37,00",
   itens: [
     "PDF da apostila, 351 páginas e 24 capítulos, com a pasta `codigos/`.",
-    "122 desafios, gabarito comentado, manual, pasta `suas-respostas/` e o `validar.py`.",
+    "4 projetos com README e testes, do boletim ao orquestrador.",
   ],
-  entrega:
-    "Os arquivos entram na conta depois da confirmação: apostila em PDF com os códigos, desafios em PDF com gabarito e manual, mais o validador.",
+  entrega: "Os arquivos entram na conta depois da confirmação: a apostila em PDF e a pasta com os códigos.",
   pagamento: "PIX ou cartão. Acesso liberado na hora após o pagamento.",
-  cta: "Ir para o checkout por R$ 44",
+  cta: "Ir para o checkout por R$ 37",
   selos: ["PIX ou cartão", "Acesso na hora"],
 } as const;
 
 export const ctaFinal = {
   titulo: "Comece pelo checkout.",
-  texto: "Apostila e 122 desafios por R$ 44,00. Você lê, escreve e confere. Do primeiro `print` ao projeto final.",
-  cta: "Começar agora no checkout",
+  texto: "A apostila por R$ 37,00. Você lê o capítulo e roda o exemplo. Do primeiro `print` ao projeto final.",
+  cta: "Começar agora por R$ 37",
   apoio: "PIX ou cartão. Acesso liberado na hora após o pagamento. Suporte no Instagram",
 } as const;

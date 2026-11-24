@@ -1,6 +1,6 @@
 # Aprenda Python de uma vez por todas
 
-Landing page da apostila em PDF e dos 122 desafios.
+Landing page da apostila em PDF.
 
 ## Rodar
 
@@ -31,6 +31,6 @@ O banner pede consentimento, com os botões Aceitar e Recusar. A escolha fica no
 Eventos, todos depois do aceite:
 
 - `PageView`, quando o pixel carrega.
-- `ViewContent`, na página do combo.
+- `ViewContent`, na página da apostila.
 - `SectionView` (evento customizado), uma vez por seção que entra na tela, com `section_name`.
 - `InitiateCheckout`, no clique de cada botão de compra, com `cta_location`: `hero`, `combinacao`, `preco`, `final` ou `rodape-fixo`.

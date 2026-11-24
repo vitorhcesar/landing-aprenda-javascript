@@ -69,7 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="conteudo">{children}</main>
         <Consentimento />
         <noscript>
-          <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
+          <style>{`.reveal,.hero h1 .w,.fade-in,.pop{opacity:1 !important;transform:none !important}.hero h1 .hl::before{transform:scaleX(1) !important}.fan .fan-page{opacity:1 !important;transform:rotate(var(--r)) translate(var(--tx), var(--ty)) !important}`}</style>
         </noscript>
       </body>
     </html>

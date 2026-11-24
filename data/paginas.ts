@@ -10,7 +10,6 @@ import demo from "@/assets/images/paginas/demo.webp";
 import zoom from "@/assets/images/paginas/zoom.webp";
 import erros from "@/assets/images/paginas/erros.webp";
 import documentacao from "@/assets/images/paginas/documentacao.webp";
-import gabarito from "@/assets/images/paginas/gabarito.webp";
 
 export type Pagina = {
   imagem: StaticImageData;
@@ -67,12 +66,6 @@ export const paginasApostila: Pagina[] = [
     legenda: "Documentação e versões",
   },
 ];
-
-export const paginaGabarito: Pagina = {
-  imagem: gabarito,
-  alt: "Página do gabarito comentado, com resposta e explicação dos desafios 9 a 12",
-  legenda: "Gabarito comentado",
-};
 
 export const fanPaginas = [
   { imagem: sumario, r: "-16deg", tx: "-38%", ty: "4%" },

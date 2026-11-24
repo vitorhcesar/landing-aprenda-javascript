@@ -5,7 +5,6 @@ import { Autor } from "@/components/sections/autor";
 import { Combinacao } from "@/components/sections/combinacao";
 import { CtaFinal } from "@/components/sections/cta-final";
 import { Depoimentos } from "@/components/sections/depoimentos";
-import { Desafios } from "@/components/sections/desafios";
 import { Dor } from "@/components/sections/dor";
 import { Faq } from "@/components/sections/faq";
 import { Oferta } from "@/components/sections/oferta";
@@ -24,7 +23,7 @@ const jsonLd = {
   },
   offers: {
     "@type": "Offer",
-    price: "44.00",
+    price: "37.00",
     priceCurrency: "BRL",
     availability: "https://schema.org/InStock",
     url: CHECKOUT_URL,
@@ -40,7 +39,6 @@ export default function Page() {
       <ParaQuem />
       <Dor />
       <Apostila />
-      <Desafios />
       <Combinacao />
       <Autor />
       <Depoimentos />

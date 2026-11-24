@@ -4,31 +4,26 @@ export const faq = [
   {
     pergunta: "Preciso já saber programar?",
     resposta:
-      "Não. A apostila e os desafios começam na instalação e no primeiro `print`. Se você já programa, acelera e usa os capítulos avançados e a parte 2 dos desafios, a partir do 103.",
+      "Não. A apostila começa na instalação e no primeiro `print`. Se você já programa, acelera e usa os capítulos avançados.",
   },
   {
     pergunta: "Isso é um curso em vídeo?",
     resposta:
-      "Não. É um livro em PDF, com os códigos para rodar, e 122 desafios com gabarito e corretor automático. Você estuda no seu computador, no seu ritmo.",
+      "Não. É um livro em PDF, com os códigos para rodar. Você estuda no seu computador, no seu ritmo.",
   },
   {
-    pergunta: "Qual a diferença entre a apostila e os desafios?",
+    pergunta: "O que vem na apostila?",
     resposta:
-      "A apostila ensina, com explicação, exemplos e projetos. Os desafios cobram: você escreve, o validador confere, e o gabarito fica para depois da tentativa. Os dois vão do zero ao orquestrador.",
-  },
-  {
-    pergunta: "O que vem no combo?",
-    resposta: "A apostila em PDF e os 122 desafios, por R$ 44,00.",
+      "O PDF com 351 páginas, 24 capítulos e 4 projetos, mais a pasta com os códigos dos exemplos. Por R$ 37,00.",
   },
   {
     pergunta: "O que eu preciso ter no computador?",
     resposta:
-      "Windows, macOS ou Linux, Python 3.11 ou mais novo, e um editor de texto. O capítulo 1 e o manual dos desafios mostram a instalação. Os exemplos rodam offline, só com a biblioteca padrão.",
+      "Windows, macOS ou Linux, Python 3.11 ou mais novo, e um editor de texto. O capítulo 1 mostra a instalação. Os exemplos rodam offline, só com a biblioteca padrão.",
   },
   {
     pergunta: "Tem certificado ou prazo para terminar?",
-    resposta:
-      "Não tem certificado. O material dos desafios sugere cerca de 26 semanas, e o prazo é seu. O acesso fica no arquivo que você baixa.",
+    resposta: "Não tem certificado. O prazo é seu. O acesso fica no arquivo que você baixa.",
   },
   {
     pergunta: "Como eu recebo depois de pagar?",
