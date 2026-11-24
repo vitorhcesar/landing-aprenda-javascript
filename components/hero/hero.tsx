@@ -12,9 +12,9 @@ import "./hero.css";
 const colunas = [2, 8, 15, 21, 28, 34, 41, 47, 53, 59, 66, 72, 78, 84, 90, 95];
 
 const sizesApostila =
-  "(max-width: 600px) calc(0.5515 * (100vw - 36px)), (max-width: 1024px) calc(0.5515 * min(640px, 100vw - 96px)), (max-width: 1440px) 346px, (max-width: 1920px) 480px, 560px";
+  "(max-width: 600px) calc(0.52 * (100vw - 36px)), (max-width: 1024px) calc(0.5515 * min(640px, 100vw - 96px)), (max-width: 1440px) 346px, (max-width: 1920px) 480px, 560px";
 const sizesDesafios =
-  "(max-width: 600px) calc(0.429 * (100vw - 36px)), (max-width: 1024px) calc(0.419 * min(640px, 100vw - 96px)), (max-width: 1440px) 264px, (max-width: 1920px) 365px, 430px";
+  "(max-width: 600px) calc(0.44 * (100vw - 36px)), (max-width: 1024px) calc(0.419 * min(640px, 100vw - 96px)), (max-width: 1440px) 264px, (max-width: 1920px) 365px, 430px";
 
 export function Hero() {
   const destaque = hero.palavras.filter((palavra) => "destaque" in palavra && palavra.destaque);

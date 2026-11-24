@@ -57,6 +57,9 @@ export function Consentimento() {
   const pixelId = idDoPixel();
   const [escolha, setEscolha] = useState<Escolha | "inicial">("inicial");
   const [pronto, setPronto] = useState(false);
+  const [heroNaTela, setHeroNaTela] = useState(true);
+  const [reduzMovimento, setReduzMovimento] = useState(false);
+  const [barraMontada, setBarraMontada] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -64,6 +67,34 @@ export function Consentimento() {
     }, 0);
     return () => window.clearTimeout(timer);
   }, [pixelId]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const aplicar = () => setReduzMovimento(media.matches);
+    aplicar();
+    media.addEventListener("change", aplicar);
+    return () => media.removeEventListener("change", aplicar);
+  }, []);
+
+  useEffect(() => {
+    const alvo = document.querySelector<HTMLElement>("[data-cta='hero']");
+    if (!alvo) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setHeroNaTela(Boolean(entry?.isIntersecting));
+    });
+    observer.observe(alvo);
+    return () => observer.disconnect();
+  }, []);
+
+  const mostrarBanner = Boolean(pixelId) && escolha === "pendente";
+  const pedirBarra = !mostrarBanner && !heroNaTela;
+
+  useEffect(() => {
+    const atraso = pedirBarra || reduzMovimento ? 0 : 280;
+    const timer = window.setTimeout(() => setBarraMontada(pedirBarra), atraso);
+    return () => window.clearTimeout(timer);
+  }, [pedirBarra, reduzMovimento]);
 
   useEffect(() => {
     const dock = document.getElementById("dock-fixo");
@@ -78,9 +109,11 @@ export function Consentimento() {
     observer.observe(dock);
     return () => {
       observer.disconnect();
-      document.documentElement.style.setProperty("--dock", "0px");
+      if (!document.getElementById("dock-fixo")) {
+        document.documentElement.style.setProperty("--dock", "0px");
+      }
     };
-  }, [escolha]);
+  }, [escolha, barraMontada]);
 
   useEffect(() => {
     if (escolha !== "aceito") return;
@@ -131,8 +164,6 @@ export function Consentimento() {
     setEscolha(valor);
   }
 
-  const mostrarBanner = Boolean(pixelId) && escolha === "pendente";
-
   return (
     <>
       {pixelId && escolha === "aceito" ? (
@@ -140,28 +171,28 @@ export function Consentimento() {
           {scriptDoPixel(pixelId)}
         </Script>
       ) : null}
-      <div id="dock-fixo" className="fixed inset-x-0 bottom-0 z-40 flex flex-col">
+      <div id="dock-fixo" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col">
         {mostrarBanner ? (
           <div
             role="region"
             aria-label="Consentimento de cookies"
-            className="border-t border-accent/25 bg-[#101c34]/95 px-4 py-3 backdrop-blur-md md:pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+            className="pointer-events-auto border-t border-accent/25 bg-[#101c34] px-4 py-3 md:pointer-events-auto md:mb-[max(1.5rem,env(safe-area-inset-bottom))] md:mr-[max(1.5rem,env(safe-area-inset-right))] md:w-[min(400px,calc(100%-3rem))] md:max-w-[400px] md:self-end md:rounded-2xl md:border md:border-accent/25 md:bg-ink md:shadow-[0_16px_32px_-18px_rgba(5,10,22,0.72)]"
           >
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between md:max-w-none md:flex-col md:items-stretch md:gap-3">
               <p className="text-sm leading-relaxed text-soft">
                 Usamos o pixel da Meta para medir visitas e cliques de compra. Ele só carrega se você aceitar.
               </p>
               <div className="flex shrink-0 gap-2">
                 <button
                   type="button"
-                  className="min-h-11 flex-1 rounded-xl border border-white/20 px-4 text-sm font-extrabold text-white sm:flex-none"
+                  className="min-h-11 flex-1 rounded-xl border border-white/20 px-4 text-sm font-extrabold text-white sm:flex-none md:flex-1"
                   onClick={() => escolher("recusado")}
                 >
                   Recusar
                 </button>
                 <button
                   type="button"
-                  className="min-h-11 flex-1 rounded-xl bg-cta px-4 text-sm font-extrabold text-ink sm:flex-none"
+                  className="min-h-11 flex-1 rounded-xl bg-cta px-4 text-sm font-extrabold text-ink sm:flex-none md:flex-1"
                   onClick={() => escolher("aceito")}
                 >
                   Aceitar
@@ -170,25 +201,44 @@ export function Consentimento() {
             </div>
           </div>
         ) : null}
-        <a className="bg-cta text-ink md:hidden" href={CHECKOUT_URL} data-cta="rodape-fixo">
-          <span className="flex min-h-14 items-center justify-center gap-2 px-4 text-base font-extrabold">
-            Quero o combo por R$ 44
-            <svg
-              aria-hidden="true"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+        {mostrarBanner ? (
+          <div aria-hidden="true" className="bg-[#0b1426] md:hidden" style={{ height: "env(safe-area-inset-bottom)" }} />
+        ) : null}
+        {barraMontada ? (
+          <div
+            className={`cta-flutuante flex justify-center px-5 pt-3 backdrop-blur-md motion-reduce:transition-none md:hidden transition-[opacity,transform] duration-300 ease-out ${
+              pedirBarra ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+            }`}
+            style={{
+              paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))",
+              backgroundImage:
+                "linear-gradient(to top, #0b1426 0, #0b1426 max(0.75rem, env(safe-area-inset-bottom)), rgba(11,20,38,0.94) calc(max(0.75rem, env(safe-area-inset-bottom)) + 12px), rgba(11,20,38,0) 100%)",
+            }}
+          >
+            <a
+              className="pointer-events-auto inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full bg-cta px-6 text-base font-extrabold text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
+              href={CHECKOUT_URL}
+              data-cta="rodape-fixo"
+              aria-hidden={pedirBarra ? undefined : true}
+              tabIndex={pedirBarra ? undefined : -1}
             >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </span>
-          <span aria-hidden="true" className="block" style={{ height: "env(safe-area-inset-bottom)" }} />
-        </a>
+              <span className="whitespace-nowrap">Quero o combo por R$ 44</span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        ) : null}
       </div>
     </>
   );

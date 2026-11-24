@@ -443,6 +443,15 @@
   }
 }
 
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .badge122 {
   position: absolute;
   right: -4%;
@@ -685,13 +694,50 @@ html.motion .term-live {
 
   .wrap {
     padding: calc(42px + env(safe-area-inset-top)) 18px 16px;
-    gap: 0;
+    gap: 16px;
+    align-items: start;
   }
 
   .stage {
     order: 0;
-    height: 168px;
+    height: auto;
     margin: 0;
+  }
+
+  .tilt {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: auto;
+    transform: none;
+  }
+
+  .halo,
+  .fan,
+  .term {
+    display: none;
+  }
+
+  .layer.apo,
+  .layer.des {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    height: auto;
+    transform: none;
+  }
+
+  .float,
+  .des .float {
+    animation: none;
+  }
+
+  .pop {
+    animation-name: surgir;
   }
 
   .eyebrow {
@@ -702,53 +748,29 @@ html.motion .term-live {
     display: none;
   }
 
-  .term .l2 {
-    display: none;
-  }
-
   .apo {
-    left: 0;
-    top: 0;
+    order: 1;
     width: 52%;
+    z-index: 2;
   }
 
   .des {
-    left: 46%;
-    top: 10px;
-    width: 42%;
+    order: 2;
+    width: 44%;
+    z-index: 1;
   }
 
-  .fan {
-    display: none;
-  }
-
-  .term {
-    left: 8%;
-    width: 84%;
-    bottom: 0;
-  }
-
-  .term-card {
-    font-size: 11px;
-  }
-
-  .term pre {
-    min-height: 0;
-    max-height: 58px;
-    padding: 6px 10px 8px;
-    overflow: hidden;
-  }
-
-  .term .bar {
-    padding: 7px 10px;
+  .apo img,
+  .des img {
+    filter: drop-shadow(0 12px 16px rgba(3, 8, 20, 0.45));
   }
 
   .badge122 {
-    width: 54px;
-    height: 54px;
-    font-size: 9px;
-    right: -2%;
-    top: -4%;
+    width: 58px;
+    height: 58px;
+    font-size: 9.5px;
+    right: 0;
+    top: -4px;
   }
 
   .badge122 b {

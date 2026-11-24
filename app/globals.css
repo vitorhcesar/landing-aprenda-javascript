@@ -133,9 +133,29 @@ body {
   background: rgba(5, 10, 22, 0.84);
 }
 
+@keyframes cta-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cta-flutuante {
+  animation: cta-sobe 0.3s ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .cta-flutuante {
+    animation: none;
+    transition: none;
   }
   .btn-cta,
   .btn-cta svg,

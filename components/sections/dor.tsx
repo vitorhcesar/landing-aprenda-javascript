@@ -36,7 +36,7 @@ export function Dor() {
         <Reveal>
           <div className="overflow-hidden rounded-2xl border border-accent/25 bg-ink font-mono text-sm shadow-[0_24px_50px_-28px_rgba(0,0,0,0.8)]">
             <p className="border-b border-accent/15 px-4 py-2.5 text-xs font-semibold text-soft/70">validar.py</p>
-            <pre className="px-4 py-4 leading-7 text-soft">
+            <pre className="whitespace-pre-wrap px-4 py-4 leading-7 text-soft">
               <span className="text-accent">$</span>
               {" python validar.py 122\n"}
               <span className="text-ok">✓</span>
