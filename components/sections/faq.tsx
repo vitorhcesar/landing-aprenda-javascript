@@ -8,7 +8,7 @@ export function Faq() {
   const [aberto, setAberto] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="scroll-mt-8 bg-ink px-5 py-20 sm:px-8 md:py-28">
+    <section id="faq" data-secao="faq" className="scroll-mt-8 bg-ink px-5 py-16 sm:px-8 md:py-24">
       <div className="mx-auto w-full max-w-3xl">
         <h2 className="text-balance text-[clamp(1.75rem,4vw,2.8rem)] font-extrabold leading-[1.12] tracking-[-0.03em]">
           Perguntas que costumam aparecer

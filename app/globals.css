@@ -19,11 +19,21 @@ body {
   overflow-x: clip;
   background: #0b1426;
   color: #fff;
+  padding-bottom: var(--dock, 0px);
 }
 
 ::selection {
   background: #8eb1f6;
   color: #0b1426;
+}
+
+.marca {
+  color: #0b1426;
+  padding: 0 0.14em;
+  border-radius: 0.14em;
+  background-image: linear-gradient(100deg, #8eb1f6, #c4d6fb 50%, #8eb1f6);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 :focus-visible {

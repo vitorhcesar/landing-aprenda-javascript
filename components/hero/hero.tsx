@@ -11,12 +11,17 @@ import "./hero.css";
 
 const colunas = [2, 8, 15, 21, 28, 34, 41, 47, 53, 59, 66, 72, 78, 84, 90, 95];
 
+const sizesApostila =
+  "(max-width: 600px) calc(0.5515 * (100vw - 36px)), (max-width: 1024px) calc(0.5515 * min(640px, 100vw - 96px)), (max-width: 1440px) 346px, (max-width: 1920px) 480px, 560px";
+const sizesDesafios =
+  "(max-width: 600px) calc(0.429 * (100vw - 36px)), (max-width: 1024px) calc(0.419 * min(640px, 100vw - 96px)), (max-width: 1440px) 264px, (max-width: 1920px) 365px, 430px";
+
 export function Hero() {
   const destaque = hero.palavras.filter((palavra) => "destaque" in palavra && palavra.destaque);
   const comuns = hero.palavras.filter((palavra) => !("destaque" in palavra && palavra.destaque));
 
   return (
-    <section className="hero" id="topo" aria-label="Aprenda Python de uma vez por todas">
+    <section className="hero" id="topo" data-secao="hero" aria-label="Aprenda Python de uma vez por todas">
       <HeroEffects />
       <div className="mesh" aria-hidden="true">
         <i />
@@ -81,12 +86,11 @@ export function Hero() {
             {hero.subtitulo}
           </p>
           <div className="cta-row fade-in" style={{ animationDelay: "1.25s" }}>
-            <CtaLink>{hero.cta}</CtaLink>
+            <CtaLink local="hero">{hero.cta}</CtaLink>
             <p className="price">
               <b>{hero.preco}</b>
               {" · "}
-              os 122 desafios já vêm junto no checkout <span className="nowrap">por + R$ 7,00</span>{" "}
-              <span className="nowrap">(dá para desmarcar)</span>
+              {hero.precoNota}
             </p>
             <a className="scroll-link" href="#dentro">
               {hero.ancora} ↓
@@ -121,7 +125,9 @@ export function Hero() {
                   <Image
                     src={caixaDesafios}
                     alt="Capa dos 100+ desafios de Python, com 122 desafios dentro"
-                    sizes="(max-width: 600px) 52vw, 28vw"
+                    quality={100}
+                    loading="eager"
+                    sizes={sizesDesafios}
                   />
                 </div>
                 <div className="badge122" aria-hidden="true">
@@ -139,7 +145,9 @@ export function Hero() {
                     src={caixaApostila}
                     alt="Capa da apostila Aprenda Python de UMA VEZ POR TODAS"
                     priority
-                    sizes="(max-width: 600px) 62vw, 34vw"
+                    fetchPriority="high"
+                    quality={100}
+                    sizes={sizesApostila}
                   />
                 </div>
               </div>
@@ -150,7 +158,7 @@ export function Hero() {
                   <i />
                   <i />
                   <i />
-                  <span>suas-respostas — python</span>
+                  <span>validar.py</span>
                 </div>
                 <Terminal />
               </div>

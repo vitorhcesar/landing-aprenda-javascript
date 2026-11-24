@@ -3,17 +3,23 @@ import { Reveal } from "@/components/reveal";
 
 export function Section({
   id,
+  nome,
   title,
   children,
   className = "",
 }: {
   id?: string;
-  title: string;
+  nome?: string;
+  title: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <section id={id} className={`scroll-mt-8 px-5 py-20 sm:px-8 md:py-28 ${className}`}>
+    <section
+      id={id}
+      data-secao={nome ?? id}
+      className={`scroll-mt-8 px-5 py-16 sm:px-8 md:py-24 ${className}`}
+    >
       <div className="mx-auto w-full max-w-6xl">
         <Reveal>
           <h2 className="max-w-4xl text-balance text-[clamp(1.75rem,4vw,2.8rem)] font-extrabold leading-[1.12] tracking-[-0.03em]">

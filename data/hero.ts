@@ -1,5 +1,5 @@
 export const hero = {
-  eyebrow: "apostila em PDF + 122 desafios com correção automática",
+  eyebrow: "apostila em PDF + 122 desafios",
   palavras: [
     { texto: "Aprenda" },
     { texto: "Python" },
@@ -9,13 +9,11 @@ export const hero = {
     { texto: "por", destaque: true },
     { texto: "todas", destaque: true },
   ],
-  subtitulo:
-    "Pratique com 122 desafios que te dizem, na hora, se o código passou. E entenda de verdade orientação a objetos, concorrência, decoradores, testes, SQLite, algoritmos e muito mais.",
-  cta: "Quero aprender Python agora",
-  preco: "R$ 37,00",
-  precoResto:
-    "os 122 desafios já vêm junto no checkout por + R$ 7,00 (dá para desmarcar).",
-  ancora: "Veja o que tem dentro",
+  subtitulo: "122 desafios com correção na hora. Você escreve, o validador diz se passou.",
+  cta: "Quero o combo por R$ 44",
+  preco: "R$ 44,00",
+  precoNota: "apostila + 122 desafios",
+  ancora: "Ver o que tem dentro",
 } as const;
 
 export const marquee = [

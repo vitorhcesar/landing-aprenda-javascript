@@ -11,7 +11,6 @@ export function Desafios() {
       <Reveal>
         <div className="max-w-3xl space-y-4">
           <Copy text={desafios.intro} />
-          <Copy text={desafios.trilha} />
           <Copy text={desafios.ritmo} />
         </div>
       </Reveal>

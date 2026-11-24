@@ -7,7 +7,7 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/site";
 
 export function CtaFinal() {
   return (
-    <section id="comecar" className="bg-[#101c34] px-5 py-20 sm:px-8 md:py-28">
+    <section id="comecar" data-secao="fechamento" className="bg-[#101c34] px-5 py-16 sm:px-8 md:py-24">
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-8 text-center">
         <Reveal className="flex flex-col items-center gap-8">
           <Caixas tamanho="sm" />
@@ -15,7 +15,7 @@ export function CtaFinal() {
             {ctaFinal.titulo}
           </h2>
           <Copy text={ctaFinal.texto} />
-          <CtaLink>{ctaFinal.cta}</CtaLink>
+          <CtaLink local="final">{ctaFinal.cta}</CtaLink>
           <p className="max-w-xl text-sm leading-relaxed text-soft">
             {ctaFinal.apoio}{" "}
             <a

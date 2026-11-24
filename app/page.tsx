@@ -1,3 +1,4 @@
+import { Beneficios } from "@/components/beneficios";
 import { Hero } from "@/components/hero/hero";
 import { Apostila } from "@/components/sections/apostila";
 import { Autor } from "@/components/sections/autor";
@@ -23,7 +24,7 @@ const jsonLd = {
   },
   offers: {
     "@type": "Offer",
-    price: "37.00",
+    price: "44.00",
     priceCurrency: "BRL",
     availability: "https://schema.org/InStock",
     url: CHECKOUT_URL,
@@ -35,6 +36,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
+      <Beneficios />
       <ParaQuem />
       <Dor />
       <Apostila />

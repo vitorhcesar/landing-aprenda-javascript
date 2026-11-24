@@ -3,7 +3,7 @@
   --my: 0.5;
   --sy: 0;
   position: relative;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--dock, 0px));
   overflow: hidden;
   isolation: isolate;
   background: #0b1426;
@@ -133,7 +133,7 @@
 
 @keyframes fall {
   to {
-    transform: translateY(160vh);
+    transform: translateY(160dvh);
   }
 }
 
@@ -148,7 +148,7 @@
 
 .site-header {
   position: absolute;
-  top: 34px;
+  top: calc(34px + env(safe-area-inset-top));
   left: clamp(20px, 6.6vw, 96px);
   z-index: 5;
   display: flex;
@@ -173,8 +173,8 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
   gap: 24px;
-  min-height: 100svh;
-  padding: 110px clamp(56px, 6.6vw, 104px) 96px clamp(20px, 6.6vw, 96px);
+  min-height: calc(100svh - var(--dock, 0px));
+  padding: calc(110px + env(safe-area-inset-top)) clamp(56px, 6.6vw, 104px) 96px clamp(20px, 6.6vw, 96px);
 }
 
 .copy {
@@ -313,7 +313,7 @@
 
 .stage {
   position: relative;
-  height: min(74vh, 660px);
+  height: min(62svh, 560px);
   perspective: 1400px;
   z-index: 3;
   pointer-events: none;
@@ -672,20 +672,26 @@ html.motion .term-live {
 }
 
 @media (max-width: 600px) {
+  .hero,
+  .wrap {
+    min-height: 0;
+  }
+
   .site-header {
-    top: 18px;
+    top: calc(12px + env(safe-area-inset-top));
     font-size: 11.5px;
     gap: 6px;
   }
 
   .wrap {
-    padding: 52px 18px 74px;
+    padding: calc(42px + env(safe-area-inset-top)) 18px 16px;
+    gap: 0;
   }
 
   .stage {
     order: 0;
-    height: 372px;
-    margin: 0 -6px;
+    height: 168px;
+    margin: 0;
   }
 
   .eyebrow {
@@ -701,27 +707,25 @@ html.motion .term-live {
   }
 
   .apo {
-    left: -1%;
-    top: 2%;
-    width: 60%;
+    left: 0;
+    top: 0;
+    width: 52%;
   }
 
   .des {
-    left: 47%;
-    top: 13%;
-    width: 50%;
+    left: 46%;
+    top: 10px;
+    width: 42%;
   }
 
   .fan {
-    left: 28%;
-    top: 4%;
-    width: 48%;
+    display: none;
   }
 
   .term {
-    left: 6%;
-    width: 88%;
-    bottom: -2%;
+    left: 8%;
+    width: 84%;
+    bottom: 0;
   }
 
   .term-card {
@@ -729,8 +733,10 @@ html.motion .term-live {
   }
 
   .term pre {
-    min-height: 112px;
-    padding: 8px 12px 10px;
+    min-height: 0;
+    max-height: 58px;
+    padding: 6px 10px 8px;
+    overflow: hidden;
   }
 
   .term .bar {
@@ -738,31 +744,32 @@ html.motion .term-live {
   }
 
   .badge122 {
-    width: 70px;
-    height: 70px;
-    font-size: 10.5px;
+    width: 54px;
+    height: 54px;
+    font-size: 9px;
     right: -2%;
-    top: -2%;
+    top: -4%;
   }
 
   .badge122 b {
-    font-size: 20px;
+    font-size: 16px;
   }
 
   .hero h1 {
-    margin-top: 14px;
-    font-size: 38px;
-    line-height: 1.08;
+    margin-top: 8px;
+    font-size: 31px;
+    line-height: 1.05;
   }
 
   .sub {
-    font-size: 15px;
-    margin-top: 14px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    margin-top: 8px;
   }
 
   .cta-row {
-    margin-top: 22px;
-    gap: 10px;
+    margin-top: 14px;
+    gap: 8px;
   }
 
   .hero .btn-cta {
@@ -784,6 +791,11 @@ html.motion .term-live {
     background-size: 36px 36px;
   }
 
+  .marquee {
+    position: relative;
+    margin-top: 16px;
+  }
+
   .marquee .track {
     font-size: 11px;
     padding: 11px 0;
@@ -796,7 +808,7 @@ html.motion .term-live {
 
 @media (max-width: 380px) {
   .hero h1 {
-    font-size: 32px;
+    font-size: 27px;
   }
 
   .hero h1 .hl {

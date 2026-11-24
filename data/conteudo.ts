@@ -1,47 +1,49 @@
+export const beneficios = [
+  { numero: "351", legenda: "páginas na apostila" },
+  { numero: "24", legenda: "capítulos em ordem" },
+  { numero: "122", legenda: "desafios com validador" },
+  { numero: "4", legenda: "projetos completos" },
+] as const;
+
 export const paraQuem = {
-  titulo: "Essa página não é para todo mundo.",
+  titulo: "Para quem quer escrever Python de verdade.",
   e: [
-    "Quem nunca programou e quer começar do jeito certo, entendendo cada linha, sem pular de vídeo em vídeo.",
-    "Quem já fez curso, mas ficou com buracos na base e quer preencher de uma vez, em ordem.",
-    "Quem entende a teoria e trava na hora de escrever o código sozinho.",
-    "Quem quer chegar no que aparece em vaga júnior: funções, erros, arquivos, orientação a objetos, regex, datas, SQLite e testes.",
-    "Quem já escreve Python e quer entender o que acontece por baixo: geradores, decoradores, descritores, metaclasses e concorrência.",
+    "Nunca programou e quer começar em ordem, do primeiro print.",
+    "Já fez curso e ficou com buraco na base.",
+    "Entende a teoria e trava na hora de escrever sozinho.",
+    "Quer chegar em funções, arquivos, objetos, SQLite e testes.",
+    "Já escreve Python e quer ver geradores, decoradores e concorrência.",
   ],
   nao: [
-    "Quem procura curso em vídeo, mentoria ou aula ao vivo. Isto é apostila em PDF + desafios para você resolver no computador.",
-    'Quem quer certificado, promessa de emprego ou "ficar avançado em sete dias". Não tem certificado, e o ritmo sugerido dos desafios é de cerca de 26 semanas, no seu tempo.',
-    "Quem não quer instalar o Python nem escrever código. Sem isso, o material não funciona.",
-    "Quem já domina o Python avançado e só quer uma lista solta de problemas. Aqui a trilha é guiada, do zero ao projeto final, e a apostila também começa do começo.",
+    "Procura curso em vídeo, mentoria ou aula ao vivo.",
+    "Quer certificado ou promessa de emprego. Não tem certificado.",
+    "Não vai instalar o Python nem escrever código.",
   ],
-  fechamento:
-    "Se você se reconheceu no primeiro grupo, continua. Se o segundo descreve o que você está buscando, esta não é a sua compra — e tudo bem.",
+  fechamento: "Se o primeiro grupo descreve você, o próximo passo é o checkout.",
 } as const;
 
 export const dor = {
-  titulo: "Chega de pular de vídeo em vídeo sem entender o porquê das coisas.",
+  titulo: "Chega de vídeo sem escrever código.",
   paragrafos: [
-    "Você assiste a aula, copia o exemplo, sente que entendeu. No dia seguinte, na hora de fazer sozinho, a mente esvazia. Ou pior: você \"já fez um curso\", mas sempre encontra um buraco — funções até vão, arquivos travam, orientação a objetos vira um emaranhado, e o avançado (decoradores, concorrência, o que a documentação chama de metaprogramação) parece outro idioma.",
-    "Não falta conteúdo na internet. Falta uma ordem. Falta cada capítulo usar só o que o anterior já ensinou. E falta sentar e escrever o programa, com alguém (ou um corretor) dizendo se passou ou o que ainda não bate.",
-    "É isso que esta combinação faz. A apostila te leva do primeiro `print` até um orquestrador de etapas, com exemplos que rodam de verdade no seu computador. Os 122 desafios pegam o mesmo caminho e te obrigam a escrever o código — com gabarito para consultar depois de tentar, e um validador que confere um desafio, uma seção ou a trilha inteira.",
-    "No fim, você não \"viu Python\". Você tem um livro de referência, projetos que pode abrir e estudar linha por linha, e uma pasta com 122 arquivos que *você* preencheu.",
+    "Assistir e copiar o exemplo não fixa. No dia seguinte, a tela fica em branco.",
+    "A apostila vai do primeiro `print` ao orquestrador, em ordem. Os 122 desafios pedem o código. O gabarito espera a sua tentativa. O validador diz se passou.",
   ],
 } as const;
 
 export const apostila = {
-  titulo: "A apostila: 351 páginas, 24 capítulos, 4 projetos. Em ordem.",
+  titulo: "351 páginas. 24 capítulos. 4 projetos.",
   intro:
-    "Não é um resumo nem um caderno de anotações. É um livro: cada capítulo só usa o que os anteriores ensinaram. Você começa instalando o Python no Windows, no macOS ou no Linux, passa por decisões, laços, coleções, funções, arquivos, orientação a objetos, banco de dados e testes, e termina em metaprogramação, concorrência, algoritmos e um projeto final completo.",
-  recebeTitulo: "O que você recebe",
+    "Cada capítulo só usa o que o anterior ensinou. Do Windows, macOS ou Linux até objetos, SQLite, testes, concorrência e o projeto final.",
+  recebeTitulo: "O que chega na apostila",
   recebe: [
-    "O PDF *Aprenda Python de UMA VEZ POR TODAS*: 351 páginas, 24 capítulos em 7 partes, sumário clicável e marcadores de navegação.",
-    "Quadros de Conceito, Cuidado, Dica e Versão, para destacar o que importa e os erros mais comuns.",
-    "A pasta `codigos/`, com os exemplos de cada capítulo em arquivos `.py`, com o mesmo nome que aparece no livro. Toda saída impressa no PDF foi gerada rodando o código de verdade.",
-    "4 projetos guiados completos, cada um com README e testes: uma biblioteca com SQLite, um boletim a partir de CSV, uma API de livros com servidor local e o orquestrador de etapas do projeto final.",
-    "3 apêndices para o dia a dia: terminal, ambientes virtuais e `pip`; guia de mensagens de erro; documentação oficial e mapa de versões.",
+    "PDF *Aprenda Python de UMA VEZ POR TODAS*: 351 páginas, 24 capítulos em 7 partes, sumário clicável.",
+    "Quadros de Conceito, Cuidado, Dica e Versão.",
+    "Pasta `codigos/`, com os exemplos em `.py`. A saída impressa no PDF saiu do código rodando de verdade.",
+    "4 projetos com README e testes: biblioteca com SQLite, boletim em CSV, API de livros e o orquestrador final.",
+    "3 apêndices: terminal, `venv` e `pip`; guia de erros; documentação oficial e versões.",
   ],
-  conferido:
-    "Os exemplos foram conferidos automaticamente em Python 3.11, 3.13 e 3.15, sem internet, só com a biblioteca padrão. Nada de serviço pago, conta ou instalação extra.",
-  caminhoTitulo: "O caminho dos 24 capítulos, em 7 partes",
+  conferido: "Exemplos conferidos em Python 3.11, 3.13 e 3.15, offline, só com a biblioteca padrão.",
+  caminhoTitulo: "Os 24 capítulos, em 7 partes",
   partes: [
     {
       numero: "I",
@@ -112,29 +114,26 @@ export const apostila = {
 } as const;
 
 export const desafios = {
-  titulo: "Os 122 desafios: você escreve o código. O corretor te diz se passou.",
+  titulo: "122 desafios. O validador diz se passou.",
   intro:
-    "Não é uma lista solta de problemas. É uma trilha única, em 21 seções: cada uma só usa o que as anteriores ensinaram. Você começa no `print`, passa por arquivos, SQLite, testes e consumo de API, e termina em descritores, metaclasses, concorrência e um orquestrador de tarefas com threads.",
-  recebeTitulo: "O que você recebe",
+    "21 seções, do `print` ao orquestrador. Você preenche `001.py` até `122.py`. Cada seção só usa o que a anterior ensinou.",
+  recebeTitulo: "O que chega nos desafios",
   recebe: [
-    "O PDF dos desafios — enunciados, sem resposta.",
-    "O PDF do gabarito comentado: uma resposta e uma explicação para cada desafio, para abrir *depois* de tentar.",
-    "O PDF do manual: como instalar o Python, usar o terminal, rodar o validador e ler as mensagens quando o teste falha.",
-    "A pasta `suas-respostas/`, com 122 arquivos `.py` prontos para você preencher (`001.py` até `122.py`).",
+    "PDF dos enunciados, sem resposta.",
+    "PDF do gabarito comentado, para abrir *depois* de tentar.",
+    "PDF do manual: instalar o Python, usar o terminal e ler o validador.",
+    "Pasta `suas-respostas/`, com `001.py` até `122.py`.",
   ],
-  validadorTitulo: "O `validar.py`, o corretor automático",
+  validadorTitulo: "O `validar.py`",
   comandos: [
     { cmd: "python validar.py 3", efeito: "confere um desafio" },
-    { cmd: "python validar.py secao 4", efeito: "confere uma seção inteira" },
+    { cmd: "python validar.py secao 4", efeito: "confere uma seção" },
     { cmd: "python validar.py todos", efeito: "confere os 122" },
-    { cmd: "python validar.py placar", efeito: "mostra o seu progresso, seção por seção" },
+    { cmd: "python validar.py placar", efeito: "mostra o progresso" },
   ],
   comportamento:
-    'Os testes conferem comportamento, não só a saída de um exemplo: casos de borda, entradas inválidas e, quando o enunciado pede, regras de código ("sem usar `if`", por exemplo). O feedback aparece em português.',
-  trilha:
-    "Do zero (seções 1 e 2: o computador obedece, contas) ao iniciante (escolhas, repetir, palavras, listas, tuplas, conjuntos e dicionários), ao intermediário (funções, arquivos e linha de comando, objetos, Python idiomático, decoradores, regex, datas, SQLite, testes) e aos três primeiros projetos: um conversor de moedas que consome API, um gerenciador de tarefas de terminal com banco de dados e um relatório financeiro a partir de CSV. Na parte avançada (20 desafios): iteradores, `itertools` e `functools`; modelo de dados e metaprogramação; algoritmos; `threading` e `asyncio`. No fim, o projeto 122: um orquestrador de tarefas com dependências, prioridades, tentativas e execução em paralelo.",
-  ritmo:
-    "O próprio material sugere um ritmo de cerca de 26 semanas. Sem pressa. O ponto é não pular seção.",
+    "Os testes olham o comportamento: casos de borda, entrada inválida e, quando o enunciado pede, regra de código. O retorno vem em português.",
+  ritmo: "O material sugere cerca de 26 semanas. O ponto é não pular seção.",
   mapaTitulo: "As 21 seções, em ordem",
 } as const;
 
@@ -241,25 +240,31 @@ export const secoes: Secao[] = [
 ];
 
 export const combinacao = {
-  titulo: "A apostila ensina. Os desafios cobram. Os dois se encaixam.",
+  titulo: "A apostila ensina. Os desafios cobram.",
   paragrafos: [
-    "Os dois materiais seguem o mesmo caminho: do primeiro `print` ao orquestrador. Você lê o capítulo, roda os exemplos, e na hora de firmar a mão abre o desafio daquele assunto. Se travar de verdade, consulta o gabarito daquele item — e reescreve com as suas palavras.",
-    "A apostila é o produto desta página, por R$ 37,00. No checkout, aparece o convite para levar também os 100+ desafios por mais R$ 7,00. É o mesmo material que, sozinho na loja, custa R$ 17,00. Os desafios já chegam marcados no checkout; se quiser só a apostila, é só desmarcar.",
-    "Os dois exigem a mesma base: um computador, Python 3.11 ou mais novo, e um editor de texto. O primeiro capítulo da apostila e o manual dos desafios explicam a instalação.",
+    "Os dois seguem o mesmo caminho, do primeiro `print` ao orquestrador. Lê o capítulo, roda o exemplo, abre o desafio daquele assunto.",
+    "Travou de verdade? Consulta o gabarito daquele item e reescreve com as suas palavras.",
+    "Você precisa de um computador, Python 3.11 ou mais novo, e um editor de texto.",
   ],
   passos: ["Capítulo da apostila", "Arquivo em suas-respostas/", "validar.py"],
-  cta: "Quero a apostila — e ver os desafios por R$ 7",
-  apoio:
-    "Os 122 desafios já vêm marcados no checkout por mais R$ 7,00 (dá para desmarcar). Pagamento por PIX ou cartão. O acesso é liberado na hora, depois da confirmação.",
+  cta: "Quero a apostila e os 122 desafios",
+  apoio: "Combo por R$ 44,00. PIX ou cartão. Acesso liberado na hora, depois da confirmação.",
 } as const;
 
 export const autor = {
-  titulo: "Quem escreveu isso",
+  titulo: "Quem escreveu",
   paragrafos: [
-    "Eu sou o Vítor H. Cesar, desenvolvedor full stack. Fui front-end lead na Astrofy, uma plataforma de automação de vendas e de canais premium no Telegram. Fora isso, construo produtos como o Raytickets e o Shorts10x, e estou no 8º período de Ciência da Computação.",
-    "Escrevi a apostila e os desafios do jeito que eu gostaria de ter estudado: em ordem, com exemplo que roda, com projeto que se pode abrir no computador, e com prática que não deixa dúvida se o código passou ou não.",
+    "Vítor H. Cesar, desenvolvedor Full Stack. Mais de 25 projetos de API e automação.",
+    "A apostila e os desafios seguem essa mesma prática: exemplo que roda, projeto para abrir no computador, validador que diz se passou.",
   ],
-  suporte: "Se precisar de suporte depois da compra, o canal é o Instagram",
+  feitos: [
+    { titulo: "Voz com IA", detalhe: "Integração em Python de ligações que a IA atende." },
+    { titulo: "Pix", detalhe: "Gateway ponta a ponta, com filas (Redis/BullMQ) e Docker." },
+    { titulo: "Fluxos", detalhe: "Editor visual com React Flow, num SaaS com mais de 1.000 usuários ativos." },
+    { titulo: "WhatsApp", detalhe: "CRM de atendimento com IA." },
+    { titulo: "E-commerce", detalhe: "E-commerce e automações." },
+  ],
+  suporte: "Suporte depois da compra, no Instagram",
   assinatura: "Vítor H. Cesar · Desenvolvedor Full Stack",
 } as const;
 
@@ -268,28 +273,23 @@ export const depoimentosSecao = {
 } as const;
 
 export const oferta = {
-  titulo: "O que você leva hoje",
-  apostilaNome: "Aprenda Python de UMA VEZ POR TODAS",
-  de: "R$ 69,90",
-  por: "R$ 37,00",
-  bumpIntro: "No checkout, já vem marcado junto (dá para desmarcar):",
-  bumpNome: "100+ desafios de Python para ficar AVANÇADO",
-  bumpPreco: "R$ 7,00",
-  bumpNota: "o mesmo material custa R$ 17,00 se for comprado sozinho",
-  total: "Se levar os dois, o total fica em **R$ 44,00**.",
+  titulo: "Leve o combo inteiro",
+  nome: "Apostila + 122 desafios",
+  preco: "R$ 44,00",
+  itens: [
+    "PDF da apostila, 351 páginas e 24 capítulos, com a pasta `codigos/`.",
+    "122 desafios, gabarito comentado, manual, pasta `suas-respostas/` e o `validar.py`.",
+  ],
   entrega:
-    "Você recebe os arquivos na conta, depois da confirmação do pagamento — apostila em PDF com a pasta de códigos; desafios em PDF (enunciados, gabarito e manual) com a pasta `suas-respostas/` e o validador.",
-  pagamento: "Pagamento seguro, por PIX ou cartão. Acesso liberado na hora após o pagamento.",
-  cta: "Ir para o checkout por R$ 37",
-  apoio: "Os 122 desafios já vêm marcados no checkout por mais R$ 7,00 (dá para desmarcar).",
-  selos: ["Pagamento seguro", "Acesso na hora", "PIX ou cartão"],
+    "Os arquivos entram na conta depois da confirmação: apostila em PDF com os códigos, desafios em PDF com gabarito e manual, mais o validador.",
+  pagamento: "PIX ou cartão. Acesso liberado na hora após o pagamento.",
+  cta: "Ir para o checkout por R$ 44",
+  selos: ["PIX ou cartão", "Acesso na hora"],
 } as const;
 
 export const ctaFinal = {
-  titulo: "Se faz sentido para você, o próximo passo é o checkout.",
-  texto:
-    "A apostila por R$ 37,00 — de R$ 69,90. No pagamento, os 122 desafios já vêm junto por mais R$ 7,00 — desmarque se quiser só a apostila. Você lê, escreve, confere. Do primeiro `print` ao projeto final.",
+  titulo: "Comece pelo checkout.",
+  texto: "Apostila e 122 desafios por R$ 44,00. Você lê, escreve e confere. Do primeiro `print` ao projeto final.",
   cta: "Começar agora no checkout",
-  apoio:
-    "Pagamento seguro, por PIX ou cartão. Acesso liberado na hora após o pagamento. Suporte no Instagram",
+  apoio: "PIX ou cartão. Acesso liberado na hora após o pagamento. Suporte no Instagram",
 } as const;

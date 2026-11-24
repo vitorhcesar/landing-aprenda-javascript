@@ -14,12 +14,14 @@ export function Caixas({ tamanho = "md" }: { tamanho?: keyof typeof tamanhos }) 
       <Image
         src={caixaApostila}
         alt="Caixa da apostila Aprenda Python de UMA VEZ POR TODAS"
+        quality={100}
         sizes={tamanhos[tamanho]}
         className={`${width} h-auto`}
       />
       <Image
         src={caixaDesafios}
         alt="Caixa dos 100+ desafios de Python"
+        quality={100}
         sizes={tamanhos[tamanho]}
         className={`${width} h-auto`}
       />

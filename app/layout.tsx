@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { Consentimento } from "@/components/consentimento";
 import { getSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "@/data/site";
 import "./globals.css";
 
@@ -36,17 +37,28 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16.png", type: "image/png", sizes: "16x16" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon-180.png", sizes: "180x180" }],
+    other: [{ rel: "manifest", url: "/site.webmanifest" }],
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1426",
+  themeColor: "#13213C",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={plusJakarta.variable}>
+    <html lang="pt-BR" className={plusJakarta.variable} suppressHydrationWarning>
       <body className="font-sans antialiased">
         <Script id="motion-class" strategy="beforeInteractive">
           {`try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion")}}catch(e){}`}
@@ -55,6 +67,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Ir para o conteúdo
         </a>
         <main id="conteudo">{children}</main>
+        <Consentimento />
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
         </noscript>

@@ -7,29 +7,24 @@ import { oferta } from "@/data/conteudo";
 
 export function Oferta() {
   return (
-    <Section id="oferta" title={oferta.titulo} className="bg-[#101c34]">
-      <div className="grid items-center gap-8 lg:grid-cols-[320px_minmax(0,1fr)]">
+    <Section id="oferta" nome="oferta" title={oferta.titulo} className="bg-[#101c34]">
+      <div className="grid items-center gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
         <Reveal>
           <Caixas />
         </Reveal>
         <Reveal>
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div>
-              <h3 className="text-2xl font-extrabold">{oferta.apostilaNome}</h3>
-              <p className="mt-2 text-lg text-soft">
-                De <s className="text-soft/70">{oferta.de}</s> por{" "}
-                <strong className="text-3xl font-extrabold text-cta">{oferta.por}</strong>.
-              </p>
+              <h3 className="text-2xl font-extrabold">{oferta.nome}</h3>
+              <p className="mt-2 text-5xl font-extrabold tracking-[-0.04em] text-cta">{oferta.preco}</p>
             </div>
-            <div className="rounded-2xl border border-accent/20 bg-ink p-5">
-              <p className="text-sm text-soft">{oferta.bumpIntro}</p>
-              <h3 className="mt-2 text-xl font-extrabold">{oferta.bumpNome}</h3>
-              <p className="mt-2 text-soft">
-                Por mais <strong className="text-2xl font-extrabold text-white">{oferta.bumpPreco}</strong>{" "}
-                ({oferta.bumpNota}).
-              </p>
-            </div>
-            <Copy text={oferta.total} />
+            <ul className="space-y-3">
+              {oferta.itens.map((item) => (
+                <li key={item} className="text-[16px] leading-relaxed text-soft">
+                  <Rich text={item} />
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </div>
@@ -47,12 +42,7 @@ export function Oferta() {
         </div>
       </Reveal>
       <Reveal>
-        <div className="flex flex-col items-start gap-4">
-          <CtaLink>{oferta.cta}</CtaLink>
-          <p className="max-w-xl text-sm leading-relaxed text-soft">
-            <Rich text={oferta.apoio} />
-          </p>
-        </div>
+        <CtaLink local="preco">{oferta.cta}</CtaLink>
       </Reveal>
     </Section>
   );

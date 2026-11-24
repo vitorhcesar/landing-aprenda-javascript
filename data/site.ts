@@ -8,14 +8,14 @@ export const INSTAGRAM_HANDLE = "@vitorhugo.cesar";
 export const SITE_TITLE = "Aprenda Python de uma vez por todas";
 
 export const SITE_DESCRIPTION =
-  "Pratique com 122 desafios que te dizem, na hora, se o código passou. Apostila em PDF por R$ 37,00. Os desafios já vêm marcados no checkout por mais R$ 7,00.";
+  "Apostila de Python em PDF e 122 desafios com correção automática. O combo sai por R$ 44,00.";
+
+export const SITE_URL = "https://aprenda-python.vitorhcesar.com.br";
 
 export function getSiteUrl() {
-  const production = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  const current = process.env.VERCEL_URL;
-  if (process.env.VERCEL_ENV === "production" && production) {
-    return `https://${production}`;
+  const preview = process.env.VERCEL_URL;
+  if (process.env.VERCEL_ENV === "preview" && preview) {
+    return `https://${preview}`;
   }
-  if (current) return `https://${current}`;
-  return "http://localhost:3000";
+  return SITE_URL;
 }

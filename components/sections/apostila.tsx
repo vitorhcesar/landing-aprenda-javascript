@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { Caixas } from "@/components/caixas";
 import { Gallery } from "@/components/gallery";
 import { Copy, Rich } from "@/components/rich-text";
 import { Reveal } from "@/components/reveal";
@@ -7,22 +5,17 @@ import { Section } from "@/components/section";
 import { apostila } from "@/data/conteudo";
 import { paginasApostila } from "@/data/paginas";
 
-const orquestrador = paginasApostila.find((pagina) => pagina.legenda === "Orquestrador");
-
 export function Apostila() {
   return (
     <Section id="apostila" title={apostila.titulo} className="bg-ink">
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
-        <Reveal>
-          <div className="space-y-4">
-            <Copy text={apostila.intro} />
-            <Copy text={apostila.conferido} />
-          </div>
-        </Reveal>
-        <Reveal>
-          <Caixas />
-        </Reveal>
-      </div>
+      <Reveal>
+        <div className="max-w-3xl space-y-4">
+          <Copy text={apostila.intro} />
+          <Copy text={apostila.conferido} />
+        </div>
+      </Reveal>
+
+      <Gallery items={[...paginasApostila]} label="Páginas da apostila" />
 
       <Reveal>
         <div className="rounded-3xl border border-accent/20 bg-navy/70 p-6 md:p-8">
@@ -74,24 +67,6 @@ export function Apostila() {
           ))}
         </ul>
       </Reveal>
-
-      {orquestrador ? (
-        <Reveal>
-          <figure className="mx-auto max-w-xl overflow-hidden rounded-2xl border border-accent/20 bg-white">
-            <Image
-              src={orquestrador.imagem}
-              alt={orquestrador.alt}
-              sizes="(max-width: 768px) 92vw, 560px"
-              className="h-auto w-full"
-            />
-            <figcaption className="bg-navy px-4 py-3 text-sm font-bold text-soft">
-              {orquestrador.legenda}
-            </figcaption>
-          </figure>
-        </Reveal>
-      ) : null}
-
-      <Gallery items={[...paginasApostila]} label="Páginas da apostila" />
     </Section>
   );
 }
