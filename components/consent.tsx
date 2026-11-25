@@ -4,9 +4,9 @@ import Script from "next/script";
 import { useEffect, useState } from "react";
 import { CHECKOUT_URL } from "@/data/site";
 
-const CHAVE = "aprenda-python-cookies";
+const STORAGE_KEY = "aprenda-python-cookies";
 
-type Escolha = "aceito" | "recusado" | "pendente";
+type Choice = "accepted" | "declined" | "pending";
 
 declare global {
   interface Window {
@@ -14,30 +14,32 @@ declare global {
   }
 }
 
-function idDoPixel() {
+function pixelIdFromEnv() {
   const id = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
   return /^\d{5,20}$/.test(id) ? id : "";
 }
 
-function lerEscolha(): Escolha {
+function readChoice(): Choice {
   try {
-    const valor = localStorage.getItem(CHAVE);
-    if (valor === "aceito" || valor === "recusado") return valor;
+    const stored = localStorage.getItem(STORAGE_KEY);
+    // Valores antigos continuam válidos para não pedir o consentimento de novo.
+    if (stored === "accepted" || stored === "aceito") return "accepted";
+    if (stored === "declined" || stored === "recusado") return "declined";
   } catch {
-    return "pendente";
+    return "pending";
   }
-  return "pendente";
+  return "pending";
 }
 
-function gravarEscolha(valor: Exclude<Escolha, "pendente">) {
+function saveChoice(stored: Exclude<Choice, "pending">) {
   try {
-    localStorage.setItem(CHAVE, valor);
+    localStorage.setItem(STORAGE_KEY, stored);
   } catch {
     // a escolha segue no estado da página
   }
 }
 
-function scriptDoPixel(pixelId: string) {
+function pixelScript(pixelId: string) {
   return `
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -53,155 +55,155 @@ fbq('track', 'ViewContent', {content_name: 'Aprenda Python de uma vez por todas'
 `.trim();
 }
 
-export function Consentimento() {
-  const pixelId = idDoPixel();
-  const [escolha, setEscolha] = useState<Escolha | "inicial">("inicial");
-  const [pronto, setPronto] = useState(false);
-  const [heroNaTela, setHeroNaTela] = useState(true);
-  const [reduzMovimento, setReduzMovimento] = useState(false);
-  const [barraPresente, setBarraPresente] = useState(false);
-  const [barraVisivel, setBarraVisivel] = useState(false);
+export function Consent() {
+  const pixelId = pixelIdFromEnv();
+  const [choice, setChoice] = useState<Choice | "initial">("initial");
+  const [ready, setReady] = useState(false);
+  const [heroOnScreen, setHeroOnScreen] = useState(true);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [barMounted, setBarMounted] = useState(false);
+  const [barVisible, setBarVisible] = useState(false);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setEscolha(pixelId ? lerEscolha() : "recusado");
+      setChoice(pixelId ? readChoice() : "declined");
     }, 0);
     return () => window.clearTimeout(timer);
   }, [pixelId]);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const aplicar = () => setReduzMovimento(media.matches);
-    aplicar();
-    media.addEventListener("change", aplicar);
-    return () => media.removeEventListener("change", aplicar);
+    const apply = () => setReduceMotion(media.matches);
+    apply();
+    media.addEventListener("change", apply);
+    return () => media.removeEventListener("change", apply);
   }, []);
 
   useEffect(() => {
-    const alvo = document.querySelector<HTMLElement>("[data-cta='hero']");
-    if (!alvo) return;
+    const target = document.querySelector<HTMLElement>("[data-cta='hero']");
+    if (!target) return;
 
     const observer = new IntersectionObserver(([entry]) => {
-      setHeroNaTela(Boolean(entry?.isIntersecting));
+      setHeroOnScreen(Boolean(entry?.isIntersecting));
     });
-    observer.observe(alvo);
+    observer.observe(target);
     return () => observer.disconnect();
   }, []);
 
-  const mostrarBanner = Boolean(pixelId) && escolha === "pendente";
-  const pedirBarra = !mostrarBanner && !heroNaTela;
+  const showBanner = Boolean(pixelId) && choice === "pending";
+  const wantBar = !showBanner && !heroOnScreen;
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (reduzMovimento) {
-        setBarraPresente(pedirBarra);
-        setBarraVisivel(pedirBarra);
+      if (reduceMotion) {
+        setBarMounted(wantBar);
+        setBarVisible(wantBar);
         return;
       }
-      if (pedirBarra) {
-        setBarraPresente(true);
+      if (wantBar) {
+        setBarMounted(true);
         return;
       }
-      setBarraVisivel(false);
+      setBarVisible(false);
     }, 0);
     return () => window.clearTimeout(timer);
-  }, [pedirBarra, reduzMovimento]);
+  }, [wantBar, reduceMotion]);
 
   useEffect(() => {
-    if (reduzMovimento || !barraPresente || !pedirBarra) return;
-    let segundo = 0;
-    const primeiro = window.requestAnimationFrame(() => {
-      segundo = window.requestAnimationFrame(() => setBarraVisivel(true));
+    if (reduceMotion || !barMounted || !wantBar) return;
+    let second = 0;
+    const first = window.requestAnimationFrame(() => {
+      second = window.requestAnimationFrame(() => setBarVisible(true));
     });
     return () => {
-      window.cancelAnimationFrame(primeiro);
-      window.cancelAnimationFrame(segundo);
+      window.cancelAnimationFrame(first);
+      window.cancelAnimationFrame(second);
     };
-  }, [barraPresente, pedirBarra, reduzMovimento]);
+  }, [barMounted, wantBar, reduceMotion]);
 
   useEffect(() => {
-    if (pedirBarra || reduzMovimento || !barraPresente) return;
-    const timer = window.setTimeout(() => setBarraPresente(false), 280);
+    if (wantBar || reduceMotion || !barMounted) return;
+    const timer = window.setTimeout(() => setBarMounted(false), 280);
     return () => window.clearTimeout(timer);
-  }, [pedirBarra, reduzMovimento, barraPresente]);
+  }, [wantBar, reduceMotion, barMounted]);
 
   useEffect(() => {
-    const dock = document.getElementById("dock-fixo");
+    const dock = document.getElementById("sticky-dock");
     if (!dock) return;
 
-    const medir = () => {
+    const measure = () => {
       document.documentElement.style.setProperty("--dock", `${dock.offsetHeight}px`);
     };
 
-    medir();
-    const observer = new ResizeObserver(medir);
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(dock);
     return () => {
       observer.disconnect();
-      if (!document.getElementById("dock-fixo")) {
+      if (!document.getElementById("sticky-dock")) {
         document.documentElement.style.setProperty("--dock", "0px");
       }
     };
-  }, [escolha, barraPresente]);
+  }, [choice, barMounted]);
 
   useEffect(() => {
-    if (escolha !== "aceito") return;
+    if (choice !== "accepted") return;
     const timer = window.setInterval(() => {
       if (!window.fbq) return;
-      setPronto(true);
+      setReady(true);
       window.clearInterval(timer);
     }, 100);
     return () => window.clearInterval(timer);
-  }, [escolha]);
+  }, [choice]);
 
   useEffect(() => {
-    if (!pronto) return;
+    if (!ready) return;
 
-    const vistos = new Set<string>();
+    const seenSections = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const nome = (entry.target as HTMLElement).dataset.secao;
-          if (!nome || vistos.has(nome)) return;
-          vistos.add(nome);
-          window.fbq?.("trackCustom", "SectionView", { section_name: nome });
+          const sectionName = (entry.target as HTMLElement).dataset.section;
+          if (!sectionName || seenSections.has(sectionName)) return;
+          seenSections.add(sectionName);
+          window.fbq?.("trackCustom", "SectionView", { section_name: sectionName });
           observer.unobserve(entry.target);
         });
       },
       { threshold: 0.35 },
     );
 
-    document.querySelectorAll<HTMLElement>("[data-secao]").forEach((elemento) => observer.observe(elemento));
+    document.querySelectorAll<HTMLElement>("[data-section]").forEach((element) => observer.observe(element));
 
-    const noClique = (event: MouseEvent) => {
-      const alvo = (event.target as Element | null)?.closest?.("[data-cta]");
-      const local = alvo?.getAttribute("data-cta");
-      if (!local) return;
-      window.fbq?.("track", "InitiateCheckout", { cta_location: local });
+    const onPurchaseClick = (event: MouseEvent) => {
+      const target = (event.target as Element | null)?.closest?.("[data-cta]");
+      const location = target?.getAttribute("data-cta");
+      if (!location) return;
+      window.fbq?.("track", "InitiateCheckout", { cta_location: location });
     };
 
-    document.addEventListener("click", noClique, true);
+    document.addEventListener("click", onPurchaseClick, true);
     return () => {
       observer.disconnect();
-      document.removeEventListener("click", noClique, true);
+      document.removeEventListener("click", onPurchaseClick, true);
     };
-  }, [pronto]);
+  }, [ready]);
 
-  function escolher(valor: Exclude<Escolha, "pendente">) {
-    gravarEscolha(valor);
-    setEscolha(valor);
+  function choose(stored: Exclude<Choice, "pending">) {
+    saveChoice(stored);
+    setChoice(stored);
   }
 
   return (
     <>
-      {pixelId && escolha === "aceito" ? (
-        <Script id="meta-pixel" strategy="afterInteractive" onLoad={() => setPronto(true)}>
-          {scriptDoPixel(pixelId)}
+      {pixelId && choice === "accepted" ? (
+        <Script id="meta-pixel" strategy="afterInteractive" onLoad={() => setReady(true)}>
+          {pixelScript(pixelId)}
         </Script>
       ) : null}
-      <div id="dock-fixo" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col">
-        {mostrarBanner ? (
+      <div id="sticky-dock" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col">
+        {showBanner ? (
           <div
             role="region"
             aria-label="Consentimento de cookies"
@@ -215,14 +217,14 @@ export function Consentimento() {
                 <button
                   type="button"
                   className="min-h-11 flex-1 rounded-xl border border-white/20 px-4 text-sm font-extrabold text-white sm:flex-none md:flex-1"
-                  onClick={() => escolher("recusado")}
+                  onClick={() => choose("declined")}
                 >
                   Recusar
                 </button>
                 <button
                   type="button"
                   className="min-h-11 flex-1 rounded-xl bg-cta px-4 text-sm font-extrabold text-ink sm:flex-none md:flex-1"
-                  onClick={() => escolher("aceito")}
+                  onClick={() => choose("accepted")}
                 >
                   Aceitar
                 </button>
@@ -230,17 +232,17 @@ export function Consentimento() {
             </div>
           </div>
         ) : null}
-        {mostrarBanner ? (
+        {showBanner ? (
           <div aria-hidden="true" className="bg-[#0b1426] md:hidden" style={{ height: "env(safe-area-inset-bottom)" }} />
         ) : null}
-        {barraPresente ? (
+        {barMounted ? (
           <div
-            className={`cta-flutuante flex justify-center px-5 pt-3 md:hidden${barraVisivel ? " esta-visivel" : ""}`}
+            className={`floating-cta flex justify-center px-5 pt-3 md:hidden${barVisible ? " is-visible" : ""}`}
             style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
           >
             <div
               aria-hidden="true"
-              className="cta-flutuante-fundo"
+              className="floating-cta-backdrop"
               style={{
                 backgroundImage:
                   "linear-gradient(to top, #0b1426 0, #0b1426 max(0.75rem, env(safe-area-inset-bottom)), rgba(11,20,38,0.94) calc(max(0.75rem, env(safe-area-inset-bottom)) + 12px), rgba(11,20,38,0) 100%)",
@@ -249,9 +251,9 @@ export function Consentimento() {
             <a
               className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full bg-cta px-6 text-base font-extrabold text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
               href={CHECKOUT_URL}
-              data-cta="rodape-fixo"
-              aria-hidden={barraVisivel ? undefined : true}
-              tabIndex={barraVisivel ? undefined : -1}
+              data-cta="sticky-bar"
+              aria-hidden={barVisible ? undefined : true}
+              tabIndex={barVisible ? undefined : -1}
             >
               <span className="whitespace-nowrap">Quero a apostila por R$ 37</span>
               <svg

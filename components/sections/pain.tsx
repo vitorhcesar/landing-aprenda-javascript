@@ -1,16 +1,16 @@
 import { Copy } from "@/components/rich-text";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
-import { TerminalDor } from "@/components/terminal-dor";
-import { dor } from "@/data/conteudo";
+import { PainTerminal } from "@/components/pain-terminal";
+import { pain } from "@/data/content";
 
-export function Dor() {
+export function Pain() {
   return (
-    <Section id="dor" title={dor.titulo} className="bg-[#101c34]">
+    <Section id="pain" title={pain.title} className="bg-[#101c34]">
       <Reveal>
         <div className="max-w-3xl space-y-4">
-          {dor.paragrafos.map((paragrafo) => (
-            <Copy key={paragrafo} text={paragrafo} />
+          {pain.paragraphs.map((paragraph) => (
+            <Copy key={paragraph} text={paragraph} />
           ))}
         </div>
       </Reveal>
@@ -31,7 +31,7 @@ export function Dor() {
             </span>
           </div>
         </div>
-        <TerminalDor />
+        <PainTerminal />
       </div>
     </Section>
   );

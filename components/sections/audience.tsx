@@ -1,24 +1,24 @@
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
-import { paraQuem } from "@/data/conteudo";
+import { audience } from "@/data/content";
 import type { ReactNode } from "react";
 
-function Icone({
-  tom,
+function MarkIcon({
+  tone,
   className = "",
 }: {
-  tom: "sim" | "nao";
+  tone: "yes" | "no";
   className?: string;
 }) {
-  const sim = tom === "sim";
+  const yes = tone === "yes";
   return (
     <svg
       viewBox="0 0 20 20"
       aria-hidden="true"
-      className={`h-5 w-5 shrink-0 ${sim ? "text-ok" : "text-[#ff8f6b]"} ${className}`}
+      className={`h-5 w-5 shrink-0 ${yes ? "text-ok" : "text-[#ff8f6b]"} ${className}`}
     >
       <circle cx="10" cy="10" r="9" fill="currentColor" fillOpacity="0.16" />
-      {sim ? (
+      {yes ? (
         <path
           d="M6 10.3 8.7 13 14.2 7.2"
           fill="none"
@@ -40,24 +40,21 @@ function Icone({
   );
 }
 
-function Lista({
-  itens,
-  tom,
+function List({
+  items,
+  tone,
 }: {
-  itens: readonly string[];
-  tom: "sim" | "nao";
+  items: readonly string[];
+  tone: "yes" | "no";
 }) {
-  const rotulo = tom === "sim" ? "Inclui: " : "Não inclui: ";
+  const label = tone === "yes" ? "Inclui: " : "Não inclui: ";
   return (
     <ul className="mt-5 space-y-3">
-      {itens.map((item) => (
-        <li
-          key={item}
-          className="flex gap-3 text-[16px] leading-relaxed text-soft"
-        >
-          <Icone tom={tom} className="mt-0.5" />
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-soft">
+          <MarkIcon tone={tone} className="mt-0.5" />
           <span>
-            <span className="sr-only">{rotulo}</span>
+            <span className="sr-only">{label}</span>
             {item}
           </span>
         </li>
@@ -66,48 +63,43 @@ function Lista({
   );
 }
 
-function tituloComMarca(): ReactNode {
-  const marca = "de verdade";
-  const indice = paraQuem.titulo.indexOf(marca);
-  const resto = paraQuem.titulo.slice(indice + marca.length);
-  const ponto = resto.startsWith(".") ? "." : "";
-  const depois = ponto ? resto.slice(ponto.length) : resto;
+function titleWithMark(): ReactNode {
+  const mark = "de verdade";
+  const index = audience.title.indexOf(mark);
+  const rest = audience.title.slice(index + mark.length);
+  const period = rest.startsWith(".") ? "." : "";
+  const after = period ? rest.slice(period.length) : rest;
   return (
     <>
-      {paraQuem.titulo.slice(0, indice)}
-      <span className="marca">
-        {marca}
-        {ponto}
+      {audience.title.slice(0, index)}
+      <span className="mark">
+        {mark}
+        {period}
       </span>
-      {depois}
+      {after}
     </>
   );
 }
 
-export function ParaQuem() {
+export function Audience() {
   return (
-    <Section
-      id="dentro"
-      nome="para-quem"
-      title={tituloComMarca()}
-      className="bg-ink"
-    >
+    <Section id="audience" name="audience" title={titleWithMark()} className="bg-ink">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Reveal>
           <article className="h-full rounded-3xl border border-ok/40 bg-navy/80 p-6 md:p-8">
             <h3 className="flex items-center gap-3 text-xl font-extrabold text-ok">
-              <Icone tom="sim" />É para quem
+              <MarkIcon tone="yes" />É para quem
             </h3>
-            <Lista itens={paraQuem.e} tom="sim" />
+            <List items={audience.included} tone="yes" />
           </article>
         </Reveal>
         <Reveal delay={0.08}>
           <article className="h-full rounded-3xl border border-[#ff8f6b]/45 bg-[#101a30] p-6 md:p-8">
             <h3 className="flex items-center gap-3 text-xl font-extrabold text-[#ff8f6b]">
-              <Icone tom="nao" />
+              <MarkIcon tone="no" />
               Não é para quem
             </h3>
-            <Lista itens={paraQuem.nao} tom="nao" />
+            <List items={audience.excluded} tone="no" />
           </article>
         </Reveal>
       </div>

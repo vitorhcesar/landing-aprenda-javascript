@@ -9,7 +9,7 @@ type OrientationWithPermission = {
 export function HeroEffects() {
   useEffect(() => {
     if (!document.documentElement.classList.contains("motion")) return;
-    const hero = document.getElementById("topo");
+    const hero = document.getElementById("top");
     if (!hero) return;
 
     let tx = 0.5;

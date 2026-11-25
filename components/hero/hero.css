@@ -408,22 +408,22 @@
   }
 }
 
-.apo {
+.product {
   left: 22%;
   top: 2%;
   width: 56%;
   transform: translateZ(80px) translateY(calc(var(--sy) * -0.18px));
 }
 
-.des {
+.challenges {
   left: 52%;
   top: 15%;
   width: 41%;
   transform: translateZ(30px) translateY(calc(var(--sy) * -0.1px));
 }
 
-.apo img,
-.des img {
+.product img,
+.challenges img {
   width: 100%;
   height: auto;
   display: block;
@@ -434,7 +434,7 @@
   animation: float 6s ease-in-out infinite;
 }
 
-.des .float {
+.challenges .float {
   animation-duration: 7.5s;
   animation-delay: -2s;
 }
@@ -693,8 +693,8 @@ html.motion .term-live {
     display: none;
   }
 
-  .layer.apo,
-  .layer.des {
+  .layer.product,
+  .layer.challenges {
     position: relative;
     top: auto;
     right: auto;
@@ -705,7 +705,7 @@ html.motion .term-live {
   }
 
   .float,
-  .des .float {
+  .challenges .float {
     animation: none;
   }
 
@@ -717,20 +717,20 @@ html.motion .term-live {
     display: none;
   }
 
-  .apo {
+  .product {
     order: 1;
     width: 68%;
     z-index: 2;
   }
 
-  .des {
+  .challenges {
     order: 2;
     width: 44%;
     z-index: 1;
   }
 
-  .apo img,
-  .des img {
+  .product img,
+  .challenges img {
     filter: drop-shadow(0 12px 16px rgba(3, 8, 20, 0.45));
   }
 

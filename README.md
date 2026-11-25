@@ -18,8 +18,8 @@ O site publicado fica em https://aprenda-python.vitorhcesar.com.br. Essa é a co
 ## Onde editar
 
 - Checkout de todos os botões: `data/site.ts`
-- Textos da página: `data/conteudo.ts` e `data/faq.ts`
-- Depoimentos: `data/depoimentos.ts`. A lista vazia esconde a seção. Foto, se houver, fica em `public/` e o caminho entra no campo `foto`.
+- Textos da página: `data/content.ts` e `data/faq.ts`
+- Depoimentos: `data/testimonials.ts`. A lista vazia esconde a seção. Foto, se houver, fica em `public/` e o caminho entra no campo `photo`.
 - Ícones do site: pasta `public/` (`favicon.ico`, PNGs, SVG, apple touch icon e `site.webmanifest`).
 
 ## Pixel da Meta
@@ -33,4 +33,4 @@ Eventos, todos depois do aceite:
 - `PageView`, quando o pixel carrega.
 - `ViewContent`, na página da apostila.
 - `SectionView` (evento customizado), uma vez por seção que entra na tela, com `section_name`.
-- `InitiateCheckout`, no clique de cada botão de compra, com `cta_location`: `hero`, `combinacao`, `preco`, `final` ou `rodape-fixo`.
+- `InitiateCheckout`, no clique de cada botão de compra, com `cta_location`: `hero`, `study-method`, `price`, `final` ou `sticky-bar`.

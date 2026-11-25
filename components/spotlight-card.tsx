@@ -2,7 +2,7 @@
 
 import { useRef, type PointerEvent, type ReactNode } from "react";
 
-export function CartaoSpotlight({
+export function SpotlightCard({
   children,
   className = "",
 }: {
@@ -11,7 +11,7 @@ export function CartaoSpotlight({
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
-  function mover(event: PointerEvent<HTMLDivElement>) {
+  function onMove(event: PointerEvent<HTMLDivElement>) {
     const el = ref.current;
     if (!el || !document.documentElement.classList.contains("motion")) return;
     const rect = el.getBoundingClientRect();
@@ -20,7 +20,7 @@ export function CartaoSpotlight({
     el.style.setProperty("--my", ((event.clientY - rect.top) / rect.height).toFixed(4));
   }
 
-  function sair() {
+  function onLeave() {
     const el = ref.current;
     if (!el) return;
     el.style.removeProperty("--mx");
@@ -28,7 +28,7 @@ export function CartaoSpotlight({
   }
 
   return (
-    <div ref={ref} className={`spotlight ${className}`} onPointerMove={mover} onPointerLeave={sair}>
+    <div ref={ref} className={`spotlight ${className}`} onPointerMove={onMove} onPointerLeave={onLeave}>
       {children}
     </div>
   );

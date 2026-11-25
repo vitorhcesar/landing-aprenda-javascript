@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import type { ReactNode } from "react";
-import { Consentimento } from "@/components/consentimento";
+import { Consent } from "@/components/consent";
 import { getSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "@/data/site";
 import "./globals.css";
 
@@ -63,11 +63,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Script id="motion-class" strategy="beforeInteractive">
           {`try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion")}}catch(e){}`}
         </Script>
-        <a className="skip" href="#conteudo">
+        <a className="skip" href="#content">
           Ir para o conteúdo
         </a>
-        <main id="conteudo">{children}</main>
-        <Consentimento />
+        <main id="content">{children}</main>
+        <Consent />
         <noscript>
           <style>{`.reveal,.hero h1 .w,.fade-in,.pop{opacity:1 !important;transform:none !important}.hero h1 .hl::before{transform:scaleX(1) !important}.fan .fan-page{opacity:1 !important;transform:rotate(var(--r)) translate(var(--tx), var(--ty)) !important}`}</style>
         </noscript>

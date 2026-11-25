@@ -27,7 +27,7 @@ body {
   color: #0b1426;
 }
 
-.marca {
+.mark {
   color: #0b1426;
   padding: 0 0.14em;
   border-radius: 0.14em;
@@ -133,7 +133,7 @@ body {
   background: rgba(5, 10, 22, 0.84);
 }
 
-.cta-flutuante {
+.floating-cta {
   position: relative;
   opacity: 0;
   transform: translate3d(0, 10px, 0);
@@ -143,12 +143,12 @@ body {
   pointer-events: none;
 }
 
-.cta-flutuante.esta-visivel {
+.floating-cta.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
-.cta-flutuante-fundo {
+.floating-cta-backdrop {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -157,13 +157,13 @@ body {
   backdrop-filter: blur(12px);
 }
 
-.cta-flutuante > a {
+.floating-cta > a {
   position: relative;
   z-index: 1;
   pointer-events: none;
 }
 
-.cta-flutuante.esta-visivel > a {
+.floating-cta.is-visible > a {
   pointer-events: auto;
 }
 
@@ -172,7 +172,7 @@ body {
     scroll-behavior: auto;
   }
 
-  .cta-flutuante {
+  .floating-cta {
     opacity: 1;
     transform: none;
     transition: none;
@@ -185,24 +185,24 @@ body {
   }
 }
 
-.beneficios-lista {
+.benefits-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
 
-.beneficios-lista li {
+.benefits-list li {
   position: relative;
   padding: 0.85rem 1rem;
 }
 
-.beneficios-lista li:nth-child(2n)::before,
-.beneficios-lista li:nth-child(n + 3)::after {
+.benefits-list li:nth-child(2n)::before,
+.benefits-list li:nth-child(n + 3)::after {
   content: "";
   position: absolute;
   pointer-events: none;
 }
 
-.beneficios-lista li:nth-child(2n)::before {
+.benefits-list li:nth-child(2n)::before {
   top: 18%;
   bottom: 18%;
   left: 0;
@@ -211,7 +211,7 @@ body {
   box-shadow: 0 0 8px rgba(142, 177, 246, 0.45);
 }
 
-.beneficios-lista li:nth-child(n + 3)::after {
+.benefits-list li:nth-child(n + 3)::after {
   top: 0;
   right: 12%;
   left: 12%;
@@ -221,19 +221,19 @@ body {
 }
 
 @media (min-width: 768px) {
-  .beneficios-lista {
+  .benefits-list {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .beneficios-lista li {
+  .benefits-list li {
     padding: 0.5rem 1.5rem;
   }
 
-  .beneficios-lista li::after {
+  .benefits-list li::after {
     display: none;
   }
 
-  .beneficios-lista li:not(:first-child)::before {
+  .benefits-list li:not(:first-child)::before {
     content: "";
     position: absolute;
     top: 18%;
@@ -254,33 +254,33 @@ body {
   .bento {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-areas:
-      "pdf pdf pdf pdf arvore arvore"
-      "pdf pdf pdf pdf quadros quadros"
-      "projetos projetos projetos apendices apendices apendices";
+      "pdf pdf pdf pdf tree tree"
+      "pdf pdf pdf pdf callouts callouts"
+      "projects projects projects appendices appendices appendices";
   }
 
   .bento-pdf {
     grid-area: pdf;
   }
 
-  .bento-arvore {
-    grid-area: arvore;
+  .bento-tree {
+    grid-area: tree;
   }
 
-  .bento-quadros {
-    grid-area: quadros;
+  .bento-callouts {
+    grid-area: callouts;
   }
 
-  .bento-projetos {
-    grid-area: projetos;
+  .bento-projects {
+    grid-area: projects;
   }
 
-  .bento-apendices {
-    grid-area: apendices;
+  .bento-appendices {
+    grid-area: appendices;
   }
 }
 
-.trilha-eixo {
+.path-axis {
   position: absolute;
   top: 0.35rem;
   bottom: 0.35rem;
@@ -288,25 +288,25 @@ body {
   width: 2px;
 }
 
-.trilha-eixo-base,
-.trilha-eixo-fill {
+.path-axis-base,
+.path-axis-fill {
   position: absolute;
   inset: 0;
   border-radius: 999px;
 }
 
-.trilha-eixo-base {
+.path-axis-base {
   background: rgba(142, 177, 246, 0.22);
 }
 
-.trilha-eixo-fill {
+.path-axis-fill {
   transform: scaleY(1);
   transform-origin: top center;
   background: linear-gradient(to bottom, #8eb1f6 0%, #d5e3ff 42%, #ffc14d 100%);
   box-shadow: 0 0 12px rgba(142, 177, 246, 0.35);
 }
 
-.trilha-marco {
+.path-milestone {
   position: absolute;
   top: 50%;
   left: -2.35rem;
@@ -318,7 +318,7 @@ body {
   box-shadow: 0 0 8px rgba(255, 193, 77, 0.75);
 }
 
-.passos-svg {
+.steps-svg {
   position: absolute;
   top: 27px;
   left: 16.67%;
@@ -327,32 +327,32 @@ body {
   aspect-ratio: auto;
 }
 
-.passos-traco,
-.selo-anel {
+.steps-stroke,
+.seal-ring {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
 
-.selo-trilho {
+.seal-track {
   fill: none;
   stroke: rgba(142, 177, 246, 0.28);
   stroke-width: 3;
 }
 
-.selo-anel {
+.seal-ring {
   fill: none;
   stroke: #8eb1f6;
   stroke-width: 3;
   stroke-linecap: round;
 }
 
-.preco-moldura {
+.price-frame {
   position: relative;
   overflow: hidden;
   border-radius: 1.5rem;
 }
 
-.preco-giro {
+.price-spin {
   position: absolute;
   z-index: 0;
   top: 50%;
@@ -363,7 +363,7 @@ body {
   background: conic-gradient(#8eb1f6, #dce6fc, #ffc14d, #8eb1f6, #dce6fc, #ffc14d, #8eb1f6);
 }
 
-.preco-miolo {
+.price-body {
   position: relative;
   z-index: 1;
   margin: 2px;
@@ -371,27 +371,27 @@ body {
   background: #0b1426;
 }
 
-.faq-painel {
+.faq-panel {
   display: grid;
   grid-template-rows: 0fr;
 }
 
-.faq-painel[data-aberto="true"] {
+.faq-panel[data-open="true"] {
   grid-template-rows: 1fr;
 }
 
-.faq-mais,
-.trilha-mais {
+.faq-plus,
+.path-plus {
   display: inline-flex;
   transform: rotate(0deg);
 }
 
-.faq-painel[data-aberto="true"] .faq-mais,
-details[open] .trilha-mais {
+.faq-panel[data-open="true"] .faq-plus,
+details[open] .path-plus {
   transform: rotate(45deg);
 }
 
-.chuva {
+.code-rain {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -401,7 +401,7 @@ details[open] .trilha-mais {
   pointer-events: none;
 }
 
-.chuva span {
+.code-rain span {
   position: absolute;
   top: 0;
   white-space: pre;
@@ -422,31 +422,31 @@ details[open] .trilha-mais {
   );
 }
 
-.mini-trilha-linha {
+.mini-path-line {
   transform: scaleX(1);
   transform-origin: left center;
 }
 
-.dor-digitando {
+.pain-typing {
   position: relative;
   display: inline-block;
 }
 
-.dor-texto {
+.pain-text {
   display: inline-block;
 }
 
-.dor-caret {
+.pain-caret {
   position: absolute;
   top: 0.15em;
   left: 0;
   width: 8px;
   height: 1em;
   background: #8eb1f6;
-  transform: translateX(var(--fim, 21ch));
+  transform: translateX(var(--end, 21ch));
 }
 
-.dor-saida {
+.pain-output {
   display: block;
   opacity: 1;
 }
@@ -503,34 +503,34 @@ details[open] .trilha-mais {
   opacity: 1;
 }
 
-html.motion .preco-giro {
-  animation: girar 10s linear infinite;
+html.motion .price-spin {
+  animation: spin 10s linear infinite;
 }
 
-html.motion .chuva span {
+html.motion .code-rain span {
   top: -40%;
   transform: none;
   opacity: 1;
-  animation: cair linear infinite;
+  animation: fall linear infinite;
   animation-duration: var(--dur);
   animation-delay: var(--delay);
 }
 
-html.motion .caixas-flutua {
-  animation: flutuar 6.5s ease-in-out infinite;
+html.motion .box-float {
+  animation: float 6.5s ease-in-out infinite;
 }
 
-html.motion .caixas-inclina {
+html.motion .box-tilt {
   transform: rotateY(calc((var(--mx, 0.5) - 0.5) * 10deg)) rotateX(calc((var(--my, 0.5) - 0.5) * -7deg));
   transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-html.motion .faq-painel {
+html.motion .faq-panel {
   transition: grid-template-rows 0.35s ease;
 }
 
-html.motion .faq-mais,
-html.motion .trilha-mais {
+html.motion .faq-plus,
+html.motion .path-plus {
   transition: transform 0.3s ease;
 }
 
@@ -543,66 +543,66 @@ html.motion .btn-sheen-once::after {
   animation: sheen 1.15s ease-in-out 0.4s 1 both;
 }
 
-html.motion .dor-terminal:not(.visto) .dor-texto {
+html.motion .pain-terminal:not(.seen) .pain-text {
   clip-path: inset(0 100% 0 0);
 }
 
-html.motion .dor-terminal:not(.visto) .dor-caret {
+html.motion .pain-terminal:not(.seen) .pain-caret {
   transform: translateX(0);
-  animation: piscar 1s steps(1) infinite;
+  animation: blink 1s steps(1) infinite;
 }
 
-html.motion .dor-terminal:not(.visto) .dor-saida {
+html.motion .pain-terminal:not(.seen) .pain-output {
   opacity: 0;
 }
 
-html.motion .dor-terminal.visto .dor-texto {
-  animation: digitar 1.2s steps(21, end) forwards;
+html.motion .pain-terminal.seen .pain-text {
+  animation: type 1.2s steps(21, end) forwards;
 }
 
-html.motion .dor-terminal.visto .dor-caret {
+html.motion .pain-terminal.seen .pain-caret {
   animation:
-    seguir 1.2s steps(21, end) forwards,
-    piscar 1s steps(1) infinite;
+    follow 1.2s steps(21, end) forwards,
+    blink 1s steps(1) infinite;
 }
 
-html.motion .dor-terminal.visto .dor-saida {
+html.motion .pain-terminal.seen .pain-output {
   opacity: 0;
-  animation: aparecer 0.4s ease 1.25s forwards;
+  animation: appear 0.4s ease 1.25s forwards;
 }
 
 @supports (animation-timeline: view()) {
-  html.motion .trilha-eixo-fill {
-    animation: encher linear both;
+  html.motion .path-axis-fill {
+    animation: fill-axis linear both;
     animation-timeline: view();
     animation-range: entry 0% exit 80%;
   }
 
-  html.motion .passos-traco,
-  html.motion .selo-anel {
+  html.motion .steps-stroke,
+  html.motion .seal-ring {
     stroke-dashoffset: 1;
   }
 
-  html.motion .passos-traco {
-    animation: tracar linear both;
+  html.motion .steps-stroke {
+    animation: draw linear both;
     animation-timeline: view();
     animation-range: entry 15% entry 85%;
   }
 
-  html.motion .selo-anel {
-    animation: tracar linear both;
+  html.motion .seal-ring {
+    animation: draw linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 60%;
   }
 
-  html.motion .mini-trilha-linha {
-    animation: acender linear both;
+  html.motion .mini-path-line {
+    animation: light-up linear both;
     animation-timeline: view();
     animation-range: entry 20% entry 85%;
   }
 }
 
-@keyframes encher {
+@keyframes fill-axis {
   from {
     transform: scaleY(0);
   }
@@ -611,13 +611,13 @@ html.motion .dor-terminal.visto .dor-saida {
   }
 }
 
-@keyframes tracar {
+@keyframes draw {
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes acender {
+@keyframes light-up {
   from {
     transform: scaleX(0);
   }
@@ -626,7 +626,7 @@ html.motion .dor-terminal.visto .dor-saida {
   }
 }
 
-@keyframes girar {
+@keyframes spin {
   from {
     transform: translate(-50%, -50%) rotate(0deg);
   }
@@ -635,19 +635,19 @@ html.motion .dor-terminal.visto .dor-saida {
   }
 }
 
-@keyframes cair {
+@keyframes fall {
   to {
     transform: translateY(150dvh);
   }
 }
 
-@keyframes flutuar {
+@keyframes float {
   50% {
     transform: translateY(-12px);
   }
 }
 
-@keyframes digitar {
+@keyframes type {
   from {
     clip-path: inset(0 100% 0 0);
   }
@@ -656,22 +656,22 @@ html.motion .dor-terminal.visto .dor-saida {
   }
 }
 
-@keyframes seguir {
+@keyframes follow {
   from {
     transform: translateX(0);
   }
   to {
-    transform: translateX(var(--fim, 21ch));
+    transform: translateX(var(--end, 21ch));
   }
 }
 
-@keyframes piscar {
+@keyframes blink {
   50% {
     opacity: 0;
   }
 }
 
-@keyframes aparecer {
+@keyframes appear {
   from {
     opacity: 0;
   }
@@ -681,38 +681,38 @@ html.motion .dor-terminal.visto .dor-saida {
 }
 
 @media (hover: hover) and (min-width: 768px) {
-  html.motion .galeria-item {
+  html.motion .gallery-item {
     perspective: 800px;
   }
 
-  html.motion .galeria-pagina {
+  html.motion .gallery-page {
     transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
   }
 }
 
 @media (max-width: 600px) {
-  .chuva span:nth-child(n + 5) {
+  .code-rain span:nth-child(n + 5) {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preco-giro,
-  .chuva span,
-  .caixas-flutua,
-  .caixas-inclina,
-  .dor-texto,
-  .dor-caret,
-  .dor-saida,
-  .passos-traco,
-  .trilha-eixo-fill,
-  .selo-anel,
-  .mini-trilha-linha,
-  .faq-painel,
-  .faq-mais,
-  .trilha-mais,
-  .galeria-pagina,
+  .price-spin,
+  .code-rain span,
+  .box-float,
+  .box-tilt,
+  .pain-text,
+  .pain-caret,
+  .pain-output,
+  .steps-stroke,
+  .path-axis-fill,
+  .seal-ring,
+  .mini-path-line,
+  .faq-panel,
+  .faq-plus,
+  .path-plus,
+  .gallery-page,
   .btn-sheen-once::after,
   .spotlight::before,
   .spotlight::after {
@@ -720,33 +720,33 @@ html.motion .dor-terminal.visto .dor-saida {
     transition: none !important;
   }
 
-  .preco-giro {
+  .price-spin {
     transform: translate(-50%, -50%) !important;
   }
 
-  .dor-texto {
+  .pain-text {
     clip-path: none !important;
   }
 
-  .dor-caret {
-    transform: translateX(var(--fim, 21ch)) !important;
+  .pain-caret {
+    transform: translateX(var(--end, 21ch)) !important;
     opacity: 1 !important;
   }
 
-  .dor-saida,
-  .trilha-eixo-fill,
-  .mini-trilha-linha {
+  .pain-output,
+  .path-axis-fill,
+  .mini-path-line {
     opacity: 1 !important;
     transform: none !important;
   }
 
-  .passos-traco,
-  .selo-anel {
+  .steps-stroke,
+  .seal-ring {
     stroke-dashoffset: 0 !important;
   }
 
-  .caixas-inclina,
-  .galeria-pagina {
+  .box-tilt,
+  .gallery-page {
     transform: none !important;
   }
 }

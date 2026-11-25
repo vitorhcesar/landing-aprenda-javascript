@@ -1,0 +1,25 @@
+---
+description: Idioma do código, dos comentários e do texto visível
+alwaysApply: true
+---
+
+# Idioma
+
+O site é para o público brasileiro. Separe código e texto assim:
+
+- Nome de arquivo, pasta, identificador, tipo, prop, classe CSS e chave de dado: inglês.
+- Comentário: português.
+- Texto que a pessoa lê na página (títulos, botões, alt, aria-label, FAQ, metadados): português do Brasil.
+
+```tsx
+// ❌ arquivo `trilha.tsx`, função `paginasDa`, comentário em inglês
+// ✅ arquivo `learning-path.tsx`
+function pagesFor(number: string) {
+  // Só as legendas desta parte entram no painel.
+  return captionsByPart[number] ?? [];
+}
+
+<h2>{workbook.title}</h2>
+```
+
+Não traduza o texto da interface para o inglês. Não use português em nome de arquivo nem em código novo.

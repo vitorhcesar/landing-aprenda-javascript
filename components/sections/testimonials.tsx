@@ -1,24 +1,24 @@
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
-import { depoimentosSecao } from "@/data/conteudo";
-import { depoimentos } from "@/data/depoimentos";
+import { testimonialsSection } from "@/data/content";
+import { testimonials } from "@/data/testimonials";
 
-export function Depoimentos() {
-  if (depoimentos.length === 0) return null;
+export function Testimonials() {
+  if (testimonials.length === 0) return null;
 
   return (
-    <Section id="depoimentos" title={depoimentosSecao.titulo} className="bg-ink">
+    <Section id="testimonials" title={testimonialsSection.title} className="bg-ink">
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {depoimentos.map((item) => (
-          <li key={`${item.nome}-${item.texto.slice(0, 24)}`}>
+        {testimonials.map((item) => (
+          <li key={`${item.name}-${item.text.slice(0, 24)}`}>
             <Reveal className="h-full">
               <article className="flex h-full flex-col gap-4 rounded-3xl border border-accent/20 bg-navy/80 p-6">
-                <p className="text-[16px] leading-relaxed text-soft">{item.texto}</p>
+                <p className="text-[16px] leading-relaxed text-soft">{item.text}</p>
                 <div className="mt-auto flex items-center gap-3">
-                  {item.foto ? (
+                  {item.photo ? (
                     <Image
-                      src={item.foto}
+                      src={item.photo}
                       alt=""
                       width={48}
                       height={48}
@@ -33,12 +33,12 @@ export function Depoimentos() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {item.nome}
+                        {item.name}
                       </a>
                     ) : (
-                      <p className="font-extrabold">{item.nome}</p>
+                      <p className="font-extrabold">{item.name}</p>
                     )}
-                    {item.contexto ? <p className="text-sm text-soft/80">{item.contexto}</p> : null}
+                    {item.context ? <p className="text-sm text-soft/80">{item.context}</p> : null}
                   </div>
                 </div>
               </article>

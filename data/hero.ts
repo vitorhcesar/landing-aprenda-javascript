@@ -1,19 +1,20 @@
 export const hero = {
   eyebrow: "apostila em PDF",
-  palavras: [
-    { texto: "Aprenda" },
-    { texto: "Python" },
-    { texto: "de" },
-    { texto: "uma", destaque: true },
-    { texto: "vez", destaque: true },
-    { texto: "por", destaque: true },
-    { texto: "todas", destaque: true },
+  words: [
+    { text: "Aprenda" },
+    { text: "Python" },
+    { text: "de" },
+    { text: "uma", highlight: true },
+    { text: "vez", highlight: true },
+    { text: "por", highlight: true },
+    { text: "todas", highlight: true },
   ],
-  subtitulo: "351 páginas, do primeiro print ao projeto final. Você lê o capítulo e roda o exemplo no seu computador.",
+  subtitle:
+    "351 páginas, do primeiro print ao projeto final. Você lê o capítulo e roda o exemplo no seu computador.",
   cta: "Quero a apostila por R$ 37",
-  preco: "R$ 37,00",
-  precoNota: "351 páginas em PDF",
-  ancora: "Ver o que tem dentro",
+  price: "R$ 37,00",
+  priceNote: "351 páginas em PDF",
+  anchor: "Ver o que tem dentro",
 } as const;
 
 export const marquee = [
@@ -40,7 +41,7 @@ export const marquee = [
   "orquestrador (projeto final)",
 ] as const;
 
-export const chuva = [
+export const codeRain = [
   "def main():",
   "for x in range(10):",
   "@cache",

@@ -1,15 +1,15 @@
-import { Beneficios } from "@/components/beneficios";
+import { Benefits } from "@/components/benefits";
 import { Hero } from "@/components/hero/hero";
-import { Apostila } from "@/components/sections/apostila";
-import { Autor } from "@/components/sections/autor";
-import { Combinacao } from "@/components/sections/combinacao";
+import { Workbook } from "@/components/sections/workbook";
+import { Author } from "@/components/sections/author";
+import { StudyMethod } from "@/components/sections/study-method";
 import { CtaFinal } from "@/components/sections/cta-final";
-import { Depoimentos } from "@/components/sections/depoimentos";
-import { Dor } from "@/components/sections/dor";
+import { Testimonials } from "@/components/sections/testimonials";
+import { Pain } from "@/components/sections/pain";
 import { Faq } from "@/components/sections/faq";
-import { Garantia } from "@/components/sections/garantia";
-import { Oferta } from "@/components/sections/oferta";
-import { ParaQuem } from "@/components/sections/para-quem";
+import { Guarantee } from "@/components/sections/guarantee";
+import { Offer } from "@/components/sections/offer";
+import { Audience } from "@/components/sections/audience";
 import { CHECKOUT_URL, SITE_DESCRIPTION } from "@/data/site";
 
 const jsonLd = {
@@ -36,15 +36,15 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
-      <Beneficios />
-      <ParaQuem />
-      <Dor />
-      <Apostila />
-      <Combinacao />
-      <Autor />
-      <Depoimentos />
-      <Oferta />
-      <Garantia />
+      <Benefits />
+      <Audience />
+      <Pain />
+      <Workbook />
+      <StudyMethod />
+      <Author />
+      <Testimonials />
+      <Offer />
+      <Guarantee />
       <Faq />
       <CtaFinal />
     </>
