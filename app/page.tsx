@@ -7,6 +7,7 @@ import { CtaFinal } from "@/components/sections/cta-final";
 import { Depoimentos } from "@/components/sections/depoimentos";
 import { Dor } from "@/components/sections/dor";
 import { Faq } from "@/components/sections/faq";
+import { Garantia } from "@/components/sections/garantia";
 import { Oferta } from "@/components/sections/oferta";
 import { ParaQuem } from "@/components/sections/para-quem";
 import { CHECKOUT_URL, SITE_DESCRIPTION } from "@/data/site";
@@ -43,6 +44,7 @@ export default function Page() {
       <Autor />
       <Depoimentos />
       <Oferta />
+      <Garantia />
       <Faq />
       <CtaFinal />
     </>

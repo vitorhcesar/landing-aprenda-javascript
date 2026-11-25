@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import type { Pagina } from "@/data/paginas";
 
 export function Gallery({
@@ -33,6 +33,22 @@ export function Gallery({
     setZoom(1);
   }
 
+  function inclinar(event: PointerEvent<HTMLButtonElement>) {
+    if (!document.documentElement.classList.contains("motion")) return;
+    if (!window.matchMedia("(hover: hover) and (min-width: 768px)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    const mx = (event.clientX - rect.left) / rect.width;
+    const my = (event.clientY - rect.top) / rect.height;
+    event.currentTarget.style.setProperty("--ry", `${(mx - 0.5) * 6}deg`);
+    event.currentTarget.style.setProperty("--rx", `${(0.5 - my) * 4}deg`);
+  }
+
+  function soltar(event: PointerEvent<HTMLButtonElement>) {
+    event.currentTarget.style.setProperty("--rx", "0deg");
+    event.currentTarget.style.setProperty("--ry", "0deg");
+  }
+
   if (!current) return null;
 
   return (
@@ -46,11 +62,13 @@ export function Gallery({
         aria-label={label}
       >
         {items.map((item, index) => (
-          <li key={item.legenda}>
+          <li key={item.legenda} className="galeria-item">
             <button
               type="button"
-              className="group w-full overflow-hidden rounded-2xl border border-accent/20 bg-white text-left shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]"
+              className="galeria-pagina group w-full overflow-hidden rounded-2xl border border-accent/20 bg-white text-left shadow-[0_18px_40px_-24px_rgba(0,0,0,0.8)]"
               onClick={() => open(index)}
+              onPointerMove={inclinar}
+              onPointerLeave={soltar}
             >
               <Image
                 src={item.imagem}

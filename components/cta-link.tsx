@@ -1,9 +1,17 @@
 import type { ReactNode } from "react";
 import { CHECKOUT_URL } from "@/data/site";
 
-export function CtaLink({ children, local }: { children: ReactNode; local: string }) {
+export function CtaLink({
+  children,
+  local,
+  className = "",
+}: {
+  children: ReactNode;
+  local: string;
+  className?: string;
+}) {
   return (
-    <a className="btn-cta" href={CHECKOUT_URL} data-cta={local}>
+    <a className={className ? `btn-cta ${className}` : "btn-cta"} href={CHECKOUT_URL} data-cta={local}>
       <span>{children}</span>
       <svg
         aria-hidden="true"

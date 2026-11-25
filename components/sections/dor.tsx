@@ -1,11 +1,8 @@
-import Image from "next/image";
 import { Copy } from "@/components/rich-text";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
+import { TerminalDor } from "@/components/terminal-dor";
 import { dor } from "@/data/conteudo";
-import { paginasApostila } from "@/data/paginas";
-
-const amostras = [paginasApostila[2], paginasApostila[4]].filter((pagina) => pagina != null);
 
 export function Dor() {
   return (
@@ -17,20 +14,24 @@ export function Dor() {
           ))}
         </div>
       </Reveal>
-      <div className="grid max-w-4xl gap-4 sm:grid-cols-2">
-        {amostras.map((pagina) => (
-          <Reveal key={pagina.legenda}>
-            <figure className="overflow-hidden rounded-2xl border border-accent/20 bg-white">
-              <Image
-                src={pagina.imagem}
-                alt={pagina.alt}
-                sizes="(max-width: 640px) 92vw, 420px"
-                className="h-auto w-full"
-              />
-              <figcaption className="bg-navy px-3 py-2 text-sm font-bold text-soft">{pagina.legenda}</figcaption>
-            </figure>
-          </Reveal>
-        ))}
+      <div className="grid items-stretch gap-4 md:grid-cols-2">
+        <div
+          className="flex min-h-[220px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a1222] opacity-60 saturate-50"
+          aria-hidden="true"
+        >
+          <div className="flex flex-1 items-center justify-center">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 bg-white/10">
+              <span className="ml-1 border-y-[10px] border-l-[16px] border-y-transparent border-l-white/80" />
+            </span>
+          </div>
+          <div className="flex items-center gap-3 px-4 py-3">
+            <span className="border-y-[5px] border-l-[8px] border-y-transparent border-l-white/70" />
+            <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
+              <span className="absolute inset-y-0 left-0 w-[34%] rounded-full bg-white/55" />
+            </span>
+          </div>
+        </div>
+        <TerminalDor />
       </div>
     </Section>
   );

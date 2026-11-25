@@ -184,3 +184,569 @@ body {
     transition: none;
   }
 }
+
+.beneficios-lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.beneficios-lista li {
+  position: relative;
+  padding: 0.85rem 1rem;
+}
+
+.beneficios-lista li:nth-child(2n)::before,
+.beneficios-lista li:nth-child(n + 3)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.beneficios-lista li:nth-child(2n)::before {
+  top: 18%;
+  bottom: 18%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(142, 177, 246, 0.9), transparent);
+  box-shadow: 0 0 8px rgba(142, 177, 246, 0.45);
+}
+
+.beneficios-lista li:nth-child(n + 3)::after {
+  top: 0;
+  right: 12%;
+  left: 12%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(142, 177, 246, 0.9), transparent);
+  box-shadow: 0 0 8px rgba(142, 177, 246, 0.35);
+}
+
+@media (min-width: 768px) {
+  .beneficios-lista {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .beneficios-lista li {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .beneficios-lista li::after {
+    display: none;
+  }
+
+  .beneficios-lista li:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 18%;
+    bottom: 18%;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(142, 177, 246, 0.9), transparent);
+    box-shadow: 0 0 8px rgba(142, 177, 246, 0.45);
+  }
+}
+
+.bento {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "pdf pdf pdf pdf arvore arvore"
+      "pdf pdf pdf pdf quadros quadros"
+      "projetos projetos projetos apendices apendices apendices";
+  }
+
+  .bento-pdf {
+    grid-area: pdf;
+  }
+
+  .bento-arvore {
+    grid-area: arvore;
+  }
+
+  .bento-quadros {
+    grid-area: quadros;
+  }
+
+  .bento-projetos {
+    grid-area: projetos;
+  }
+
+  .bento-apendices {
+    grid-area: apendices;
+  }
+}
+
+.trilha-eixo {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  left: 0.35rem;
+  width: 2px;
+}
+
+.trilha-eixo-base,
+.trilha-eixo-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+}
+
+.trilha-eixo-base {
+  background: rgba(142, 177, 246, 0.22);
+}
+
+.trilha-eixo-fill {
+  transform: scaleY(1);
+  transform-origin: top center;
+  background: linear-gradient(to bottom, #8eb1f6 0%, #d5e3ff 42%, #ffc14d 100%);
+  box-shadow: 0 0 12px rgba(142, 177, 246, 0.35);
+}
+
+.trilha-marco {
+  position: absolute;
+  top: 50%;
+  left: -2.35rem;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: #ffc14d;
+  box-shadow: 0 0 8px rgba(255, 193, 77, 0.75);
+}
+
+.passos-svg {
+  position: absolute;
+  top: 27px;
+  left: 16.67%;
+  width: 66.66%;
+  height: 2px;
+  aspect-ratio: auto;
+}
+
+.passos-traco,
+.selo-anel {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.selo-trilho {
+  fill: none;
+  stroke: rgba(142, 177, 246, 0.28);
+  stroke-width: 3;
+}
+
+.selo-anel {
+  fill: none;
+  stroke: #8eb1f6;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.preco-moldura {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+.preco-giro {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 160%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(#8eb1f6, #dce6fc, #ffc14d, #8eb1f6, #dce6fc, #ffc14d, #8eb1f6);
+}
+
+.preco-miolo {
+  position: relative;
+  z-index: 1;
+  margin: 2px;
+  border-radius: calc(1.5rem - 2px);
+  background: #0b1426;
+}
+
+.faq-painel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.faq-painel[data-aberto="true"] {
+  grid-template-rows: 1fr;
+}
+
+.faq-mais,
+.trilha-mais {
+  display: inline-flex;
+  transform: rotate(0deg);
+}
+
+.faq-painel[data-aberto="true"] .faq-mais,
+details[open] .trilha-mais {
+  transform: rotate(45deg);
+}
+
+.chuva {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  color: rgba(142, 177, 246, 0.14);
+  font: 500 12px/1.9 ui-monospace, SFMono-Regular, Menlo, monospace;
+  pointer-events: none;
+}
+
+.chuva span {
+  position: absolute;
+  top: 0;
+  white-space: pre;
+  writing-mode: vertical-rl;
+  transform: translateY(6%);
+  opacity: 0.75;
+}
+
+.cta-spot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.3) * 100%),
+    rgba(142, 177, 246, 0.07),
+    transparent 68%
+  );
+}
+
+.mini-trilha-linha {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.dor-digitando {
+  position: relative;
+  display: inline-block;
+}
+
+.dor-texto {
+  display: inline-block;
+}
+
+.dor-caret {
+  position: absolute;
+  top: 0.15em;
+  left: 0;
+  width: 8px;
+  height: 1em;
+  background: #8eb1f6;
+  transform: translateX(var(--fim, 21ch));
+}
+
+.dor-saida {
+  display: block;
+  opacity: 1;
+}
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.spotlight::before,
+.spotlight::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+}
+
+.spotlight::before {
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    170px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.5) * 100%),
+    rgba(142, 177, 246, 0.24),
+    transparent 70%
+  );
+}
+
+.spotlight::after {
+  z-index: 2;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(160deg, rgba(142, 177, 246, 0.95), rgba(255, 193, 77, 0.5));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.spotlight > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spotlight:hover::before,
+.spotlight:hover::after,
+.spotlight:focus-within::before,
+.spotlight:focus-within::after {
+  opacity: 1;
+}
+
+html.motion .preco-giro {
+  animation: girar 10s linear infinite;
+}
+
+html.motion .chuva span {
+  top: -40%;
+  transform: none;
+  opacity: 1;
+  animation: cair linear infinite;
+  animation-duration: var(--dur);
+  animation-delay: var(--delay);
+}
+
+html.motion .caixas-flutua {
+  animation: flutuar 6.5s ease-in-out infinite;
+}
+
+html.motion .caixas-inclina {
+  transform: rotateY(calc((var(--mx, 0.5) - 0.5) * 10deg)) rotateX(calc((var(--my, 0.5) - 0.5) * -7deg));
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html.motion .faq-painel {
+  transition: grid-template-rows 0.35s ease;
+}
+
+html.motion .faq-mais,
+html.motion .trilha-mais {
+  transition: transform 0.3s ease;
+}
+
+html.motion .spotlight::before,
+html.motion .spotlight::after {
+  transition: opacity 0.35s ease;
+}
+
+html.motion .btn-sheen-once::after {
+  animation: sheen 1.15s ease-in-out 0.4s 1 both;
+}
+
+html.motion .dor-terminal:not(.visto) .dor-texto {
+  clip-path: inset(0 100% 0 0);
+}
+
+html.motion .dor-terminal:not(.visto) .dor-caret {
+  transform: translateX(0);
+  animation: piscar 1s steps(1) infinite;
+}
+
+html.motion .dor-terminal:not(.visto) .dor-saida {
+  opacity: 0;
+}
+
+html.motion .dor-terminal.visto .dor-texto {
+  animation: digitar 1.2s steps(21, end) forwards;
+}
+
+html.motion .dor-terminal.visto .dor-caret {
+  animation:
+    seguir 1.2s steps(21, end) forwards,
+    piscar 1s steps(1) infinite;
+}
+
+html.motion .dor-terminal.visto .dor-saida {
+  opacity: 0;
+  animation: aparecer 0.4s ease 1.25s forwards;
+}
+
+@supports (animation-timeline: view()) {
+  html.motion .trilha-eixo-fill {
+    animation: encher linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 80%;
+  }
+
+  html.motion .passos-traco,
+  html.motion .selo-anel {
+    stroke-dashoffset: 1;
+  }
+
+  html.motion .passos-traco {
+    animation: tracar linear both;
+    animation-timeline: view();
+    animation-range: entry 15% entry 85%;
+  }
+
+  html.motion .selo-anel {
+    animation: tracar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+
+  html.motion .mini-trilha-linha {
+    animation: acender linear both;
+    animation-timeline: view();
+    animation-range: entry 20% entry 85%;
+  }
+}
+
+@keyframes encher {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tracar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes acender {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes girar {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes cair {
+  to {
+    transform: translateY(150dvh);
+  }
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes digitar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes seguir {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--fim, 21ch));
+  }
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  html.motion .galeria-item {
+    perspective: 800px;
+  }
+
+  html.motion .galeria-pagina {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+@media (max-width: 600px) {
+  .chuva span:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preco-giro,
+  .chuva span,
+  .caixas-flutua,
+  .caixas-inclina,
+  .dor-texto,
+  .dor-caret,
+  .dor-saida,
+  .passos-traco,
+  .trilha-eixo-fill,
+  .selo-anel,
+  .mini-trilha-linha,
+  .faq-painel,
+  .faq-mais,
+  .trilha-mais,
+  .galeria-pagina,
+  .btn-sheen-once::after,
+  .spotlight::before,
+  .spotlight::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .preco-giro {
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .dor-texto {
+    clip-path: none !important;
+  }
+
+  .dor-caret {
+    transform: translateX(var(--fim, 21ch)) !important;
+    opacity: 1 !important;
+  }
+
+  .dor-saida,
+  .trilha-eixo-fill,
+  .mini-trilha-linha {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .passos-traco,
+  .selo-anel {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .caixas-inclina,
+  .galeria-pagina {
+    transform: none !important;
+  }
+}
