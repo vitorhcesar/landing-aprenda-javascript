@@ -1,15 +1,14 @@
-import type { StaticImageData } from "next/image";
-import capa from "@/assets/images/paginas/capa.webp";
-import sumario from "@/assets/images/paginas/sumario.webp";
 import cap1 from "@/assets/images/paginas/cap1.webp";
-import cuidado from "@/assets/images/paginas/cuidado.webp";
+import capa from "@/assets/images/paginas/capa.webp";
 import classes from "@/assets/images/paginas/classes.webp";
 import concorrencia from "@/assets/images/paginas/concorrencia.webp";
-import orquestrador from "@/assets/images/paginas/orquestrador.webp";
+import cuidado from "@/assets/images/paginas/cuidado.webp";
 import demo from "@/assets/images/paginas/demo.webp";
-import zoom from "@/assets/images/paginas/zoom.webp";
-import erros from "@/assets/images/paginas/erros.webp";
 import documentacao from "@/assets/images/paginas/documentacao.webp";
+import erros from "@/assets/images/paginas/erros.webp";
+import orquestrador from "@/assets/images/paginas/orquestrador.webp";
+import sumario from "@/assets/images/paginas/sumario.webp";
+import type { StaticImageData } from "next/image";
 
 export type Pagina = {
   imagem: StaticImageData;
@@ -18,8 +17,16 @@ export type Pagina = {
 };
 
 export const paginasApostila: Pagina[] = [
-  { imagem: capa, alt: "Capa da apostila Aprenda Python de UMA VEZ POR TODAS", legenda: "Capa" },
-  { imagem: sumario, alt: "Sumário da apostila, com a Parte I", legenda: "Sumário" },
+  {
+    imagem: capa,
+    alt: "Capa da apostila Aprenda Python de UMA VEZ POR TODAS",
+    legenda: "Capa",
+  },
+  {
+    imagem: sumario,
+    alt: "Sumário da apostila, com a Parte I",
+    legenda: "Sumário",
+  },
   {
     imagem: cap1,
     alt: "Capítulo 1 da apostila, Instalar e rodar o Python, com quadro Conceito",
@@ -49,11 +56,6 @@ export const paginasApostila: Pagina[] = [
     imagem: demo,
     alt: "Demonstração da saída do orquestrador no terminal",
     legenda: "Demonstração",
-  },
-  {
-    imagem: zoom,
-    alt: "Detalhe da saída do orquestrador com falhas simuladas",
-    legenda: "Saída no terminal",
   },
   {
     imagem: erros,

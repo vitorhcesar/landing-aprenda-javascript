@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import { Reveal } from "@/components/reveal";
+import type { ReactNode } from "react";
 
 export function Section({
   id,
@@ -18,7 +18,7 @@ export function Section({
     <section
       id={id}
       data-secao={nome ?? id}
-      className={`scroll-mt-8 px-5 py-16 sm:px-8 md:py-24 ${className}`}
+      className={`scroll-mt-8 px-5 py-8 sm:px-8 md:py-16 ${className}`}
     >
       <div className="mx-auto w-full max-w-6xl">
         <Reveal>
@@ -26,7 +26,9 @@ export function Section({
             {title}
           </h2>
         </Reveal>
-        <div className="mt-8 flex flex-col gap-8 md:mt-10 md:gap-10">{children}</div>
+        <div className="mt-8 flex flex-col gap-8 md:mt-10 md:gap-10">
+          {children}
+        </div>
       </div>
     </section>
   );

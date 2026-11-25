@@ -1,10 +1,15 @@
-import type { ReactNode } from "react";
-import { Copy } from "@/components/rich-text";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { paraQuem } from "@/data/conteudo";
+import type { ReactNode } from "react";
 
-function Icone({ tom, className = "" }: { tom: "sim" | "nao"; className?: string }) {
+function Icone({
+  tom,
+  className = "",
+}: {
+  tom: "sim" | "nao";
+  className?: string;
+}) {
   const sim = tom === "sim";
   return (
     <svg
@@ -35,12 +40,21 @@ function Icone({ tom, className = "" }: { tom: "sim" | "nao"; className?: string
   );
 }
 
-function Lista({ itens, tom }: { itens: readonly string[]; tom: "sim" | "nao" }) {
+function Lista({
+  itens,
+  tom,
+}: {
+  itens: readonly string[];
+  tom: "sim" | "nao";
+}) {
   const rotulo = tom === "sim" ? "Inclui: " : "Não inclui: ";
   return (
     <ul className="mt-5 space-y-3">
       {itens.map((item) => (
-        <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-soft">
+        <li
+          key={item}
+          className="flex gap-3 text-[16px] leading-relaxed text-soft"
+        >
           <Icone tom={tom} className="mt-0.5" />
           <span>
             <span className="sr-only">{rotulo}</span>
@@ -72,13 +86,17 @@ function tituloComMarca(): ReactNode {
 
 export function ParaQuem() {
   return (
-    <Section id="dentro" nome="para-quem" title={tituloComMarca()} className="bg-ink">
+    <Section
+      id="dentro"
+      nome="para-quem"
+      title={tituloComMarca()}
+      className="bg-ink"
+    >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Reveal>
           <article className="h-full rounded-3xl border border-ok/40 bg-navy/80 p-6 md:p-8">
             <h3 className="flex items-center gap-3 text-xl font-extrabold text-ok">
-              <Icone tom="sim" />
-              Para quem é
+              <Icone tom="sim" />É para quem
             </h3>
             <Lista itens={paraQuem.e} tom="sim" />
           </article>
@@ -87,15 +105,12 @@ export function ParaQuem() {
           <article className="h-full rounded-3xl border border-[#ff8f6b]/45 bg-[#101a30] p-6 md:p-8">
             <h3 className="flex items-center gap-3 text-xl font-extrabold text-[#ff8f6b]">
               <Icone tom="nao" />
-              Para quem não é
+              Não é para quem
             </h3>
             <Lista itens={paraQuem.nao} tom="nao" />
           </article>
         </Reveal>
       </div>
-      <Reveal>
-        <Copy text={paraQuem.fechamento} className="max-w-3xl" />
-      </Reveal>
     </Section>
   );
 }

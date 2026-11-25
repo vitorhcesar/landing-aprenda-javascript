@@ -19,7 +19,6 @@ export const paraQuem = {
     "Quer certificado ou promessa de emprego. Não tem certificado.",
     "Não vai instalar o Python nem escrever código.",
   ],
-  fechamento: "Se o primeiro grupo descreve você, o próximo passo é o checkout.",
 } as const;
 
 export const dor = {
@@ -42,7 +41,8 @@ export const apostila = {
     "4 projetos com README e testes: biblioteca com SQLite, boletim em CSV, API de livros e o orquestrador final.",
     "3 apêndices: terminal, `venv` e `pip`; guia de erros; documentação oficial e versões.",
   ],
-  conferido: "Exemplos conferidos em Python 3.11, 3.13 e 3.15, offline, só com a biblioteca padrão.",
+  conferido:
+    "Exemplos conferidos em Python 3.11, 3.13 e 3.15, offline, só com a biblioteca padrão.",
   caminhoTitulo: "Os 24 capítulos, em 7 partes",
   partes: [
     {
@@ -120,9 +120,14 @@ export const combinacao = {
     "Cada capítulo só usa o que o anterior ensinou. Os códigos ficam na pasta para você rodar no seu computador.",
     "Você precisa de um computador, Python 3.11 ou mais novo, e um editor de texto.",
   ],
-  passos: ["Capítulo da apostila", "Exemplo em codigos/", "Projeto no computador"],
+  passos: [
+    "Capítulo da apostila",
+    "Exemplo em codigos/",
+    "Projeto no computador",
+  ],
   cta: "Quero a apostila por R$ 37",
-  apoio: "R$ 37,00. PIX ou cartão. Acesso liberado na hora, depois da confirmação.",
+  apoio:
+    "R$ 37,00. PIX ou cartão. Acesso liberado na hora, depois da confirmação.",
 } as const;
 
 export const autor = {
@@ -132,14 +137,23 @@ export const autor = {
     "A apostila segue essa mesma prática: exemplo que roda e projeto para abrir no computador.",
   ],
   feitos: [
-    { titulo: "Voz com IA", detalhe: "Integração em Python de ligações que a IA atende." },
-    { titulo: "Pix", detalhe: "Gateway ponta a ponta, com filas (Redis/BullMQ) e Docker." },
-    { titulo: "Fluxos", detalhe: "Editor visual com React Flow, num SaaS com mais de 1.000 usuários ativos." },
+    {
+      titulo: "Voz com IA",
+      detalhe: "Integração em Python de ligações que a IA atende.",
+    },
+    {
+      titulo: "Pix",
+      detalhe: "Gateway ponta a ponta, com filas (Redis/BullMQ) e Docker.",
+    },
+    {
+      titulo: "Fluxos",
+      detalhe:
+        "Editor visual com React Flow, num SaaS com mais de 1.000 usuários ativos.",
+    },
     { titulo: "WhatsApp", detalhe: "CRM de atendimento com IA." },
     { titulo: "E-commerce", detalhe: "E-commerce e automações." },
   ],
   suporte: "Suporte depois da compra, no Instagram",
-  assinatura: "Vítor H. Cesar · Desenvolvedor Full Stack",
 } as const;
 
 export const depoimentosSecao = {
@@ -154,15 +168,18 @@ export const oferta = {
     "PDF da apostila, 351 páginas e 24 capítulos, com a pasta `codigos/`.",
     "4 projetos com README e testes, do boletim ao orquestrador.",
   ],
-  entrega: "Os arquivos entram na conta depois da confirmação: a apostila em PDF e a pasta com os códigos.",
+  entrega:
+    "Os arquivos entram na conta depois da confirmação: a apostila em PDF e a pasta com os códigos.",
   pagamento: "PIX ou cartão. Acesso liberado na hora após o pagamento.",
   cta: "Ir para o checkout por R$ 37",
   selos: ["PIX ou cartão", "Acesso na hora"],
 } as const;
 
 export const ctaFinal = {
-  titulo: "Comece pelo checkout.",
-  texto: "A apostila por R$ 37,00. Você lê o capítulo e roda o exemplo. Do primeiro `print` ao projeto final.",
+  titulo: "Comece sua jornada agora.",
+  texto:
+    "A apostila por R$ 37,00. Você lê o capítulo e roda o exemplo. Do primeiro `print` ao projeto final.",
   cta: "Começar agora por R$ 37",
-  apoio: "PIX ou cartão. Acesso liberado na hora após o pagamento. Suporte no Instagram",
+  apoio:
+    "PIX ou cartão. Acesso liberado na hora após o pagamento. Suporte no Instagram",
 } as const;
