@@ -3,7 +3,6 @@ import { Copy } from "@/components/rich-text";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { author } from "@/data/content";
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/site";
 
 export function Author() {
   return (
@@ -25,20 +24,6 @@ export function Author() {
           </li>
         ))}
       </ul>
-      <Reveal>
-        <p className="text-[17px] leading-[1.65] text-soft">
-          {author.support}{" "}
-          <a
-            href={INSTAGRAM_URL}
-            className="font-bold text-accent underline decoration-accent/40 underline-offset-4"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {INSTAGRAM_HANDLE}
-          </a>
-          .
-        </p>
-      </Reveal>
     </Section>
   );
 }

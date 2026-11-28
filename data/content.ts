@@ -149,7 +149,6 @@ export const author = {
     { title: "WhatsApp", detail: "CRM de atendimento com IA." },
     { title: "E-commerce", detail: "Lojas online e automações." },
   ],
-  support: "Comprou e travou em algum ponto? Me chama no Instagram",
 } as const;
 
 export const testimonialsSection = {
