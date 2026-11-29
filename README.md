@@ -33,4 +33,4 @@ Eventos, todos depois do aceite:
 - `PageView`, quando o pixel carrega.
 - `ViewContent`, na página da apostila.
 - `SectionView` (evento customizado), uma vez por seção que entra na tela, com `section_name`.
-- `InitiateCheckout`, no clique de cada botão de compra, com `cta_location`: `hero`, `study-method`, `price`, `final` ou `sticky-bar`.
+- `InitiateCheckout`, no clique de cada botão de compra, com `cta_location`: `hero`, `study-method`, `price`, `included`, `final` ou `sticky-bar`.

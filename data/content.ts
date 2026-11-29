@@ -9,15 +9,14 @@ export const audience = {
   title: "Para quem quer escrever Python de verdade.",
   included: [
     "Nunca programou e quer começar em ordem, do primeiro print.",
-    "Já fez curso e ficou com buraco na base.",
-    "Entende a teoria e trava na hora de escrever sozinho.",
-    "Quer chegar em funções, arquivos, objetos, SQLite e testes.",
-    "Já escreve Python e quer ver geradores, decoradores e concorrência.",
+    "Já fez curso e ficou com buracos na base.",
+    "Entende a explicação, mas trava na hora de escrever sozinho.",
+    "Quer dominar funções, arquivos, objetos, SQLite e testes.",
+    "Já programa em Python e quer ver geradores, decoradores e concorrência.",
   ],
   excluded: [
     "Procura curso em vídeo, mentoria ou aula ao vivo.",
-    "Quer certificado ou promessa de emprego. Não tem certificado.",
-    "Não vai instalar o Python nem escrever código.",
+    "Quer certificado ou promessa de emprego. A apostila não tem nenhum dos dois.",
   ],
 } as const;
 
@@ -34,18 +33,27 @@ export const workbook = {
   intro:
     "São 351 páginas em 24 capítulos. Começa na instalação do Python no Windows, macOS ou Linux e vai até objetos, SQLite, testes e concorrência. Nada aparece antes da hora: cada capítulo usa só o que você já aprendeu.",
   includedTitle: "O que você recebe",
+  pdfStats: [
+    { value: "351", label: "páginas" },
+    { value: "24", label: "capítulos" },
+    { value: "7", label: "partes" },
+  ],
   included: {
     pdf: "A apostila em PDF, com 351 páginas, 24 capítulos em 7 partes e sumário clicável para ir direto ao assunto.",
     callouts:
       "Quadros de Conceito, Cuidado, Dica e Versão, que destacam o que importa e onde é fácil errar.",
     code: "A pasta `codigos/` com todos os exemplos em `.py`. O resultado que aparece no PDF saiu desses arquivos rodando de verdade.",
     projects:
-      "4 projetos com README e testes: biblioteca com SQLite, boletim em CSV, API de livros e o orquestrador final.",
-    appendices:
-      "3 apêndices para consultar quando precisar: terminal, `venv` e `pip`, guia de erros, documentação oficial e versões.",
+      "Biblioteca com SQLite, boletim em CSV, API de livros e o orquestrador final. Cada projeto vem com README e testes para você rodar e conferir se está certo.",
+    appendices: "Para consultar quando precisar, sem sair da apostila.",
   },
+  appendixItems: ["Terminal, `venv` e `pip`", "Guia de erros", "Documentação e versões"],
+  verifiedBadges: ["Python 3.11", "Python 3.13", "Python 3.15", "Offline", "Só biblioteca padrão"],
   verified:
     "Todos os exemplos foram testados no Python 3.11, 3.13 e 3.15 e rodam offline, só com a biblioteca padrão.",
+  anchor: "Tudo isso por R$\u00a037",
+  anchorNote: "PIX ou cartão. Acesso liberado na hora.",
+  includedCta: "Quero minha apostila por R$\u00a037",
   pathTitle: "O caminho, parte por parte",
   parts: [
     {

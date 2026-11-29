@@ -84,7 +84,7 @@ function titleWithMark(): ReactNode {
 export function Audience() {
   return (
     <Section id="audience" name="audience" title={titleWithMark()} className="bg-ink">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
         <Reveal>
           <article className="h-full rounded-3xl border border-ok/40 bg-navy/80 p-6 md:p-8">
             <h3 className="flex items-center gap-3 text-xl font-extrabold text-ok">

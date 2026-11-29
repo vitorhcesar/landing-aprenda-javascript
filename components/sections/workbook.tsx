@@ -1,18 +1,16 @@
 import { IncludedBento } from "@/components/included-bento";
-import { ProjectCards } from "@/components/project-cards";
+import { LearningPath } from "@/components/learning-path";
 import { Reveal } from "@/components/reveal";
 import { Copy } from "@/components/rich-text";
 import { Section } from "@/components/section";
-import { LearningPath } from "@/components/learning-path";
 import { workbook } from "@/data/content";
 
 export function Workbook() {
   return (
     <Section id="workbook" title={workbook.title} className="bg-ink">
       <Reveal>
-        <div className="max-w-3xl space-y-4">
+        <div className="max-w-3xl">
           <Copy text={workbook.intro} />
-          <Copy text={workbook.verified} />
         </div>
       </Reveal>
 
@@ -33,8 +31,6 @@ export function Workbook() {
           <LearningPath />
         </div>
       </div>
-
-      <ProjectCards />
     </Section>
   );
 }
