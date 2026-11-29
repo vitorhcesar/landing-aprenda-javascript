@@ -183,6 +183,9 @@ export function IncludedBento() {
         <div className="flex flex-col items-center gap-4 rounded-2xl border border-cta/35 bg-ink p-6 text-center md:p-8">
           <p className="text-2xl font-extrabold tracking-[-0.02em]">{workbook.anchor}</p>
           <p className="text-sm text-soft">{workbook.anchorNote}</p>
+          <p className="max-w-sm text-sm leading-relaxed text-pretty text-soft">
+            <Rich text={workbook.zipNote} />
+          </p>
           <CtaLink location="included">{workbook.includedCta}</CtaLink>
           <GuaranteeNote />
         </div>

@@ -53,6 +53,7 @@ export const workbook = {
     "Todos os exemplos foram testados no Python 3.11, 3.13 e 3.15 e rodam offline, só com a biblioteca padrão.",
   anchor: "Tudo isso por R$\u00a037",
   anchorNote: "PIX ou cartão. Acesso liberado na hora.",
+  zipNote: "Você recebe um arquivo `.zip`. O PDF da apostila, com 351 páginas, fica dentro dele.",
   includedCta: "Quero minha apostila por R$\u00a037",
   pathTitle: "O caminho, parte por parte",
   parts: [
@@ -173,7 +174,7 @@ export const offer = {
     "4 projetos com README e testes, do boletim ao orquestrador.",
   ],
   delivery:
-    "Assim que o pagamento é confirmado, a apostila e a pasta de códigos ficam liberadas na sua conta para baixar.",
+    "Assim que o pagamento é confirmado, você baixa um arquivo `.zip` na sua conta, com a apostila e a pasta de códigos dentro.",
   payment: "PIX ou cartão. Acesso liberado na hora.",
   cta: "Quero minha apostila por R$ 37",
 } as const;
