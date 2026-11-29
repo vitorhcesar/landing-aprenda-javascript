@@ -9,8 +9,12 @@ import { useState, type KeyboardEvent } from "react";
 type Part = (typeof workbook.parts)[number];
 
 const captionsByPart: Record<string, readonly string[]> = {
-  I: ["Capítulo 1"],
+  I: ["Capítulo 1", "Valores e print"],
+  II: ["if, elif e else", "Repetição com while"],
+  III: ["Listas", "Conjuntos"],
+  IV: ["Funções", "Erros e exceções"],
   V: ["Classes e objetos"],
+  VI: ["Expressões regulares", "Testes com unittest"],
   VII: ["Concorrência", "Orquestrador"],
 };
 
@@ -75,11 +79,21 @@ function PartContent({ part }: { part: Part }) {
         </ul>
       ) : null}
       {pages.length > 0 ? (
-        <div className={`mt-5 grid gap-3 ${pages.length > 1 ? "sm:grid-cols-2" : "max-w-sm"}`}>
+        <div className={`mt-5 grid gap-3 ${pages.length > 1 ? "lg:grid-cols-2" : "max-w-md"}`}>
           {pages.map((page) => (
             <figure key={page.caption} className="overflow-hidden rounded-xl border border-accent/20 bg-white">
-              <Image src={page.image} alt={page.alt} sizes="(max-width: 768px) 90vw, 360px" className="h-auto w-full" />
-              <figcaption className="bg-navy px-3 py-2 text-sm font-bold text-soft">{page.caption}</figcaption>
+              <Image src={page.image} alt={page.alt} sizes="(max-width: 1024px) 90vw, 340px" className="h-auto w-full" />
+              <figcaption className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-navy px-3 py-2">
+                <span className="text-sm font-bold text-soft">{page.caption}</span>
+                <a
+                  href={page.image.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-bold text-accent underline decoration-accent/40 underline-offset-4"
+                >
+                  Abrir em tamanho maior<span className="sr-only"> ({page.caption}, nova aba)</span>
+                </a>
+              </figcaption>
             </figure>
           ))}
         </div>

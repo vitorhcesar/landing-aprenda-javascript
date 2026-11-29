@@ -7,7 +7,16 @@ import cover from "@/assets/images/pages/cover.webp";
 import demo from "@/assets/images/pages/demo.webp";
 import docs from "@/assets/images/pages/docs.webp";
 import errors from "@/assets/images/pages/errors.webp";
+import exceptions from "@/assets/images/pages/exceptions.webp";
+import functions from "@/assets/images/pages/functions.webp";
+import ifElif from "@/assets/images/pages/if-elif.webp";
+import lists from "@/assets/images/pages/lists.webp";
 import orchestrator from "@/assets/images/pages/orchestrator.webp";
+import regex from "@/assets/images/pages/regex.webp";
+import sets from "@/assets/images/pages/sets.webp";
+import tests from "@/assets/images/pages/tests.webp";
+import valuesPrint from "@/assets/images/pages/values-print.webp";
+import whileLoop from "@/assets/images/pages/while-loop.webp";
 import type { StaticImageData } from "next/image";
 
 export type WorkbookPage = {
@@ -24,7 +33,7 @@ export const workbookPages: WorkbookPage[] = [
   },
   {
     image: contents,
-    alt: "Sumário da apostila, com a Parte I",
+    alt: "Sumário da apostila, com as Partes I e II",
     caption: "Sumário",
   },
   {
@@ -61,6 +70,51 @@ export const workbookPages: WorkbookPage[] = [
     image: errors,
     alt: "Apêndice com o guia de mensagens de erro",
     caption: "Guia de erros",
+  },
+  {
+    image: valuesPrint,
+    alt: "Página 22 da apostila, Valores e variáveis, com exemplos de print e a saída no terminal",
+    caption: "Valores e print",
+  },
+  {
+    image: ifElif,
+    alt: "Página 42 da apostila, Decisões com if, com o exemplo de conceito e a cadeia de elif",
+    caption: "if, elif e else",
+  },
+  {
+    image: whileLoop,
+    alt: "Página 51 da apostila, Repetição com while, com o exemplo de compras",
+    caption: "Repetição com while",
+  },
+  {
+    image: lists,
+    alt: "Página 71 da apostila, Listas, com exemplos de alteração de itens no REPL",
+    caption: "Listas",
+  },
+  {
+    image: sets,
+    alt: "Página 83 da apostila, Tuplas, conjuntos e dicionários, com exemplos de conjuntos no REPL",
+    caption: "Conjuntos",
+  },
+  {
+    image: functions,
+    alt: "Página 94 da apostila, Funções, com a explicação de def, parâmetro e return",
+    caption: "Funções",
+  },
+  {
+    image: exceptions,
+    alt: "Página 111 da apostila, Erros e exceções, com o exemplo de try e except",
+    caption: "Erros e exceções",
+  },
+  {
+    image: regex,
+    alt: "Página 197 da apostila, Expressões regulares, com a tabela de padrões",
+    caption: "Expressões regulares",
+  },
+  {
+    image: tests,
+    alt: "Página 222 da apostila, Testes automatizados, com a classe unittest e a saída do terminal",
+    caption: "Testes com unittest",
   },
   {
     image: docs,
