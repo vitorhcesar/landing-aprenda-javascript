@@ -28,9 +28,11 @@ A variável é `NEXT_PUBLIC_META_PIXEL_ID`. Sem ela, o pixel não entra na pági
 
 O banner pede consentimento, com os botões Aceitar e Recusar. A escolha fica no `localStorage`, na chave `aprenda-python-cookies`. O script oficial (`fbevents.js`, via `next/script`) só é inserido depois do Aceitar. Recusar guarda a negativa e não carrega o pixel.
 
-Eventos, todos depois do aceite:
+Eventos, todos depois do aceite. Nenhum leva `event_id`: a landing não tem Conversions API. O `InitiateCheckout` fica só no checkout da loja.
 
-- `PageView`, quando o pixel carrega.
-- `ViewContent`, na página da apostila.
+- `PageView`, uma vez por abertura de página.
+- `ViewContent`, uma vez por abertura, com o id da apostila na loja (`content_ids`), `content_type` `product`, nome e categoria do catálogo, `value` 37 e `currency` `BRL`.
 - `SectionView` (evento customizado), uma vez por seção que entra na tela, com `section_name`.
-- `InitiateCheckout`, no clique de cada botão de compra, com `cta_location`: `hero`, `study-method`, `price`, `included`, `final` ou `sticky-bar`.
+- `ClickComprar` (evento customizado), no clique de cada botão de compra, com `cta_location`: `hero`, `study-method`, `price`, `included`, `final` ou `sticky-bar`.
+
+O link do checkout repassa `fbclid` e os parâmetros `utm_*` da página, e mantém o `produto`.

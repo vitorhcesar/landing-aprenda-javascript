@@ -1,5 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { CHECKOUT_URL } from "@/data/site";
+import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
 
 export function CtaLink({
   children,
@@ -10,8 +12,16 @@ export function CtaLink({
   location: string;
   className?: string;
 }) {
+  const href = useCheckoutHref();
+
   return (
-    <a className={className ? `btn-cta ${className}` : "btn-cta"} href={CHECKOUT_URL} data-cta={location}>
+    <a
+      className={className ? `btn-cta ${className}` : "btn-cta"}
+      href={href}
+      data-cta={location}
+      onPointerDown={armCheckoutHref}
+      onFocus={armCheckoutHref}
+    >
       <span>{children}</span>
       <svg
         aria-hidden="true"

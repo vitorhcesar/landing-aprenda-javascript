@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
-import { CHECKOUT_URL } from "@/data/site";
+import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
+import { APOSTILA_VIEW_CONTENT } from "@/lib/meta-product";
 
 const STORAGE_KEY = "aprenda-python-cookies";
 
@@ -11,8 +12,13 @@ type Choice = "accepted" | "declined" | "pending";
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
+    // Uma abertura de página, mesmo se o efeito rodar de novo.
+    __aprendaPythonMetaPage?: boolean;
   }
 }
+
+// Sobrevive ao remount do StrictMode, ao contrário de um ref.
+const seenSections = new Set<string>();
 
 function pixelIdFromEnv() {
   const id = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "";
@@ -50,13 +56,12 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '${pixelId}');
-fbq('track', 'PageView');
-fbq('track', 'ViewContent', {content_name: 'Aprenda Python de uma vez por todas', content_type: 'product', value: 37, currency: 'BRL'});
 `.trim();
 }
 
 export function Consent() {
   const pixelId = pixelIdFromEnv();
+  const checkoutHref = useCheckoutHref();
   const [choice, setChoice] = useState<Choice | "initial">("initial");
   const [ready, setReady] = useState(false);
   const [heroOnScreen, setHeroOnScreen] = useState(true);
@@ -157,9 +162,15 @@ export function Consent() {
   }, [choice]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (!ready || !window.fbq) return;
 
-    const seenSections = new Set<string>();
+    // PageView e ViewContent ficam na landing. InitiateCheckout é do checkout.
+    if (!window.__aprendaPythonMetaPage) {
+      window.__aprendaPythonMetaPage = true;
+      window.fbq("track", "PageView");
+      window.fbq("track", "ViewContent", APOSTILA_VIEW_CONTENT);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -176,11 +187,13 @@ export function Consent() {
 
     document.querySelectorAll<HTMLElement>("[data-section]").forEach((element) => observer.observe(element));
 
+    // ClickComprar é customizado de propósito: Lead e InitiateCheckout são
+    // eventos padrão, e o checkout da loja já envia o início do checkout.
     const onPurchaseClick = (event: MouseEvent) => {
       const target = (event.target as Element | null)?.closest?.("[data-cta]");
       const location = target?.getAttribute("data-cta");
       if (!location) return;
-      window.fbq?.("track", "InitiateCheckout", { cta_location: location });
+      window.fbq?.("trackCustom", "ClickComprar", { cta_location: location });
     };
 
     document.addEventListener("click", onPurchaseClick, true);
@@ -250,8 +263,10 @@ export function Consent() {
             />
             <a
               className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full bg-cta px-6 text-base font-extrabold text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
-              href={CHECKOUT_URL}
+              href={checkoutHref}
               data-cta="sticky-bar"
+              onPointerDown={armCheckoutHref}
+              onFocus={armCheckoutHref}
               aria-hidden={barVisible ? undefined : true}
               tabIndex={barVisible ? undefined : -1}
             >

@@ -1,5 +1,7 @@
-export const CHECKOUT_URL =
-  "https://loja.vitorhcesar.com.br/checkout?produto=cmwcrrx3c000108igmvg1jnts";
+// Id da apostila na loja: g:id do feed e query `produto` do checkout.
+export const APOSTILA_PRODUCT_ID = "cmwcrrx3c000108igmvg1jnts";
+
+export const CHECKOUT_URL = `https://loja.vitorhcesar.com.br/checkout?produto=${APOSTILA_PRODUCT_ID}`;
 
 export const INSTAGRAM_URL = "https://www.instagram.com/vitorhugo.cesar/";
 
