@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
+import type { ReactNode } from "react";
 
 export function CtaLink({
   children,
@@ -19,7 +19,9 @@ export function CtaLink({
 
   const link = (
     <a
-      className={className ? `btn-cta ${className}` : "btn-cta"}
+      className={
+        className ? `btn-cta cta-emphasis ${className}` : "btn-cta cta-emphasis"
+      }
       href={href}
       data-cta={location}
       onPointerDown={armCheckoutHref}
@@ -46,9 +48,12 @@ export function CtaLink({
 
   return (
     <span className="cta-badge-wrap relative inline-flex max-w-full">
+      <span className="cta-discount-badge-left" aria-hidden="true">
+        Oferta -45%
+      </span>
       {link}
-      <span className="cta-discount-badge" aria-hidden="true">
-        -45%
+      <span className="cta-discount-badge line-through" aria-hidden="true">
+        de R$ 67,00
       </span>
     </span>
   );

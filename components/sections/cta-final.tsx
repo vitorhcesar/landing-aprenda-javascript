@@ -1,12 +1,12 @@
-import { type CSSProperties } from "react";
+import { CtaLink } from "@/components/cta-link";
 import { GuaranteeNote } from "@/components/guarantee-note";
 import { ProductBox } from "@/components/product-box";
-import { CtaLink } from "@/components/cta-link";
-import { SectionPointer } from "@/components/section-pointer";
 import { Copy } from "@/components/rich-text";
+import { SectionPointer } from "@/components/section-pointer";
 import { finalCta } from "@/data/content";
 import { codeRain } from "@/data/hero";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/site";
+import { type CSSProperties } from "react";
 
 const columns = [4, 16, 29, 44, 58, 73, 88];
 
@@ -47,8 +47,14 @@ export function CtaFinal() {
           {finalCta.title}
         </h2>
         <Copy text={finalCta.text} />
-        <ol className="relative flex w-full max-w-lg items-center justify-between gap-2" aria-label="Do print ao projeto final">
-          <span className="absolute top-1/2 right-3 left-3 h-px -translate-y-1/2 bg-accent/25" aria-hidden="true" />
+        <ol
+          className="relative flex w-full max-w-lg items-center justify-between gap-2"
+          aria-label="Do print ao projeto final"
+        >
+          <span
+            className="absolute top-1/2 right-3 left-3 h-px -translate-y-1/2 bg-accent/25"
+            aria-hidden="true"
+          />
           <span
             className="mini-path-line absolute top-1/2 right-3 left-3 h-px -translate-y-1/2 bg-gradient-to-r from-accent to-cta"
             aria-hidden="true"
@@ -63,7 +69,7 @@ export function CtaFinal() {
           ))}
         </ol>
         <div className="flex flex-col items-center gap-3">
-          <CtaLink location="final" className="btn-sheen-once">
+          <CtaLink location="final" className="btn-sheen-once" discountBadge>
             {finalCta.cta}
           </CtaLink>
           <GuaranteeNote />
@@ -82,7 +88,9 @@ export function CtaFinal() {
         </p>
       </div>
       <footer className="relative z-[1] mx-auto mt-16 flex w-full max-w-6xl flex-col items-center gap-2 border-t border-accent/15 pt-8 text-center text-sm text-soft">
-        <p className="font-bold text-white">Vítor H. Cesar · Desenvolvedor Full Stack</p>
+        <p className="font-bold text-white">
+          Vítor H. Cesar · Desenvolvedor Full Stack
+        </p>
         <a
           href={INSTAGRAM_URL}
           className="font-bold text-accent underline decoration-accent/40 underline-offset-4"
