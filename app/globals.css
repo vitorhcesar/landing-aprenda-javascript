@@ -13,13 +13,18 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #0b1426;
 }
 
 body {
   overflow-x: clip;
-  background: #0b1426;
+  background-color: #0b1426;
   color: #fff;
   padding-bottom: var(--dock, 0px);
+}
+
+#sticky-dock {
+  background: transparent;
 }
 
 ::selection {
@@ -135,17 +140,25 @@ body {
 
 .floating-cta {
   position: relative;
+  visibility: hidden;
   opacity: 0;
-  transform: translate3d(0, 10px, 0);
+  transform: translate3d(0, calc(100% + 12px), 0);
+  background: transparent;
   transition:
     opacity 260ms ease,
-    transform 260ms ease;
+    transform 260ms ease,
+    visibility 0s linear 260ms;
   pointer-events: none;
 }
 
 .floating-cta.is-visible {
+  visibility: visible;
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease,
+    visibility 0s;
 }
 
 .floating-cta-backdrop {
@@ -215,9 +228,14 @@ body {
   }
 
   .floating-cta {
+    visibility: visible;
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .floating-cta:not(.is-visible) {
+    display: none;
   }
   .btn-cta,
   .btn-cta svg,

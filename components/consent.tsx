@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
 import { pricing } from "@/data/pricing";
 import { APOSTILA_VIEW_CONTENT } from "@/lib/meta-product";
@@ -69,6 +69,7 @@ export function Consent() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const [barMounted, setBarMounted] = useState(false);
   const [barVisible, setBarVisible] = useState(false);
+  const floatingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -129,16 +130,50 @@ export function Consent() {
 
   useEffect(() => {
     if (wantBar || reduceMotion || !barMounted) return;
-    const timer = window.setTimeout(() => setBarMounted(false), 280);
-    return () => window.clearTimeout(timer);
+    const node = floatingRef.current;
+    const finish = () => setBarMounted(false);
+
+    if (!node) {
+      finish();
+      return;
+    }
+
+    const onTransitionEnd = (event: TransitionEvent) => {
+      if (event.target !== node) return;
+      if (event.propertyName !== "opacity" && event.propertyName !== "transform") return;
+      finish();
+    };
+
+    node.addEventListener("transitionend", onTransitionEnd);
+    const fallback = window.setTimeout(finish, 320);
+    return () => {
+      node.removeEventListener("transitionend", onTransitionEnd);
+      window.clearTimeout(fallback);
+    };
   }, [wantBar, reduceMotion, barMounted]);
 
+  const dockPaddingActive = showBanner || (barMounted && barVisible);
+
   useEffect(() => {
+    const root = document.documentElement;
+
+    if (!dockPaddingActive) {
+      root.style.setProperty("--dock", "0px");
+      return;
+    }
+
     const dock = document.getElementById("sticky-dock");
-    if (!dock) return;
+    if (!dock) {
+      root.style.setProperty("--dock", "0px");
+      return;
+    }
 
     const measure = () => {
-      document.documentElement.style.setProperty("--dock", `${dock.offsetHeight}px`);
+      if (!dockPaddingActive) {
+        root.style.setProperty("--dock", "0px");
+        return;
+      }
+      root.style.setProperty("--dock", `${dock.offsetHeight}px`);
     };
 
     measure();
@@ -146,11 +181,8 @@ export function Consent() {
     observer.observe(dock);
     return () => {
       observer.disconnect();
-      if (!document.getElementById("sticky-dock")) {
-        document.documentElement.style.setProperty("--dock", "0px");
-      }
     };
-  }, [choice, barMounted, showBanner]);
+  }, [dockPaddingActive, choice, barMounted, barVisible, showBanner]);
 
   useEffect(() => {
     if (choice !== "accepted") return;
@@ -216,7 +248,10 @@ export function Consent() {
           {pixelScript(pixelId)}
         </Script>
       ) : null}
-      <div id="sticky-dock" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col">
+      <div
+        id="sticky-dock"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col bg-transparent"
+      >
         {showBanner ? (
           <div
             role="region"
@@ -251,8 +286,11 @@ export function Consent() {
         ) : null}
         {barMounted ? (
           <div
+            ref={floatingRef}
             className={`floating-cta flex justify-center px-4 pt-3 md:hidden${barVisible ? " is-visible" : ""}`}
             style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+            inert={barVisible ? undefined : true}
+            aria-hidden={barVisible ? undefined : true}
           >
             <div
               aria-hidden="true"
