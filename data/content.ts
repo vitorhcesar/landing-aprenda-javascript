@@ -19,7 +19,7 @@ export const audience = {
   excluded: [
     "Quer curso em vídeo, mentoria ou aula ao vivo — o material é uma apostila em PDF.",
     "Quer certificado de conclusão — a apostila não emite certificado.",
-    "Busca promessa de emprego — isso não faz parte do produto.",
+    "Busca garantia de emprego — isso não faz parte do produto.",
     "Não quer abrir o editor e praticar: aqui você lê o capítulo e roda os exemplos no computador.",
   ],
 } as const;
