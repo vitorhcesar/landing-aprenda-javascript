@@ -12,11 +12,11 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     name: "Carlos",
-    text: "Boa tarde Vitor, cara antes do PDF eu ficava perdido sobre o que estudar e como praticar..o PDF me ajudou e ajuda muito, me dá um norte como estudar e ajuda a praticar todo dia, muito bom parabéns irmão!!",
+    text: "Boa tarde Vitor, antes do PDF eu ficava perdido sobre o que estudar e como praticar..o PDF me ajudou e ajuda muito, me dá um norte como estudar e ajuda a praticar todo dia, muito bom parabéns irmão!!",
   },
   {
     name: "Juan",
-    text: "Cara, esse PDF é muito bom e muito completo. Pra quem precisa de exercícios pra treinar, é perfeito. Começa do básico mesmo e vai evoluindo até uns mais avançados no final. Tudo bem explicadinho. Ainda bem que eu comprei!",
+    text: "Cara, esse PDF é muito bom e muito completo.",
   },
   {
     name: "Cláudio",

@@ -9,7 +9,7 @@ function InitialAvatar({ name }: { name: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-navy text-lg font-extrabold text-white"
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent/25 bg-[#F5F3EE] text-lg font-extrabold text-navy"
     >
       {initial}
     </span>
