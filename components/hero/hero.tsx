@@ -53,16 +53,14 @@ export function Hero() {
 
       <div className="wrap">
         <div className="copy">
-          <p className="eyebrow fade-in">
+          <p className="eyebrow">
             <span className="dot" aria-hidden="true" />
             {hero.eyebrow}
           </p>
           <h1>
             {plain.map((word, index) => (
               <Fragment key={word.text}>
-                <span className="w" style={{ "--i": index } as CSSProperties}>
-                  {word.text}
-                </span>
+                <span className="w">{word.text}</span>
                 {index < plain.length - 1 ? " " : null}
               </Fragment>
             ))}
@@ -70,18 +68,14 @@ export function Hero() {
             <span className="hl">
               {highlighted.map((word, index) => (
                 <Fragment key={word.text}>
-                  <span className="w" style={{ "--i": index + plain.length } as CSSProperties}>
-                    {word.text}
-                  </span>
+                  <span className="w">{word.text}</span>
                   {index < highlighted.length - 1 ? " " : null}
                 </Fragment>
               ))}
             </span>
           </h1>
-          <p className="sub fade-in" style={{ animationDelay: "200ms" }}>
-            {hero.subtitle}
-          </p>
-          <div className="cta-row fade-in" style={{ animationDelay: "300ms" }}>
+          <p className="sub">{hero.subtitle}</p>
+          <div className="cta-row">
             <CtaLink location="hero">{hero.cta}</CtaLink>
             <p className="price">
               <b>{hero.price}</b>
@@ -116,7 +110,7 @@ export function Hero() {
               ))}
             </div>
             <div className="layer product">
-              <div className="pop" style={{ animationDelay: "40ms" }}>
+              <div>
                 <div className="float">
                   <Image
                     src={workbookBox}

@@ -246,45 +246,6 @@
   transform-origin: left center;
 }
 
-@keyframes wipe {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes word-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 40%, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes cta-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 .sub {
   margin-top: 24px;
   max-width: 560px;
@@ -324,10 +285,6 @@
   text-decoration: underline;
   text-underline-offset: 5px;
   text-decoration-color: rgba(142, 177, 246, 0.45);
-}
-
-.fade-in {
-  opacity: 1;
 }
 
 .stage {
@@ -397,17 +354,6 @@
     0 0 0 1px rgba(142, 177, 246, 0.25);
 }
 
-@keyframes fanout {
-  from {
-    opacity: 0;
-    transform: rotate(0deg) translate3d(0, 18px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(var(--r)) translate(var(--tx), var(--ty));
-  }
-}
-
 .product {
   left: 22%;
   top: 2%;
@@ -442,26 +388,6 @@
 @keyframes float {
   50% {
     transform: translateY(-14px) rotate(-0.6deg);
-  }
-}
-
-@keyframes popin {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 28px, 0) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes surgir {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
   }
 }
 
@@ -795,45 +721,18 @@ html.motion .term-live {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero h1 .w {
+@keyframes hl-in {
+  from {
     opacity: 0;
-    transform: translate3d(0, 40%, 0);
-    animation: word-in 400ms cubic-bezier(0.19, 1, 0.22, 1) both;
-    animation-delay: calc(var(--i) * 30ms + 20ms);
   }
-
-  .hero h1 .hl::before {
-    transform: scaleX(0);
-    animation: wipe 260ms cubic-bezier(0.77, 0, 0.175, 1) 170ms both;
-  }
-
-  .fade-in {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0);
-    animation: rise 360ms ease-out both;
-  }
-
-  .cta-row.fade-in {
-    animation-name: cta-in;
-    animation-duration: 420ms;
-  }
-
-  .pop {
-    opacity: 0;
-    animation: popin 420ms cubic-bezier(0.19, 1, 0.22, 1) both;
-  }
-
-  .fan .fan-page {
-    opacity: 0;
-    animation: fanout 420ms cubic-bezier(0.19, 1, 0.22, 1) both;
-    animation-delay: calc(90ms + var(--k) * 36ms);
+  to {
+    opacity: 1;
   }
 }
 
-@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
-  .pop {
-    animation-name: surgir;
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 .hl {
+    animation: hl-in 260ms ease-out both;
   }
 }
 
@@ -847,21 +746,9 @@ html.motion .term-live {
     transition: none !important;
   }
 
-  .hero h1 .w,
-  .fade-in,
-  .pop,
-  .fan .fan-page,
-  .hero h1 .hl::before {
+  .hero h1 .hl {
     opacity: 1 !important;
     animation: none !important;
-  }
-
-  .hero h1 .hl::before {
-    transform: scaleX(1) !important;
-  }
-
-  .fan .fan-page {
-    transform: rotate(var(--r)) translate(var(--tx), var(--ty)) !important;
   }
 
   .rain span,
