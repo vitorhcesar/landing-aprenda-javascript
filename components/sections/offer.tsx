@@ -55,7 +55,9 @@ export function Offer() {
                 <Copy text={offer.payment} />
               </div>
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-                <CtaLink location="price">{offer.cta}</CtaLink>
+                <CtaLink location="price" discountBadge>
+                  {offer.cta}
+                </CtaLink>
                 <GuaranteeNote />
               </div>
             </div>

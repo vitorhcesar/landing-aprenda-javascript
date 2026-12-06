@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/reveal";
-import { Section } from "@/components/section";
 import { audience } from "@/data/content";
 
 function MarkIcon({
@@ -64,37 +63,34 @@ function List({
 
 export function Audience() {
   return (
-    <Section
+    <section
       id="audience"
-      name="audience"
-      title={
-        <>
-          {audience.title.slice(0, audience.title.indexOf("combina"))}
-          <span className="mark">combina com você?</span>
-        </>
-      }
-      className="bg-ink"
+      data-section="audience"
+      aria-label={audience.title}
+      className="scroll-mt-8 bg-ink px-5 py-8 sm:px-8 md:py-14"
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
-        <Reveal>
-          <article className="h-full rounded-3xl border border-ok/40 bg-navy/80 p-6 md:p-8">
-            <h3 className="flex items-center gap-3 text-xl font-extrabold text-ok">
-              <MarkIcon tone="yes" />
-              {audience.includedTitle}
-            </h3>
-            <List items={audience.included} tone="yes" />
-          </article>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <article className="h-full rounded-3xl border border-[#ff8f6b]/45 bg-[#101a30] p-6 md:p-8">
-            <h3 className="flex items-center gap-3 text-xl font-extrabold text-[#ff8f6b]">
-              <MarkIcon tone="no" />
-              {audience.excludedTitle}
-            </h3>
-            <List items={audience.excluded} tone="no" />
-          </article>
-        </Reveal>
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
+          <Reveal>
+            <article className="h-full rounded-3xl border border-ok/40 bg-navy/80 p-6 md:p-8">
+              <h2 className="flex items-center gap-3 text-xl font-extrabold text-ok">
+                <MarkIcon tone="yes" />
+                {audience.includedTitle}
+              </h2>
+              <List items={audience.included} tone="yes" />
+            </article>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <article className="h-full rounded-3xl border border-[#ff8f6b]/45 bg-[#101a30] p-6 md:p-8">
+              <h2 className="flex items-center gap-3 text-xl font-extrabold text-[#ff8f6b]">
+                <MarkIcon tone="no" />
+                {audience.excludedTitle}
+              </h2>
+              <List items={audience.excluded} tone="no" />
+            </article>
+          </Reveal>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

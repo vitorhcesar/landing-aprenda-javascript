@@ -77,7 +77,9 @@ export function Hero() {
           </h1>
           <p className="sub">{hero.subtitle}</p>
           <div className="cta-row">
-            <CtaLink location="hero">{hero.cta}</CtaLink>
+            <CtaLink location="hero" discountBadge>
+              {hero.cta}
+            </CtaLink>
             <p className="price">
               <PriceOffer size="sm" suffix={<span> · {hero.priceNote}</span>} />
             </p>

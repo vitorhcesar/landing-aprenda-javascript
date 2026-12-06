@@ -157,13 +157,55 @@ body {
   backdrop-filter: blur(12px);
 }
 
-.floating-cta > a {
+.floating-cta > a,
+.floating-cta .sticky-bar-cta {
   position: relative;
   z-index: 1;
   pointer-events: none;
 }
 
-.floating-cta.is-visible > a {
+.cta-badge-wrap {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.cta-discount-badge {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  z-index: 2;
+  padding: 5px 9px;
+  border-radius: 9999px;
+  background: #e53935;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  box-shadow: 0 6px 14px rgba(229, 57, 53, 0.42);
+  transform: rotate(7deg);
+  pointer-events: none;
+}
+
+@keyframes badge-pulse {
+  0%,
+  100% {
+    transform: rotate(7deg) scale(1);
+  }
+  50% {
+    transform: rotate(7deg) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta-discount-badge {
+    animation: badge-pulse 2.6s ease-in-out infinite;
+  }
+}
+
+.floating-cta.is-visible > a,
+.floating-cta.is-visible .sticky-bar-cta {
   pointer-events: auto;
 }
 

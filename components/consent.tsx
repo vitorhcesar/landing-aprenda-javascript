@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
-import { PriceOffer } from "@/components/price-offer";
+import { pricing } from "@/data/pricing";
 import { APOSTILA_VIEW_CONTENT } from "@/lib/meta-product";
 
 const STORAGE_KEY = "aprenda-python-cookies";
@@ -150,7 +150,7 @@ export function Consent() {
         document.documentElement.style.setProperty("--dock", "0px");
       }
     };
-  }, [choice, barMounted]);
+  }, [choice, barMounted, showBanner]);
 
   useEffect(() => {
     if (choice !== "accepted") return;
@@ -251,7 +251,7 @@ export function Consent() {
         ) : null}
         {barMounted ? (
           <div
-            className={`floating-cta flex justify-center px-5 pt-3 md:hidden${barVisible ? " is-visible" : ""}`}
+            className={`floating-cta flex justify-center px-4 pt-3 md:hidden${barVisible ? " is-visible" : ""}`}
             style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
           >
             <div
@@ -263,7 +263,7 @@ export function Consent() {
               }}
             />
             <a
-              className="inline-flex min-h-12 max-w-full flex-col items-center justify-center gap-0.5 rounded-full bg-cta px-6 py-2.5 text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
+              className="sticky-bar-cta inline-flex min-h-[52px] w-full max-w-[min(100%,24rem)] items-center justify-center gap-2 rounded-full bg-cta px-4 text-[14px] font-extrabold tracking-tight text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)] sm:px-5 sm:text-[15px]"
               href={checkoutHref}
               data-cta="sticky-bar"
               onPointerDown={armCheckoutHref}
@@ -271,13 +271,12 @@ export function Consent() {
               aria-hidden={barVisible ? undefined : true}
               tabIndex={barVisible ? undefined : -1}
             >
-              <PriceOffer
-                size="xs"
-                className="[&_span]:text-ink/75 [&_.text-cta]:text-ink [&_.line-through]:decoration-ink/40"
-              />
-              <span className="text-base font-extrabold whitespace-nowrap">Quero a apostila</span>
+              <span className="whitespace-nowrap">
+                Quero a apostila por {pricing.currentShort}
+              </span>
               <svg
                 aria-hidden="true"
+                className="shrink-0"
                 width="18"
                 height="18"
                 viewBox="0 0 24 24"

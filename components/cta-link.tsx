@@ -7,14 +7,17 @@ export function CtaLink({
   children,
   location,
   className = "",
+  discountBadge = false,
 }: {
   children: ReactNode;
   location: string;
   className?: string;
+  /** Selo “-45%” no canto superior direito (hero e oferta principal). */
+  discountBadge?: boolean;
 }) {
   const href = useCheckoutHref();
 
-  return (
+  const link = (
     <a
       className={className ? `btn-cta ${className}` : "btn-cta"}
       href={href}
@@ -37,5 +40,16 @@ export function CtaLink({
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
     </a>
+  );
+
+  if (!discountBadge) return link;
+
+  return (
+    <span className="cta-badge-wrap relative inline-flex max-w-full">
+      {link}
+      <span className="cta-discount-badge" aria-hidden="true">
+        -45%
+      </span>
+    </span>
   );
 }
