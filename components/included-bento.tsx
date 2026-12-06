@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CtaLink } from "@/components/cta-link";
+import { PriceOffer } from "@/components/price-offer";
 import { GuaranteeNote } from "@/components/guarantee-note";
 import { Rich } from "@/components/rich-text";
 import { workbook } from "@/data/content";
@@ -181,7 +182,10 @@ export function IncludedBento() {
         </div>
 
         <div className="flex flex-col items-center gap-4 rounded-2xl border border-cta/35 bg-ink p-6 text-center md:p-8">
-          <p className="text-2xl font-extrabold tracking-[-0.02em]">{workbook.anchor}</p>
+          <p className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-center">
+            <span className="text-2xl font-extrabold tracking-[-0.02em]">{workbook.anchorLead}</span>
+            <PriceOffer size="md" />
+          </p>
           <p className="text-sm text-soft">{workbook.anchorNote}</p>
           <p className="max-w-sm text-sm leading-relaxed text-pretty text-soft">
             <Rich text={workbook.zipNote} />

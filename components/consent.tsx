@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
+import { PriceOffer } from "@/components/price-offer";
 import { APOSTILA_VIEW_CONTENT } from "@/lib/meta-product";
 
 const STORAGE_KEY = "aprenda-python-cookies";
@@ -262,7 +263,7 @@ export function Consent() {
               }}
             />
             <a
-              className="inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-full bg-cta px-6 text-base font-extrabold text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
+              className="inline-flex min-h-12 max-w-full flex-col items-center justify-center gap-0.5 rounded-full bg-cta px-6 py-2.5 text-ink shadow-[0_14px_30px_-12px_rgba(0,0,0,0.8)]"
               href={checkoutHref}
               data-cta="sticky-bar"
               onPointerDown={armCheckoutHref}
@@ -270,7 +271,11 @@ export function Consent() {
               aria-hidden={barVisible ? undefined : true}
               tabIndex={barVisible ? undefined : -1}
             >
-              <span className="whitespace-nowrap">Quero a apostila por R$ 37</span>
+              <PriceOffer
+                size="xs"
+                className="[&_span]:text-ink/75 [&_.text-cta]:text-ink [&_.line-through]:decoration-ink/40"
+              />
+              <span className="text-base font-extrabold whitespace-nowrap">Quero a apostila</span>
               <svg
                 aria-hidden="true"
                 width="18"

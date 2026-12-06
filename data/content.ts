@@ -6,7 +6,9 @@ export const benefits = [
 ] as const;
 
 export const audience = {
-  title: "Para quem quer escrever Python de verdade.",
+  title: "Antes de comprar: combina com você?",
+  includedTitle: "É para você se…",
+  excludedTitle: "Não é para você se…",
   included: [
     "Nunca programou e quer começar em ordem, do primeiro print.",
     "Já fez curso e ficou com buracos na base.",
@@ -15,8 +17,10 @@ export const audience = {
     "Já programa em Python e quer ver geradores, decoradores e concorrência.",
   ],
   excluded: [
-    "Procura curso em vídeo, mentoria ou aula ao vivo.",
-    "Quer certificado ou promessa de emprego. A apostila não tem nenhum dos dois.",
+    "Quer curso em vídeo, mentoria ou aula ao vivo — o material é uma apostila em PDF.",
+    "Quer certificado de conclusão — a apostila não emite certificado.",
+    "Busca promessa de emprego — isso não faz parte do produto.",
+    "Não quer abrir o editor e praticar: aqui você lê o capítulo e roda os exemplos no computador.",
   ],
 } as const;
 
@@ -51,7 +55,7 @@ export const workbook = {
   verifiedBadges: ["Python 3.11", "Python 3.13", "Python 3.15", "Offline", "Só biblioteca padrão"],
   verified:
     "Todos os exemplos foram testados no Python 3.11, 3.13 e 3.15 e rodam offline, só com a biblioteca padrão.",
-  anchor: "Tudo isso por R$\u00a037",
+  anchorLead: "Tudo isso",
   anchorNote: "PIX ou cartão. Acesso liberado na hora.",
   zipNote: "Você recebe um arquivo `.zip`. O PDF da apostila, com 351 páginas, fica dentro dele.",
   includedCta: "Quero minha apostila por R$\u00a037",
@@ -161,13 +165,13 @@ export const author = {
 } as const;
 
 export const testimonialsSection = {
-  title: "Quem já está estudando com o material",
+  eyebrow: "Depoimentos",
+  title: "O que dizem os alunos",
 } as const;
 
 export const offer = {
-  title: "Tudo isso por R$ 37",
+  title: "Tudo isso por um preço único",
   name: "Aprenda Python de uma vez por todas",
-  price: "R$ 37,00",
   items: [
     "A apostila em PDF, com 351 páginas e 24 capítulos.",
     "A pasta `codigos/` com todos os exemplos.",

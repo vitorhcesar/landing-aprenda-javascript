@@ -12,7 +12,6 @@ export const hero = {
   subtitle:
     "351 páginas, do primeiro print ao projeto final. Você lê o capítulo e roda o exemplo no seu computador.",
   cta: "Quero a apostila por R$ 37",
-  price: "R$ 37,00",
   priceNote: "351 páginas em PDF",
   anchor: "Ver o que tem dentro",
 } as const;

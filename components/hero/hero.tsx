@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Fragment, type CSSProperties } from "react";
 import workbookBox from "@/assets/images/workbook-box.webp";
 import { CtaLink } from "@/components/cta-link";
+import { PriceOffer } from "@/components/price-offer";
 import { HeroEffects } from "@/components/hero/hero-effects";
 import { codeRain, hero, marquee } from "@/data/hero";
 import { fanPages } from "@/data/pages";
@@ -78,11 +79,9 @@ export function Hero() {
           <div className="cta-row">
             <CtaLink location="hero">{hero.cta}</CtaLink>
             <p className="price">
-              <b>{hero.price}</b>
-              {" · "}
-              {hero.priceNote}
+              <PriceOffer size="sm" suffix={<span> · {hero.priceNote}</span>} />
             </p>
-            <a className="scroll-link" href="#audience">
+            <a className="scroll-link" href="#workbook">
               {hero.anchor} ↓
             </a>
           </div>

@@ -4,6 +4,7 @@ import { CtaLink } from "@/components/cta-link";
 import { Copy, Rich } from "@/components/rich-text";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
+import { PriceOffer } from "@/components/price-offer";
 import { offer } from "@/data/content";
 
 function Check() {
@@ -35,7 +36,9 @@ export function Offer() {
             <div className="price-body space-y-5 p-6 md:p-8">
               <div>
                 <h3 className="text-2xl font-extrabold">{offer.name}</h3>
-                <p className="mt-2 text-5xl font-extrabold tracking-[-0.04em] text-cta">{offer.price}</p>
+                <p className="mt-2">
+                  <PriceOffer size="lg" />
+                </p>
               </div>
               <ul className="space-y-3">
                 {offer.items.map((item) => (

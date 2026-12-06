@@ -37,12 +37,12 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
       <Benefits />
-      <Audience />
       <Pain />
       <Workbook />
       <StudyMethod />
       <Author />
       <Testimonials />
+      <Audience />
       <Offer />
       <Guarantee />
       <Faq />

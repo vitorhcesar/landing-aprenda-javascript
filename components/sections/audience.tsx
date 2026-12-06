@@ -1,7 +1,6 @@
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { audience } from "@/data/content";
-import type { ReactNode } from "react";
 
 function MarkIcon({
   tone,
@@ -63,32 +62,25 @@ function List({
   );
 }
 
-function titleWithMark(): ReactNode {
-  const mark = "de verdade";
-  const index = audience.title.indexOf(mark);
-  const rest = audience.title.slice(index + mark.length);
-  const period = rest.startsWith(".") ? "." : "";
-  const after = period ? rest.slice(period.length) : rest;
-  return (
-    <>
-      {audience.title.slice(0, index)}
-      <span className="mark">
-        {mark}
-        {period}
-      </span>
-      {after}
-    </>
-  );
-}
-
 export function Audience() {
   return (
-    <Section id="audience" name="audience" title={titleWithMark()} className="bg-ink">
+    <Section
+      id="audience"
+      name="audience"
+      title={
+        <>
+          {audience.title.slice(0, audience.title.indexOf("combina"))}
+          <span className="mark">combina com você?</span>
+        </>
+      }
+      className="bg-ink"
+    >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
         <Reveal>
           <article className="h-full rounded-3xl border border-ok/40 bg-navy/80 p-6 md:p-8">
             <h3 className="flex items-center gap-3 text-xl font-extrabold text-ok">
-              <MarkIcon tone="yes" />É para quem
+              <MarkIcon tone="yes" />
+              {audience.includedTitle}
             </h3>
             <List items={audience.included} tone="yes" />
           </article>
@@ -97,7 +89,7 @@ export function Audience() {
           <article className="h-full rounded-3xl border border-[#ff8f6b]/45 bg-[#101a30] p-6 md:p-8">
             <h3 className="flex items-center gap-3 text-xl font-extrabold text-[#ff8f6b]">
               <MarkIcon tone="no" />
-              Não é para quem
+              {audience.excludedTitle}
             </h3>
             <List items={audience.excluded} tone="no" />
           </article>
