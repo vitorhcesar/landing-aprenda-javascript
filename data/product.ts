@@ -1,39 +1,33 @@
 /**
- * ⚠️ CONFIGURAÇÃO DO PRODUTO — PREENCHER ANTES DE PUBLICAR
+ * CONFIGURAÇÃO DO PRODUTO
  *
  * Tudo que é preço, link de checkout e domínio fica só aqui.
- * Os valores marcados com TODO são provisórios: troque pelos reais da VH Store.
+ * Valores conferidos no feed da VH Store (loja.vitorhcesar.com.br/feed/google.xml).
  */
 
-/** TODO: id do produto "Aprenda JavaScript de UMA VEZ POR TODAS" na VH Store (g:id do feed / query `produto` do checkout). */
-export const PRODUCT_ID = "TODO_ID_DO_PRODUTO_NA_LOJA";
+/** Id do produto "Aprenda JavaScript de UMA VEZ POR TODAS" na VH Store (g:id do feed / query `produto` do checkout). Conferido no feed da loja. */
+export const PRODUCT_ID = "cmwu6zzlv000007ju4oknqicc";
 
-/** TODO: conferir o link do checkout da VH Store para este produto. */
+/** Checkout da VH Store, no mesmo formato da landing de Python. */
 export const CHECKOUT_URL = `https://loja.vitorhcesar.com.br/checkout?produto=${PRODUCT_ID}`;
 
-/** TODO: domínio da landing (ainda não conectado). Usado em canonical, Open Graph, sitemap e robots. */
+/** Domínio da landing. Usado em canonical, Open Graph, sitemap e robots. */
 export const SITE_URL = "https://aprenda-javascript.vitorhcesar.com.br";
 
-/** TODO: preço cobrado, como aparece na página. */
-export const PRICE = "R$ XX,XX";
+/** Preço cobrado (g:sale_price da loja), como aparece na página. */
+export const PRICE = "R$ 37,00";
 
-/** TODO: preço curto, usado nos botões ("Quero a apostila por R$ XX"). */
-export const PRICE_SHORT = "R$ XX";
+/** Preço curto, usado nos botões. */
+export const PRICE_SHORT = "R$ 37";
 
-/** TODO: preço numérico em reais, para o ViewContent do pixel e o JSON-LD (ex.: 37). 0 = ainda não definido. */
-export const PRICE_VALUE = 0;
+/** Preço numérico em reais, para o ViewContent do pixel e o JSON-LD. */
+export const PRICE_VALUE = 37;
 
-/**
- * TODO (opcional): preço "de" riscado, ex.: "R$ 69,90".
- * Com null, o preço riscado e o selo de desconto somem da página.
- */
-export const COMPARE_AT_PRICE: string | null = null;
+/** Preço "de" riscado (g:price da loja). Com null, o preço riscado e o selo somem da página. */
+export const COMPARE_AT_PRICE: string | null = "R$ 67,00";
 
-/**
- * TODO (opcional): texto do selo de desconto nos botões principais, ex.: "Oferta -45%".
- * Só aparece se COMPARE_AT_PRICE também estiver preenchido.
- */
-export const DISCOUNT_LABEL: string | null = null;
+/** Texto do selo de desconto nos botões principais. Só aparece se COMPARE_AT_PRICE também estiver preenchido. */
+export const DISCOUNT_LABEL: string | null = "Oferta -45%";
 
 /** Nome do produto como está no catálogo da loja. */
 export const PRODUCT_NAME = "Aprenda JavaScript de UMA VEZ POR TODAS";

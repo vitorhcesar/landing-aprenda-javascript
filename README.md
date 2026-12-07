@@ -11,15 +11,14 @@ bun run dev
 
 Scripts de verificação: `bun run lint`, `bun run type-check`, `bun test` e `bun run build`. O projeto usa Bun (`bun.lock`); não adicionar `package-lock.json`.
 
-## ⚠️ Antes de publicar: preencher `data/product.ts`
+## Preço, checkout e domínio: `data/product.ts`
 
-Preço, link de checkout e domínio ficam só nesse arquivo, marcados com `TODO`:
+Ficam só nesse arquivo, conferidos no feed da VH Store:
 
-- `PRODUCT_ID`: id do produto na VH Store (entra no checkout e no pixel).
-- `CHECKOUT_URL`: link do checkout da VH Store.
-- `SITE_URL`: domínio da landing (ainda não conectado).
+- `PRODUCT_ID` e `CHECKOUT_URL`: produto e checkout da loja.
+- `SITE_URL`: domínio da landing.
 - `PRICE`, `PRICE_SHORT` e `PRICE_VALUE`: preço exibido e valor numérico (pixel e JSON-LD).
-- `COMPARE_AT_PRICE` e `DISCOUNT_LABEL` (opcionais): preço "de" riscado e selo de desconto dos botões. Com `null`, somem da página.
+- `COMPARE_AT_PRICE` e `DISCOUNT_LABEL`: preço "de" riscado e selo de desconto dos botões. Com `null`, somem da página.
 
 ## Onde editar
 
