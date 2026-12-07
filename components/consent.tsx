@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import { ATTRIBUTION_RECAPTURE_EVENT } from "@/components/attribution-capture";
 import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
 import { pricing } from "@/data/pricing";
 import { APOSTILA_VIEW_CONTENT } from "@/lib/meta-product";
@@ -239,6 +240,7 @@ export function Consent() {
   function choose(stored: Exclude<Choice, "pending">) {
     saveChoice(stored);
     setChoice(stored);
+    window.dispatchEvent(new Event(ATTRIBUTION_RECAPTURE_EVENT));
   }
 
   return (

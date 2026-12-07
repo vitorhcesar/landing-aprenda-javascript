@@ -29,6 +29,15 @@ describe("withAttribution", () => {
     assert.equal(url.searchParams.get("ref"), null);
   });
 
+  it("repassa src e sck da Utmify", () => {
+    const url = new URL(checkoutHrefFromLocation("?utm_source=FB&src=meta-feed&sck=abc123"));
+
+    assert.equal(url.searchParams.get("produto"), APOSTILA_PRODUCT_ID);
+    assert.equal(url.searchParams.get("utm_source"), "FB");
+    assert.equal(url.searchParams.get("src"), "meta-feed");
+    assert.equal(url.searchParams.get("sck"), "abc123");
+  });
+
   it("não sobrescreve um parâmetro que o checkout já tem", () => {
     const href = withAttribution(`${CHECKOUT_URL}&fbclid=da-loja`, "?fbclid=da-landing&utm_source=ig");
     const url = new URL(href);

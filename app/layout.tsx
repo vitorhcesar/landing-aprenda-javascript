@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { AttributionCapture } from "@/components/attribution-capture";
 import { Consent } from "@/components/consent";
 import { getSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "@/data/site";
 import "./globals.css";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Ir para o conteúdo
         </a>
         <main id="content">{children}</main>
+        <AttributionCapture consentStorageKey="aprenda-javascript-cookies" />
         <Consent />
         <noscript>
           <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
