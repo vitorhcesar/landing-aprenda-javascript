@@ -11,24 +11,30 @@ import { Guarantee } from "@/components/sections/guarantee";
 import { Offer } from "@/components/sections/offer";
 import { Audience } from "@/components/sections/audience";
 import { CHECKOUT_URL, SITE_DESCRIPTION } from "@/data/site";
+import { PRICE_VALUE, PRODUCT_NAME } from "@/data/product";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Product",
-  name: "Aprenda Python de UMA VEZ POR TODAS",
+  name: PRODUCT_NAME,
   description: SITE_DESCRIPTION,
   inLanguage: "pt-BR",
   brand: {
     "@type": "Person",
     name: "Vítor H. Cesar",
   },
-  offers: {
-    "@type": "Offer",
-    price: "37.00",
-    priceCurrency: "BRL",
-    availability: "https://schema.org/InStock",
-    url: CHECKOUT_URL,
-  },
+  // Sem preço definido em data/product.ts, a oferta fica fora do JSON-LD.
+  ...(PRICE_VALUE > 0
+    ? {
+        offers: {
+          "@type": "Offer",
+          price: PRICE_VALUE.toFixed(2),
+          priceCurrency: "BRL",
+          availability: "https://schema.org/InStock",
+          url: CHECKOUT_URL,
+        },
+      }
+    : {}),
 };
 
 export default function Page() {

@@ -49,7 +49,7 @@ export function CtaFinal() {
         <Copy text={finalCta.text} />
         <ol
           className="relative flex w-full max-w-lg items-center justify-between gap-2"
-          aria-label="Do print ao projeto final"
+          aria-label="Do console.log ao projeto final"
         >
           <span
             className="absolute top-1/2 right-3 left-3 h-px -translate-y-1/2 bg-accent/25"

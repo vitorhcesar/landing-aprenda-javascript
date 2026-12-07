@@ -2,6 +2,7 @@
 
 import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
 import type { ReactNode } from "react";
+import { pricing } from "@/data/pricing";
 
 export function CtaLink({
   children,
@@ -12,7 +13,7 @@ export function CtaLink({
   children: ReactNode;
   location: string;
   className?: string;
-  /** Selo “-45%” no canto superior direito (hero e oferta principal). */
+  /** Selo de desconto (hero e oferta principal). Só aparece com preço "de" e selo preenchidos em data/product.ts. */
   discountBadge?: boolean;
 }) {
   const href = useCheckoutHref();
@@ -44,16 +45,16 @@ export function CtaLink({
     </a>
   );
 
-  if (!discountBadge) return link;
+  if (!discountBadge || !pricing.discountLabel || !pricing.compareAt) return link;
 
   return (
     <span className="cta-badge-wrap relative inline-flex max-w-full">
       <span className="cta-discount-badge-left" aria-hidden="true">
-        Oferta -45%
+        {pricing.discountLabel}
       </span>
       {link}
       <span className="cta-discount-badge line-through" aria-hidden="true">
-        de R$ 67,00
+        de {pricing.compareAt}
       </span>
     </span>
   );

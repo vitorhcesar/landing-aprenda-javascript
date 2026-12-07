@@ -89,13 +89,13 @@ export function IncludedBento() {
             <span className="text-accent">codigos/</span>
             {"\n"}
             {"├─ "}
-            <span className="text-white">*.py</span>
+            <span className="text-white">exemplos/*.js</span>
             {"\n"}
             {"└─ projetos/\n"}
-            {"   ├─ biblioteca/\n"}
-            {"   ├─ boletim/\n"}
-            {"   ├─ api/\n"}
-            {"   └─ orquestrador/"}
+            {"   ├─ tarefas-web/\n"}
+            {"   ├─ extrato-cli/\n"}
+            {"   ├─ api-livros/\n"}
+            {"   └─ painel-estoque/"}
           </pre>
           <p className={`mt-5 ${body}`}>
             <Rich text={workbook.included.code} />
@@ -133,7 +133,7 @@ export function IncludedBento() {
             sizes="(max-width: 768px) 70vw, 300px"
             className={`h-auto w-full rounded-xl bg-white ${pageShadow}`}
           />
-          <figcaption className="mt-3 text-sm font-semibold text-soft">Saída do orquestrador no terminal</figcaption>
+          <figcaption className="mt-3 text-sm font-semibold text-soft">Testes do painel de estoque passando no terminal</figcaption>
         </figure>
 
         <div>

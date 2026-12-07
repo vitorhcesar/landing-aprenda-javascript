@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { APOSTILA_PRODUCT_ID, CHECKOUT_URL } from "../data/site";
 import { checkoutHrefFromLocation, withAttribution } from "./checkout-url";
 import { APOSTILA_VIEW_CONTENT } from "./meta-product";
+import { PRICE_VALUE } from "../data/product";
 
 describe("withAttribution", () => {
   it("mantém a URL quando a página não tem atribuição", () => {
@@ -12,7 +13,7 @@ describe("withAttribution", () => {
 
   it("repassa fbclid e UTM sem trocar o produto", () => {
     const href = checkoutHrefFromLocation(
-      "?utm_source=ig&fbclid=AbC.123&utm_medium=cpc&utm_campaign=apostila&utm_content=hero&utm_term=python&utm_id=99",
+      "?utm_source=ig&fbclid=AbC.123&utm_medium=cpc&utm_campaign=apostila&utm_content=hero&utm_term=javascript&utm_id=99",
     );
     const url = new URL(href);
 
@@ -23,7 +24,7 @@ describe("withAttribution", () => {
     assert.equal(url.searchParams.get("utm_medium"), "cpc");
     assert.equal(url.searchParams.get("utm_campaign"), "apostila");
     assert.equal(url.searchParams.get("utm_content"), "hero");
-    assert.equal(url.searchParams.get("utm_term"), "python");
+    assert.equal(url.searchParams.get("utm_term"), "javascript");
     assert.equal(url.searchParams.get("utm_id"), "99");
     assert.equal(url.searchParams.get("ref"), null);
   });
@@ -43,11 +44,11 @@ describe("withAttribution", () => {
 });
 
 describe("ViewContent da apostila", () => {
-  it("usa o id do catálogo e o preço cobrado", () => {
+  it("usa o id do catálogo e o preço de data/product.ts", () => {
     assert.equal(APOSTILA_VIEW_CONTENT.content_ids[0], APOSTILA_PRODUCT_ID);
     assert.equal(APOSTILA_VIEW_CONTENT.contents[0].id, APOSTILA_PRODUCT_ID);
     assert.equal(APOSTILA_VIEW_CONTENT.content_type, "product");
-    assert.equal(APOSTILA_VIEW_CONTENT.value, 37);
+    assert.equal(APOSTILA_VIEW_CONTENT.value, PRICE_VALUE);
     assert.equal(APOSTILA_VIEW_CONTENT.currency, "BRL");
     assert.equal(APOSTILA_VIEW_CONTENT.content_category, "eBook / PDF > Apostilas");
     assert.match(CHECKOUT_URL, new RegExp(`produto=${APOSTILA_PRODUCT_ID}$`));

@@ -6,7 +6,7 @@ import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
 import { pricing } from "@/data/pricing";
 import { APOSTILA_VIEW_CONTENT } from "@/lib/meta-product";
 
-const STORAGE_KEY = "aprenda-python-cookies";
+const STORAGE_KEY = "aprenda-javascript-cookies";
 
 type Choice = "accepted" | "declined" | "pending";
 
@@ -14,7 +14,7 @@ declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
     // Uma abertura de página, mesmo se o efeito rodar de novo.
-    __aprendaPythonMetaPage?: boolean;
+    __aprendaJavascriptMetaPage?: boolean;
   }
 }
 
@@ -198,8 +198,8 @@ export function Consent() {
     if (!ready || !window.fbq) return;
 
     // PageView e ViewContent ficam na landing. InitiateCheckout é do checkout.
-    if (!window.__aprendaPythonMetaPage) {
-      window.__aprendaPythonMetaPage = true;
+    if (!window.__aprendaJavascriptMetaPage) {
+      window.__aprendaJavascriptMetaPage = true;
       window.fbq("track", "PageView");
       window.fbq("track", "ViewContent", APOSTILA_VIEW_CONTENT);
     }

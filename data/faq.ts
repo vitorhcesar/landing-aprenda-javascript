@@ -1,10 +1,11 @@
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/data/site";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "./site";
+import { PRICE_SHORT } from "./product";
 
 export const faq = [
   {
     question: "Preciso já saber programar?",
     answer:
-      "Não. A apostila começa na instalação do Python e no primeiro print. Se você já programa, pode seguir mais rápido e usar os capítulos avançados.",
+      "Não. A apostila começa na instalação do Node.js e no primeiro `console.log`. Se você já programa, pode seguir mais rápido e ir para os capítulos avançados.",
   },
   {
     question: "Livro em PDF funciona para quem nunca programou?",
@@ -17,14 +18,18 @@ export const faq = [
       "Não. É um livro em PDF, com os códigos para você rodar. Você estuda no seu computador, no seu ritmo.",
   },
   {
-    question: "O que vem na apostila?",
+    question: "Tem front-end e back-end?",
     answer:
-      "O PDF com 351 páginas, 24 capítulos e 4 projetos, e a pasta com os códigos dos exemplos. Tudo isso por R$ 37.",
+      "Tem. A Parte VIII é JavaScript no navegador (DOM, eventos, `fetch` e armazenamento) e a Parte IX é Node.js (arquivos, streams, servidor HTTP, Express e uma API REST). O projeto final junta os dois num painel full stack.",
+  },
+  {
+    question: "O que vem na apostila?",
+    answer: `O PDF com 446 páginas, 41 capítulos e 4 projetos, e a pasta com os códigos dos exemplos. Tudo isso por ${PRICE_SHORT}.`,
   },
   {
     question: "O que eu preciso ter no computador?",
     answer:
-      "Um computador com Windows, macOS ou Linux, o Python 3.11 ou mais novo e um editor de texto. O capítulo 1 mostra a instalação. Os exemplos rodam offline, só com a biblioteca padrão.",
+      "Um computador com Windows, macOS ou Linux, o Node.js 24 ou mais novo, um navegador atual (Chrome, Edge, Firefox ou Safari) e um editor de texto. O capítulo 1 mostra a instalação. Internet só para instalar as ferramentas e para um `npm install` no capítulo de Express.",
   },
   {
     question: "Tem certificado ou prazo para terminar?",

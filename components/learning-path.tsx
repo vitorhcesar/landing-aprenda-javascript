@@ -9,32 +9,34 @@ import { useState, type KeyboardEvent } from "react";
 type Part = (typeof workbook.parts)[number];
 
 const captionsByPart: Record<string, readonly string[]> = {
-  I: ["Capítulo 1", "Valores e print"],
-  II: ["if, elif e else", "Repetição com while"],
-  III: ["Listas", "Conjuntos"],
-  IV: ["Funções", "Erros e exceções"],
-  V: ["Classes e objetos"],
-  VI: ["Expressões regulares", "Testes com unittest"],
-  VII: ["Concorrência", "Orquestrador"],
+  I: ["Capítulo 1", "Variáveis"],
+  II: ["Decisões", "Repetição"],
+  III: ["Arrays", "Objetos, Map e Set"],
+  IV: ["Funções", "Closures"],
+  V: ["Protótipos", "Classes"],
+  VI: ["Event loop", "async/await"],
+  VII: ["Proxy e Reflect", "JavaScript moderno"],
+  VIII: ["O DOM", "fetch e HTTP"],
+  IX: ["Node.js", "HTTP e Express"],
+  X: ["Testes", "Ponte para o TypeScript"],
+  XI: ["Projeto final", "Demonstração"],
 };
 
 function levelOf(number: string) {
   if (number === "I" || number === "II" || number === "III") {
     return { name: "Iniciante", className: "text-accent", show: number === "I" };
   }
-  if (number === "VII") {
-    return { name: "Avançado", className: "text-cta", show: true };
+  if (number === "IV" || number === "V" || number === "VI") {
+    return { name: "Intermediário", className: "text-soft", show: number === "IV" };
   }
-  return {
-    name: "Intermediário",
-    className: "text-soft",
-    show: number === "IV",
-  };
+  if (number === "XI") {
+    return { name: "Projetos", className: "text-cta", show: true };
+  }
+  return { name: "Avançado", className: "text-cta", show: number === "VII" };
 }
 
 function milestonesOf(number: string) {
-  if (number === "VI") return workbook.projects.slice(0, 3);
-  if (number === "VII") return workbook.projects.slice(3);
+  if (number === "XI") return workbook.projects;
   return [];
 }
 

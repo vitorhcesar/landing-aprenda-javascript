@@ -35,10 +35,15 @@ export function PriceOffer({ size = "sm", className = "", suffix }: PriceOfferPr
 
   return (
     <span className={`inline-flex flex-wrap items-baseline ${styles.wrap} ${className}`}>
-      <span className={`text-soft/75 line-through decoration-soft/50 ${styles.compare}`}>
-        de {pricing.compareAt}
+      {pricing.compareAt ? (
+        <span className={`text-soft/75 line-through decoration-soft/50 ${styles.compare}`}>
+          de {pricing.compareAt}
+        </span>
+      ) : null}
+      <span className={`text-cta ${styles.current}`}>
+        {pricing.compareAt ? "por " : ""}
+        {pricing.current}
       </span>
-      <span className={`text-cta ${styles.current}`}>por {pricing.current}</span>
       {suffix ? <span className="text-soft">{suffix}</span> : null}
     </span>
   );

@@ -18,7 +18,7 @@ export function Hero() {
   const plain = hero.words.filter((word) => !("highlight" in word && word.highlight));
 
   return (
-    <section className="hero" id="top" data-section="hero" aria-label="Aprenda Python de uma vez por todas">
+    <section className="hero" id="top" data-section="hero" aria-label="Aprenda JavaScript de uma vez por todas">
       <HeroEffects />
       <div className="mesh" aria-hidden="true">
         <i />
@@ -115,7 +115,7 @@ export function Hero() {
                 <div className="float">
                   <Image
                     src={workbookBox}
-                    alt="Capa da apostila Aprenda Python de UMA VEZ POR TODAS"
+                    alt="Capa da apostila Aprenda JavaScript de UMA VEZ POR TODAS"
                     priority
                     fetchPriority="high"
                     quality={100}

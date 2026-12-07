@@ -1,18 +1,17 @@
-// Id da apostila na loja: g:id do feed e query `produto` do checkout.
-export const APOSTILA_PRODUCT_ID = "cmwcrrx3c000108igmvg1jnts";
+import { CHECKOUT_URL, PRICE, PRODUCT_ID, SITE_URL } from "./product";
 
-export const CHECKOUT_URL = `https://loja.vitorhcesar.com.br/checkout?produto=${APOSTILA_PRODUCT_ID}`;
+// Preço, checkout e domínio ficam em data/product.ts.
+export const APOSTILA_PRODUCT_ID = PRODUCT_ID;
+
+export { CHECKOUT_URL, SITE_URL };
 
 export const INSTAGRAM_URL = "https://www.instagram.com/vitorhugo.cesar/";
 
 export const INSTAGRAM_HANDLE = "@vitorhugo.cesar";
 
-export const SITE_TITLE = "Aprenda Python de uma vez por todas";
+export const SITE_TITLE = "Aprenda JavaScript de uma vez por todas";
 
-export const SITE_DESCRIPTION =
-  "Apostila de Python em PDF, do primeiro print ao projeto final. Por R$ 37,00.";
-
-export const SITE_URL = "https://aprenda-python.vitorhcesar.com.br";
+export const SITE_DESCRIPTION = `Apostila de JavaScript em PDF, do primeiro console.log ao Node.js e a um projeto final full stack. Por ${PRICE}.`;
 
 export function getSiteUrl() {
   const preview = process.env.VERCEL_URL;

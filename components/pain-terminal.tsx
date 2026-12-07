@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 
-const COMMAND = 'print("Olá, Python!")';
-const OUTPUT = "Olá, Python!";
+const COMMAND = 'console.log("Olá, JavaScript!")';
+const OUTPUT = "Olá, JavaScript!";
 
 export function PainTerminal() {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,11 +33,11 @@ export function PainTerminal() {
         <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
         <i className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <i className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-        <span className="ml-2">python</span>
+        <span className="ml-2">node</span>
       </div>
       <div className="px-4 py-3">
         <p className="whitespace-nowrap text-soft">
-          <span className="text-accent">&gt;&gt;&gt; </span>
+          <span className="text-accent">&gt; </span>
           <span className="pain-typing">
             <span className="pain-text">{COMMAND}</span>
             <i className="pain-caret" aria-hidden="true" />

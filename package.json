@@ -1,8 +1,8 @@
 {
-  "name": "landing-aprenda-python",
+  "name": "landing-aprenda-javascript",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page da apostila Aprenda Python de uma vez por todas",
+  "description": "Landing page da apostila Aprenda JavaScript de uma vez por todas",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

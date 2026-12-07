@@ -8,7 +8,7 @@ export function ProductBox({ size = "md" }: { size?: keyof typeof sizes }) {
     <div className="flex items-end justify-center">
       <Image
         src={workbookBox}
-        alt="Caixa da apostila Aprenda Python de uma vez por todas"
+        alt="Caixa da apostila Aprenda JavaScript de uma vez por todas"
         width={sizes[size]}
         quality={100}
         className={size === "sm" ? "h-auto w-full max-w-[200px]" : "h-auto w-full max-w-[280px]"}
