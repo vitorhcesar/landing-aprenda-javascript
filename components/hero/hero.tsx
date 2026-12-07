@@ -16,6 +16,9 @@ const workbookSizes =
 export function Hero() {
   const highlighted = hero.words.filter((word) => "highlight" in word && word.highlight);
   const plain = hero.words.filter((word) => !("highlight" in word && word.highlight));
+  // "de" fica na segunda linha, junto do destaque; a primeira linha leva o resto.
+  const lead = plain.slice(0, -1);
+  const link = plain.slice(-1);
 
   return (
     <section className="hero" id="top" data-section="hero" aria-label="Aprenda JavaScript de uma vez por todas">
@@ -59,20 +62,29 @@ export function Hero() {
             {hero.eyebrow}
           </p>
           <h1>
-            {plain.map((word, index) => (
-              <Fragment key={word.text}>
-                <span className="w">{word.text}</span>
-                {index < plain.length - 1 ? " " : null}
-              </Fragment>
-            ))}
-            <br />
-            <span className="hl">
-              {highlighted.map((word, index) => (
+            <span className="l1">
+              {lead.map((word, index) => (
                 <Fragment key={word.text}>
                   <span className="w">{word.text}</span>
-                  {index < highlighted.length - 1 ? " " : null}
+                  {index < lead.length - 1 ? " " : null}
                 </Fragment>
               ))}
+            </span>
+            <br />
+            <span className="l2">
+              {link.map((word) => (
+                <span className="w" key={word.text}>
+                  {word.text}
+                </span>
+              ))}{" "}
+              <span className="hl">
+                {highlighted.map((word, index) => (
+                  <Fragment key={word.text}>
+                    <span className="w">{word.text}</span>
+                    {index < highlighted.length - 1 ? " " : null}
+                  </Fragment>
+                ))}
+              </span>
             </span>
           </h1>
           <p className="sub">{hero.subtitle}</p>
