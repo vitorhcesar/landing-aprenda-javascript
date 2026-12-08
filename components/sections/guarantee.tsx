@@ -11,7 +11,7 @@ export function Guarantee() {
       <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 text-center md:flex-row md:items-center md:gap-10 md:text-left">
         <div className="relative h-36 w-36 shrink-0">
           <div
-            className="absolute inset-3 rounded-full bg-[radial-gradient(circle,rgba(142,177,246,0.22),transparent_70%)]"
+            className="absolute inset-3 rounded-full bg-[radial-gradient(circle,rgba(227,181,5,0.22),transparent_70%)]"
             aria-hidden="true"
           />
           <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full" aria-hidden="true">

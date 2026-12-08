@@ -3,9 +3,9 @@
 @theme {
   --color-navy: #13213c;
   --color-ink: #0b1426;
-  --color-accent: #8eb1f6;
-  --color-cta: #ffc14d;
-  --color-soft: #dce6fc;
+  --color-accent: #e3b505;
+  --color-cta: #e3b505;
+  --color-soft: #fbe9a8;
   --color-ok: #5be49b;
   --font-sans: var(--font-plus), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, sfmono-regular, menlo, consolas, monospace;
@@ -28,7 +28,7 @@ body {
 }
 
 ::selection {
-  background: #8eb1f6;
+  background: #e3b505;
   color: #0b1426;
 }
 
@@ -36,13 +36,13 @@ body {
   color: #0b1426;
   padding: 0 0.14em;
   border-radius: 0.14em;
-  background-image: linear-gradient(100deg, #8eb1f6, #c4d6fb 50%, #8eb1f6);
+  background-image: linear-gradient(100deg, #e3b505, #f3d36b 50%, #e3b505);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
 :focus-visible {
-  outline: 2px solid #8eb1f6;
+  outline: 2px solid #e3b505;
   outline-offset: 3px;
 }
 
@@ -53,7 +53,7 @@ body {
   z-index: 50;
   transform: translateY(-160%);
   border-radius: 10px;
-  background: #ffc14d;
+  background: #e3b505;
   color: #0b1426;
   font-weight: 800;
   padding: 10px 16px;
@@ -72,9 +72,9 @@ body {
   min-height: 68px;
   max-width: 100%;
   padding: 15px 32px 15px 36px;
-  border: 2px solid #ffe29a;
+  border: 2px solid #f6dd7e;
   border-radius: 16px;
-  background: linear-gradient(180deg, #ffd86f 0%, #ffc14d 58%, #f7ad32 100%);
+  background: linear-gradient(180deg, #f3d36b 0%, #e3b505 58%, #d2a300 100%);
   color: #0b1426;
   font-weight: 900;
   font-size: 20px;
@@ -84,8 +84,8 @@ body {
   overflow: hidden;
   box-shadow:
     0 2px 0 rgba(255, 255, 255, 0.72) inset,
-    0 0 0 4px rgba(255, 193, 77, 0.12),
-    0 20px 48px -8px rgba(255, 193, 77, 0.72),
+    0 0 0 4px rgba(227, 181, 5, 0.12),
+    0 20px 48px -8px rgba(227, 181, 5, 0.72),
     0 9px 18px rgba(5, 10, 22, 0.48);
   transition:
     transform 0.2s cubic-bezier(0.23, 1, 0.32, 1),
@@ -103,8 +103,8 @@ body {
   outline-offset: 5px;
   box-shadow:
     0 2px 0 rgba(255, 255, 255, 0.72) inset,
-    0 0 0 4px rgba(255, 193, 77, 0.28),
-    0 20px 48px -8px rgba(255, 193, 77, 0.72),
+    0 0 0 4px rgba(227, 181, 5, 0.28),
+    0 20px 48px -8px rgba(227, 181, 5, 0.72),
     0 9px 18px rgba(5, 10, 22, 0.48);
 }
 
@@ -144,8 +144,8 @@ body {
     filter: brightness(1.04);
     box-shadow:
       0 2px 0 rgba(255, 255, 255, 0.72) inset,
-      0 0 0 5px rgba(255, 193, 77, 0.18),
-      0 24px 54px -8px rgba(255, 193, 77, 0.82),
+      0 0 0 5px rgba(227, 181, 5, 0.18),
+      0 24px 54px -8px rgba(227, 181, 5, 0.82),
       0 10px 20px rgba(5, 10, 22, 0.5);
   }
   .btn-cta:hover svg {
@@ -333,10 +333,10 @@ body {
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(142, 177, 246, 0.9),
+    rgba(227, 181, 5, 0.9),
     transparent
   );
-  box-shadow: 0 0 8px rgba(142, 177, 246, 0.45);
+  box-shadow: 0 0 8px rgba(227, 181, 5, 0.45);
 }
 
 .benefits-list li:nth-child(n + 3)::after {
@@ -347,10 +347,10 @@ body {
   background: linear-gradient(
     to right,
     transparent,
-    rgba(142, 177, 246, 0.9),
+    rgba(227, 181, 5, 0.9),
     transparent
   );
-  box-shadow: 0 0 8px rgba(142, 177, 246, 0.35);
+  box-shadow: 0 0 8px rgba(227, 181, 5, 0.35);
 }
 
 @media (min-width: 768px) {
@@ -376,10 +376,10 @@ body {
     background: linear-gradient(
       to bottom,
       transparent,
-      rgba(142, 177, 246, 0.9),
+      rgba(227, 181, 5, 0.9),
       transparent
     );
-    box-shadow: 0 0 8px rgba(142, 177, 246, 0.45);
+    box-shadow: 0 0 8px rgba(227, 181, 5, 0.45);
   }
 }
 
@@ -434,14 +434,14 @@ body {
 }
 
 .path-axis-base {
-  background: rgba(142, 177, 246, 0.22);
+  background: rgba(227, 181, 5, 0.22);
 }
 
 .path-axis-fill {
   transform: scaleY(1);
   transform-origin: top center;
-  background: linear-gradient(to bottom, #8eb1f6 0%, #d5e3ff 42%, #ffc14d 100%);
-  box-shadow: 0 0 12px rgba(142, 177, 246, 0.35);
+  background: linear-gradient(to bottom, #e3b505 0%, #fbe9a8 42%, #e3b505 100%);
+  box-shadow: 0 0 12px rgba(227, 181, 5, 0.35);
 }
 
 .path-milestone {
@@ -452,8 +452,8 @@ body {
   height: 8px;
   transform: translateY(-50%);
   border-radius: 999px;
-  background: #ffc14d;
-  box-shadow: 0 0 8px rgba(255, 193, 77, 0.75);
+  background: #e3b505;
+  box-shadow: 0 0 8px rgba(227, 181, 5, 0.75);
 }
 
 .steps-svg {
@@ -473,13 +473,13 @@ body {
 
 .seal-track {
   fill: none;
-  stroke: rgba(142, 177, 246, 0.28);
+  stroke: rgba(227, 181, 5, 0.28);
   stroke-width: 3;
 }
 
 .seal-ring {
   fill: none;
-  stroke: #8eb1f6;
+  stroke: #e3b505;
   stroke-width: 3;
   stroke-linecap: round;
 }
@@ -499,13 +499,13 @@ body {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   background: conic-gradient(
-    #8eb1f6,
-    #dce6fc,
-    #ffc14d,
-    #8eb1f6,
-    #dce6fc,
-    #ffc14d,
-    #8eb1f6
+    #e3b505,
+    #fbe9a8,
+    #e3b505,
+    #e3b505,
+    #fbe9a8,
+    #e3b505,
+    #e3b505
   );
 }
 
@@ -542,7 +542,7 @@ details[open] .path-plus {
   inset: 0;
   z-index: -2;
   overflow: hidden;
-  color: rgba(142, 177, 246, 0.14);
+  color: rgba(227, 181, 5, 0.14);
   font:
     500 12px/1.9 ui-monospace,
     SFMono-Regular,
@@ -567,7 +567,7 @@ details[open] .path-plus {
   pointer-events: none;
   background: radial-gradient(
     340px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.3) * 100%),
-    rgba(142, 177, 246, 0.07),
+    rgba(227, 181, 5, 0.07),
     transparent 68%
   );
 }
@@ -592,7 +592,7 @@ details[open] .path-plus {
   left: 0;
   width: 8px;
   height: 1em;
-  background: #8eb1f6;
+  background: #e3b505;
   transform: translateX(var(--end, 21ch));
 }
 
@@ -621,7 +621,7 @@ details[open] .path-plus {
   inset: 0;
   background: radial-gradient(
     170px circle at calc(var(--mx, 0.5) * 100%) calc(var(--my, 0.5) * 100%),
-    rgba(142, 177, 246, 0.24),
+    rgba(227, 181, 5, 0.24),
     transparent 70%
   );
 }
@@ -632,8 +632,8 @@ details[open] .path-plus {
   padding: 1px;
   background: linear-gradient(
     160deg,
-    rgba(142, 177, 246, 0.95),
-    rgba(255, 193, 77, 0.5)
+    rgba(227, 181, 5, 0.95),
+    rgba(227, 181, 5, 0.5)
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,

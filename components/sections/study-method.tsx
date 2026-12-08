@@ -52,7 +52,7 @@ export function StudyMethod() {
             y1="1"
             x2="100"
             y2="1"
-            stroke="rgba(142,177,246,0.28)"
+            stroke="rgba(227,181,5,0.28)"
             strokeWidth="2"
             vectorEffect="non-scaling-stroke"
           />
@@ -62,7 +62,7 @@ export function StudyMethod() {
             x2="100"
             y2="1"
             className="steps-stroke"
-            stroke="#8eb1f6"
+            stroke="#e3b505"
             strokeWidth="2"
             vectorEffect="non-scaling-stroke"
             pathLength="1"

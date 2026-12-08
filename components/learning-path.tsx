@@ -69,7 +69,7 @@ function PartContent({ part }: { part: Part }) {
               className="relative flex gap-3 rounded-xl border border-cta/30 bg-ink/60 px-3 py-2"
             >
               <span
-                className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cta shadow-[0_0_8px_rgba(255,193,77,0.8)]"
+                className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-cta shadow-[0_0_8px_rgba(227,181,5,0.8)]"
                 aria-hidden="true"
               />
               <span>
