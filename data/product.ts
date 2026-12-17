@@ -15,19 +15,19 @@ export const CHECKOUT_URL = `https://loja.vitorhcesar.com.br/checkout?produto=${
 export const SITE_URL = "https://aprenda-javascript.vitorhcesar.com.br";
 
 /** Preço cobrado (g:sale_price da loja), como aparece na página. */
-export const PRICE = "R$ 37,00";
+export const PRICE = "R$ 39,00";
 
 /** Preço curto, usado nos botões. */
-export const PRICE_SHORT = "R$ 37";
+export const PRICE_SHORT = "R$ 39";
 
 /** Preço numérico em reais, para o ViewContent do pixel e o JSON-LD. */
-export const PRICE_VALUE = 37;
+export const PRICE_VALUE = 39;
 
 /** Preço "de" riscado (g:price da loja). Com null, o preço riscado e o selo somem da página. */
-export const COMPARE_AT_PRICE: string | null = "R$ 67,00";
+export const COMPARE_AT_PRICE: string | null = "R$ 69,00";
 
 /** Texto do selo de desconto nos botões principais. Só aparece se COMPARE_AT_PRICE também estiver preenchido. */
-export const DISCOUNT_LABEL: string | null = "Oferta -45%";
+export const DISCOUNT_LABEL: string | null = "Oferta -43%";
 
 /** Nome do produto como está no catálogo da loja. */
 export const PRODUCT_NAME = "Aprenda JavaScript de UMA VEZ POR TODAS";
