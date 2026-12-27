@@ -6,6 +6,10 @@ import { ATTRIBUTION_RECAPTURE_EVENT } from "@/components/attribution-capture";
 import { armCheckoutHref, useCheckoutHref } from "@/components/checkout-href";
 import { pricing } from "@/data/pricing";
 import { APOSTILA_VIEW_CONTENT } from "@/lib/meta-product";
+import {
+  formatSharedConsentCookie,
+  readSharedConsentCookie,
+} from "@/lib/shared-consent-cookie";
 
 const STORAGE_KEY = "aprenda-javascript-cookies";
 
@@ -47,6 +51,53 @@ function saveChoice(stored: Exclude<Choice, "pending">) {
   }
 }
 
+function readSharedChoice(): boolean | null {
+  try {
+    return readSharedConsentCookie(document.cookie);
+  } catch {
+    return null;
+  }
+}
+
+// Grava vh_consent no domínio pai para a loja e as outras landings lerem a escolha.
+function writeSharedChoice(granted: boolean) {
+  try {
+    document.cookie = formatSharedConsentCookie({
+      granted,
+      hostname: window.location.hostname,
+      secure: window.location.protocol === "https:",
+    });
+  } catch {
+    // sem cookie a escolha continua no armazenamento local desta landing
+  }
+}
+
+// Escolha desta landing; se ainda não houver, adota a escolha feita em outro
+// subdomínio (loja ou landing do Python) pelo cookie compartilhado vh_consent.
+// Aceite e recusa são adotados do mesmo jeito. Nada é aceito sem escolha explícita.
+function resolveInitialChoice(): { choice: Choice; adoptedShared: boolean } {
+  const local = readChoice();
+  const shared = readSharedChoice();
+
+  // Recusa feita em outro subdomínio vale aqui também: não carrega o pixel
+  // contra uma recusa explícita, mesmo que esta landing tenha um aceite antigo.
+  if (shared === false) {
+    if (local !== "declined") saveChoice("declined");
+    return { choice: "declined", adoptedShared: local !== "declined" };
+  }
+
+  if (local === "pending") {
+    if (shared === null) return { choice: "pending", adoptedShared: false };
+    saveChoice("accepted");
+    return { choice: "accepted", adoptedShared: true };
+  }
+
+  // Escolha antiga feita só nesta landing: publica no cookie compartilhado
+  // para o checkout enxergar, sem sobrescrever uma escolha já compartilhada.
+  if (shared === null) writeSharedChoice(local === "accepted");
+  return { choice: local, adoptedShared: false };
+}
+
 function pixelScript(pixelId: string) {
   return `
 !function(f,b,e,v,n,t,s)
@@ -74,7 +125,16 @@ export function Consent() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setChoice(pixelId ? readChoice() : "declined");
+      if (!pixelId) {
+        setChoice("declined");
+        return;
+      }
+      const initial = resolveInitialChoice();
+      setChoice(initial.choice);
+      // A captura de atribuição roda antes e só olha o armazenamento local.
+      if (initial.adoptedShared) {
+        window.dispatchEvent(new Event(ATTRIBUTION_RECAPTURE_EVENT));
+      }
     }, 0);
     return () => window.clearTimeout(timer);
   }, [pixelId]);
@@ -239,6 +299,7 @@ export function Consent() {
 
   function choose(stored: Exclude<Choice, "pending">) {
     saveChoice(stored);
+    writeSharedChoice(stored === "accepted");
     setChoice(stored);
     window.dispatchEvent(new Event(ATTRIBUTION_RECAPTURE_EVENT));
   }
